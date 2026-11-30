@@ -69,3 +69,17 @@
 | 57 | Embargos à Execução Fiscal | Direito Tributário | processo |
 | 58 | Mandado de Segurança | Direito Administrativo | manual |
 | 59 | Defesa / Recurso em Processo Administrativo | Direito Administrativo | manual |
+
+## Revisão com pesquisa (30/11/2026)
+Atualizações aplicadas a partir de pesquisa em fontes oficiais e jurídicas:
+- **Juros e correção (Lei nº 14.905/2024):** correção pelo IPCA (art. 389, parágrafo único, CC) e juros pela taxa legal (Selic − IPCA, art. 406, §1º, CC), em cobrança, monitória, execução e indenização (+ Súmulas 43, 54 e 362 do STJ; método bifásico do dano moral).
+- **Valores de 2026:** salário mínimo R$ 1.621,00 (Decreto nº 12.797/2025); teto do RGPS R$ 8.475,55; 40% do teto (gratuidade trabalhista) R$ 3.390,22; 1/4 do SM (BPC) R$ 405,25; teto do JEF (60 SM) R$ 97.260,00.
+- **Previdenciário:** regras de transição de 2026 (103/93 pontos; idade progressiva 64a6m/59a6m), Temas 334/STF, 995 e 1.030/STJ; BPC com RE 567.985/580.963, Tema 185/STJ e art. 20-B da LOAS; pensão com os prazos de 90/180 dias do art. 74.
+- **Consumidor:** plano de saúde com os 5 requisitos cumulativos da ADI 7.265 (STF, 18/09/2025) e a Lei nº 14.454/2022; voo com o art. 251-A do CBA (Lei nº 14.034/2020) e o REsp 1.584.465/MG (dano moral não presumido); negativação com a ressalva da Súmula 385; revisional com as Súmulas 297, 381, 382 e 530; superendividamento com o mínimo existencial (Decreto nº 11.150/2022, red. Decreto nº 11.567/2023).
+- **Trabalhista:** Tema 932/STF (responsabilidade objetiva em atividade de risco), ADI 6.050 (art. 223-G como parâmetro orientador), ADI 5.766 (honorários do beneficiário da gratuidade), ADCs 58/59, IN 41/2018 (valores por estimativa), Súmulas 338 e 378 do TST, art. 71, §4º (natureza indenizatória).
+- **Civil:** prescrição do art. 206, §5º, I; caução e valor da causa no despejo; art. 733 (divórcio judicial com filhos menores); Súmula 277 (alimentos desde a citação); arts. 48 e 610, §1º, no inventário; via extrajudicial da usucapião.
+- **Penal:** ANPP (art. 28-A) e sursis processual; revisão da preventiva a cada 90 dias (art. 316, parágrafo único); vedação da preventiva de ofício (art. 311).
+- **Tributário:** Súmulas 112 e 213 do STJ, Súmula Vinculante 28, prazos do art. 16 da LEF.
+- Campo novo: `danoMoral` (valor pretendido de dano moral), separado de `valor` (dano material).
+
+⚠️ Jurisprudência e valores mudam: **revisar antes de cada uso** e passar todos os modelos por revisão de advogado.

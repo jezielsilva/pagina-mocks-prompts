@@ -1,12 +1,12 @@
 {
-  "atualizado": "2026-11-30T12:00",
+  "atualizado": "2026-11-30T15:00",
   "itens": [
     {
       "id": "lote-modelos-59",
       "tipo": "prompt",
       "projeto": "elaw adv · Gerador de peças",
-      "titulo": "Lote inicial — 59 modelos para importação (JSON + índice)",
-      "data": "2026-11-30T12:00",
+      "titulo": "Lote inicial — 59 modelos para importação (revisado com pesquisa: leis, súmulas e valores 2026)",
+      "data": "2026-11-30T15:00",
       "arquivo": "modelos/LEIA-ME.md"
     },
     {
