@@ -83,3 +83,69 @@ Atualizações aplicadas a partir de pesquisa em fontes oficiais e jurídicas:
 - Campo novo: `danoMoral` (valor pretendido de dano moral), separado de `valor` (dano material).
 
 ⚠️ Jurisprudência e valores mudam: **revisar antes de cada uso** e passar todos os modelos por revisão de advogado.
+
+## Classificação no Gerador (Grupo › Subcategoria › Tipo) — 30/11/2026
+Mesma árvore do mock do Gerador (4 grupos). O **Tipo** é o próprio nome do modelo. Totais: Petições iniciais 36 · Petições intermediárias 10 · Recursos 5 · Documentos de apoio 8.
+Casos de fronteira: Habeas Corpus (48) e Homologação de acordo trabalhista (40) = iniciais (ação própria); Embargos à Execução Fiscal (57) = intermediária (defesa no processo, embora seja ação incidental); Defesa/Recurso administrativo (59) = intermediária (vira Recursos se for usado só como recurso); Requerimento ao INSS (41) = inicial (abre o pedido administrativo).
+
+| # | Tipo (modelo) | Grupo › Subcategoria |
+|---|---|---|
+| 1 | Procuração Ad Judicia et Extra | Documentos de apoio › Procuração |
+| 2 | Substabelecimento | Documentos de apoio › Procuração |
+| 3 | Declaração de Hipossuficiência | Documentos de apoio › Declaração |
+| 4 | Contrato de Honorários Advocatícios | Documentos de apoio › Contrato |
+| 5 | Notificação Extrajudicial | Documentos de apoio › Notificação |
+| 6 | Juntada de Documentos | Petições intermediárias › Processo Civil |
+| 7 | Manifestação / Petição Simples | Petições intermediárias › Processo Civil |
+| 8 | Pedido de Habilitação nos Autos | Petições intermediárias › Processo Civil |
+| 9 | Embargos de Declaração | Recursos › Processo Civil |
+| 10 | Recurso de Apelação | Recursos › Processo Civil |
+| 11 | Agravo de Instrumento | Recursos › Processo Civil |
+| 12 | Acordo Extrajudicial | Documentos de apoio › Contrato |
+| 13 | Ação de Cobrança | Petições iniciais › Direito Civil |
+| 14 | Ação Monitória | Petições iniciais › Direito Civil |
+| 15 | Execução de Título Extrajudicial | Petições iniciais › Direito Civil |
+| 16 | Ação de Indenização por Danos Morais e Materiais | Petições iniciais › Direito Civil |
+| 17 | Ação de Obrigação de Fazer com Tutela de Urgência | Petições iniciais › Direito Civil |
+| 18 | Contestação Cível | Petições intermediárias › Direito Civil |
+| 19 | Ação de Usucapião | Petições iniciais › Direito Civil |
+| 20 | Ação de Despejo por Falta de Pagamento | Petições iniciais › Direito Civil |
+| 21 | Ação de Reintegração de Posse | Petições iniciais › Direito Civil |
+| 22 | Divórcio Consensual | Petições iniciais › Direito Civil |
+| 23 | Ação de Divórcio Litigioso | Petições iniciais › Direito Civil |
+| 24 | Ação de Alimentos | Petições iniciais › Direito Civil |
+| 25 | Ação de Guarda e Regulamentação de Convivência | Petições iniciais › Direito Civil |
+| 26 | Inventário / Arrolamento | Petições iniciais › Direito Civil |
+| 27 | Ação Declaratória de Inexistência de Débito c/c Danos Morais (Negativação Indevida) | Petições iniciais › Direito do Consumidor |
+| 28 | Ação Revisional de Contrato Bancário | Petições iniciais › Direito do Consumidor |
+| 29 | Ação de Repactuação de Dívidas (Superendividamento) | Petições iniciais › Direito do Consumidor |
+| 30 | Ação por Vício do Produto ou Serviço | Petições iniciais › Direito do Consumidor |
+| 31 | Ação de Repetição de Indébito | Petições iniciais › Direito do Consumidor |
+| 32 | Ação de Obrigação de Fazer contra Plano de Saúde | Petições iniciais › Direito do Consumidor |
+| 33 | Ação Indenizatória por Cancelamento/Atraso de Voo | Petições iniciais › Direito do Consumidor |
+| 34 | Reclamação Trabalhista – Verbas Rescisórias | Petições iniciais › Direito do Trabalho |
+| 35 | Reclamação Trabalhista – Horas Extras | Petições iniciais › Direito do Trabalho |
+| 36 | Reclamação Trabalhista – Reconhecimento de Vínculo | Petições iniciais › Direito do Trabalho |
+| 37 | Reclamação Trabalhista – Indenização por Acidente de Trabalho | Petições iniciais › Direito do Trabalho |
+| 38 | Contestação Trabalhista | Petições intermediárias › Direito do Trabalho |
+| 39 | Recurso Ordinário Trabalhista | Recursos › Direito do Trabalho |
+| 40 | Homologação de Acordo Extrajudicial Trabalhista | Petições iniciais › Direito do Trabalho |
+| 41 | Requerimento Administrativo ao INSS | Petições iniciais › Direito Previdenciário |
+| 42 | Ação de Concessão de Aposentadoria | Petições iniciais › Direito Previdenciário |
+| 43 | Ação de Concessão de BPC/LOAS | Petições iniciais › Direito Previdenciário |
+| 44 | Ação de Restabelecimento de Auxílio por Incapacidade Temporária | Petições iniciais › Direito Previdenciário |
+| 45 | Ação de Concessão de Pensão por Morte | Petições iniciais › Direito Previdenciário |
+| 46 | Recurso Administrativo ao CRPS | Recursos › Direito Previdenciário |
+| 47 | Resposta à Acusação | Petições intermediárias › Direito Penal |
+| 48 | Habeas Corpus | Petições iniciais › Direito Penal |
+| 49 | Pedido de Liberdade Provisória / Relaxamento de Prisão | Petições intermediárias › Direito Penal |
+| 50 | Alegações Finais (Memoriais) | Petições intermediárias › Direito Penal |
+| 51 | Contrato Social de Sociedade Limitada | Documentos de apoio › Contrato |
+| 52 | Ação de Dissolução Parcial de Sociedade | Petições iniciais › Direito Empresarial |
+| 53 | Contrato de Prestação de Serviços Empresariais | Documentos de apoio › Contrato |
+| 54 | Execução de Duplicata ou Cheque | Petições iniciais › Direito Empresarial |
+| 55 | Mandado de Segurança Tributário | Petições iniciais › Direito Tributário |
+| 56 | Ação Anulatória de Débito Fiscal | Petições iniciais › Direito Tributário |
+| 57 | Embargos à Execução Fiscal | Petições intermediárias › Direito Tributário |
+| 58 | Mandado de Segurança | Petições iniciais › Direito Administrativo |
+| 59 | Defesa / Recurso em Processo Administrativo | Petições intermediárias › Direito Administrativo |
