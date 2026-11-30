@@ -28,7 +28,7 @@
 - Comentários sempre em português.
 
 ## 3. Fluxo e estrutura
-- **Retorno antecipado** (guard clauses) nas validações, sem if/else aninhado:
+- **Retorno antecipado** (guard clauses) nas validações, sem if/else aninhado (reforçado em 30/11/2026 pelo treino — ver seção 11): o 1º if é sempre o null do objeto; todo if de erro tem `return` logo abaixo; se precisar de log, usar chaves `{ log; return ...; }` — nunca log sozinho dentro do if; comentário de 1 linha acima do bloco de guard clauses ("validações: cada if sai do método"):
   ```csharp
   if (cliente == null)
       return NotFound();
@@ -55,7 +55,7 @@
     // cidade do cliente; "Não informada" se cliente/endereço/cidade forem null
     var cidade = cliente?.Endereco?.Cidade ?? "Não informada";
     ```
-  - Ele já sabe que o `??` só troca null/undefined e que `""`/`0` passam (treinos 12 e 16/11). Quando vazio também precisar ser trocado, usar `string.IsNullOrWhiteSpace(x) ? "padrão" : x` com comentário de 1 linha (ele escreve essa linha — treino 12/11).
+  - `??` com `""` VOLTOU 1 degrau em 30/11 (respondeu que `"" ?? nome` "dá erro"): o comentário de 1 linha de todo `??` diz o que acontece com texto vazio (ex.: `// só troca null; "" passa direto`). Quando vazio também precisar ser trocado, usar `string.IsNullOrWhiteSpace(x) ? "padrão" : x` com comentário de 1 linha (ele escreve essa linha — treino 12/11).
   - No TypeScript, valor padrão com `??`, nunca `||` (o `||` troca 0 e "" por engano).
   - Cadeias maiores que isso: quebrar em if explícito.
 - **Ternário só simples**: `var status = ativo ? "Ativo" : "Inativo";`. Ternário aninhado: NÃO.
@@ -72,7 +72,7 @@
       .Sum(p => p.Valor);
   ```
 - Um operador por linha quando encadear.
-- `Any` (TS: `some`): guardar em variável com nome de pergunta (`temProcuracao`, `existeConversa`) e comentário de 1 linha lembrando que devolve true/false (treino 19–20/11).
+- `Any` (TS: `some`): guardar em variável com nome de pergunta (`temProcuracao`, `existeConversa`) e comentário de 1 linha lembrando que devolve true/false — `// false se não achar ou se a lista estiver vazia (nunca null)` (treinos 19, 20, 26 e 30/11: respondeu null/vazio).
 - Avançado (`GroupBy`, `SelectMany`, `ToDictionary`, `Aggregate`, `Join`, consultas aninhadas): permitido quando for mais rápido/eficiente, COM explicação (regra 0).
 - Evitar encadeamentos longos (> 4 operações): quebrar em variáveis intermediárias com nome.
 
@@ -123,10 +123,10 @@
 ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 - Nomes mistos: domínio em português (ObterCliente, valorTotal), termos técnicos em inglês (Repository, GetById).
 - Comentário-resumo em português no topo de cada método.
-- Retorno antecipado; if de uma linha sem chaves; ternário só simples; switch clássico; var.
-- Nulos: ?. e ?? liberados em cadeia curta (até 2 ?. + ?? no fim) com comentário de 1 linha; se "" também precisar virar padrão, string.IsNullOrWhiteSpace(x) ? "padrão" : x com comentário de 1 linha; em TS nunca usar || para valor padrão.
+- Retorno antecipado: 1º if = null do objeto; todo if de erro com return (log só com chaves { log; return }); comentário de 1 linha acima das validações; if de uma linha sem chaves; ternário só simples; switch clássico; var.
+- Nulos: ?. e ?? liberados em cadeia curta (até 2 ?. + ?? no fim) com comentário de 1 linha que diga o que acontece com "" ("só troca null; "" passa"); se "" também precisar virar padrão, string.IsNullOrWhiteSpace(x) ? "padrão" : x com comentário de 1 linha; em TS nunca usar || para valor padrão.
 - Busca de 1 item: FirstOrDefault/FirstOrDefaultAsync (TS: find) + guard clause no objeto, sem comentário extra; First/FirstAsync só com comentário de 1 linha (lança exceção).
-- LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta + comentário de 1 linha (true/false). Avançado só com comentário explicando.
+- LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta + comentário de 1 linha (false se não achar ou lista vazia, nunca null). Avançado só com comentário explicando.
 - Back: seguir Controller → Business → Repository; sem genéricos/extension methods novos; Model→DTO manual; erro de negócio com objeto de resultado; Mongo com $set só dos campos alterados.
 - Front: subscribe simples atribuindo em variáveis + takeUntilDestroyed(this.destroyRef) com inject(DestroyRef) (comentário de 1 linha: por que a fonte não termina sozinha e que o pipe encerra a assinatura ao fechar a tela); RxJS além de map/filter/tap só com explicação; template só exibe e condições simples.
 - Valores fixos direto no código (constante só se repetir ou for regra configurável).
@@ -140,6 +140,9 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 
 | Data | Recurso | Antes | Agora | Evidência |
 |---|---|---|---|---|
+| 30/11/2026 | `??` com `""` | Domina (IsNullOrWhiteSpace liberado com comentário) | Volta 1 degrau: comentário de todo `??` diz que `""` passa | 30/11 q2: `"" ?? nome` "dá erro" |
+| 30/11/2026 | `Any` / `some` | Comentário de 1 linha (true/false) | Mesmo degrau, comentário mais explícito: "false se não achar ou lista vazia, nunca null" | 26/11 q3 e 30/11 q1: lista vazia = "vazio"/"nada", não achar = null |
+| 30/11/2026 | Guard clauses | Padrão do perfil | Reforço: null primeiro, return obrigatório (log só com chaves), comentário acima das validações | 27/11 q1 não viu o return faltando; q2 propôs voltar ao if agrupado |
 | 25/11/2026 | `First` × `FirstOrDefault` / `find` + guard clause no objeto | Liberado (LINQ básico), com explicação ao lado | Liberado sem explicação | 17/11 q1 4/4 e q2 com null; 18/11 q1 4/4 e q2 'tinha que ver se achou o cliente'; 20 e 23/11 q2 C |
 | 25/11/2026 | `Any` / `some` | Liberado sem explicação | Volta 1 degrau: variável com nome de pergunta + comentário de 1 linha (true/false) | 19/11 e 20/11 q1: respondeu null em vez de false |
 | 16/11/2026 | `??` × `\|\|` com `""`/`0` | Ainda NÃO domina | Domina: sabe que `""`/espaços/`0` passam pelo `??`; `IsNullOrWhiteSpace ? :` liberado com comentário de 1 linha | 12/11 q1 4/4 e q3 escrito; 16/11 q1 4/4 |

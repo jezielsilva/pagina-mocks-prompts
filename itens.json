@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-11-30T15:00",
+  "atualizado": "2026-11-30T15:32",
   "itens": [
     {
       "id": "lote-modelos-59",
@@ -8,16 +8,6 @@
       "titulo": "Lote inicial — 59 modelos para importação (revisado com pesquisa: leis, súmulas e valores 2026)",
       "data": "2026-11-30T15:00",
       "arquivo": "modelos/LEIA-ME.md"
-    },
-    {
-      "id": "treino-2026-11-26",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de quinta, 26/11 — 3 perguntas",
-      "data": "2026-11-26T09:25-03:00",
-      "arquivo": "treino/index.html?d=2026-11-26"
     },
     {
       "id": "guia-meus-documentos",
@@ -53,28 +43,8 @@
       "fixo": true,
       "projeto": "Jeziel · Perfil",
       "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
-      "data": "2026-10-23T11:50:00-03:00",
+      "data": "2026-11-30T15:32:00-03:00",
       "arquivo": "perfil/PERFIL-DE-CODIGO.md"
-    },
-    {
-      "id": "treino-2026-11-27",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de sexta, 27/11 — 2 perguntas",
-      "data": "2026-11-27T09:25:00-03:00",
-      "arquivo": "treino/index.html?d=2026-11-27"
-    },
-    {
-      "id": "treino-2026-11-30",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de segunda, 30/11 — 2 perguntas",
-      "data": "2026-11-30T09:25:00-03:00",
-      "arquivo": "treino/index.html?d=2026-11-30"
     }
   ]
 }
