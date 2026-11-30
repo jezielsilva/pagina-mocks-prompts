@@ -84,11 +84,11 @@ Atualizações aplicadas a partir de pesquisa em fontes oficiais e jurídicas:
 
 ⚠️ Jurisprudência e valores mudam: **revisar antes de cada uso** e passar todos os modelos por revisão de advogado.
 
-## Classificação no Gerador (Grupo › Subcategoria › Tipo) — 30/11/2026
-Mesma árvore do mock do Gerador (4 grupos). O **Tipo** é o próprio nome do modelo. Totais: Petições iniciais 36 · Petições intermediárias 10 · Recursos 5 · Documentos de apoio 8.
+## Classificação no Gerador (Categoria › Subcategoria) — 30/11/2026
+4 categorias, cada uma com suas subcategorias. Totais: Petições iniciais 36 · Petições intermediárias 10 · Recursos 5 · Documentos de apoio 8.
 Casos de fronteira: Habeas Corpus (48) e Homologação de acordo trabalhista (40) = iniciais (ação própria); Embargos à Execução Fiscal (57) = intermediária (defesa no processo, embora seja ação incidental); Defesa/Recurso administrativo (59) = intermediária (vira Recursos se for usado só como recurso); Requerimento ao INSS (41) = inicial (abre o pedido administrativo).
 
-| # | Tipo (modelo) | Grupo › Subcategoria |
+| # | Modelo | Categoria › Subcategoria |
 |---|---|---|
 | 1 | Procuração Ad Judicia et Extra | Documentos de apoio › Procuração |
 | 2 | Substabelecimento | Documentos de apoio › Procuração |
