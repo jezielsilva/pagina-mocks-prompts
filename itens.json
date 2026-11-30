@@ -1,31 +1,13 @@
 {
-  "atualizado": "2026-11-30T09:25",
+  "atualizado": "2026-11-30T12:00",
   "itens": [
     {
-      "id": "claude-pack",
-      "tipo": "prompt",
-      "fixo": true,
-      "projeto": "Jeziel · Claude Code",
-      "titulo": "Pacote Claude Code — CLAUDE.md global + 7 subagentes (instalar pelo INSTALAR.md)",
-      "data": "2026-11-27T09:30",
-      "arquivo": "claude-pack/INSTALAR.md"
-    },
-    {
-      "id": "agents-md",
-      "tipo": "prompt",
-      "fixo": true,
-      "projeto": "Jeziel · Codex",
-      "titulo": "AGENTS.md v3.1 — multiagentes com subagentes reais (colar nas instruções do Codex)",
-      "data": "2026-11-26T17:50",
-      "arquivo": "agents/AGENTS.md"
-    },
-    {
-      "id": "prompt-estrela-favorito",
+      "id": "lote-modelos-59",
       "tipo": "prompt",
       "projeto": "elaw adv · Gerador de peças",
-      "titulo": "Prompt — Estrela de favorito igual ao mock",
-      "data": "2026-11-26T16:35",
-      "arquivo": "prompts/2026-11-26-estrela-favorito.md"
+      "titulo": "Lote inicial — 59 modelos para importação (JSON + índice)",
+      "data": "2026-11-30T12:00",
+      "arquivo": "modelos/LEIA-ME.md"
     },
     {
       "id": "treino-2026-11-26",
