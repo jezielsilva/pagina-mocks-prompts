@@ -1,7 +1,7 @@
 # Lote inicial — 59 modelos do sistema (importação)
 
 - Arquivo para importar: **[lote-inicial-59-modelos.json](https://raw.githubusercontent.com/jezielsilva/pagina-mocks-prompts/main/modelos/lote-inicial-59-modelos.json)** (formato `versao: 1` da Issue #54).
-- Classificações com os nomes EXATOS do catálogo padrão (25 categorias / 41 subcategorias). Modelos "Gerais" vão com `classificacoes: []`. Trabalhista, Penal, Tributário e Administrativo vão só com a categoria (`subcategoria: null`), porque não têm subcategorias no catálogo.
+- Classificações com os nomes EXATOS do catálogo padrão (25 categorias / 41 subcategorias). Os 12 modelos gerais foram encaixados em Direito Civil (mandato e honorários em Direito Contratual; declaração de hipossuficiência em Direito das Pessoas; notificação e acordo em Direito das Obrigações; peças processuais genéricas só na categoria). Trabalhista, Penal, Tributário e Administrativo vão só com a categoria (`subcategoria: null`), porque não têm subcategorias no catálogo.
 - `origemRecomendada`: `manual` (peças iniciais/extrajudiciais) ou `processo` (peças dentro de um processo já existente). **Confirmar se o importador aceita `processo`**; se só aceitar `manual`, trocar em lote.
 - Campos padronizados em grupos (Cliente, Parte contrária, Advogado, Processo, Conteúdo, Valores, Dados gerais e grupos específicos). Formatos usados: Texto, CpfCnpj, NumeroProcesso, Moeda, MoedaExtenso, DataExtenso, Lista.
 - Texto jurídico revisado pela legislação vigente até a data, mas **cada modelo deve passar por revisão de advogado antes de ir para produção**.
@@ -10,18 +10,18 @@
 
 | # | Nome | Categoria › Subcategoria | Origem |
 |---|---|---|---|
-| 1 | Procuração Ad Judicia et Extra | Geral (sem classificação) | manual |
-| 2 | Substabelecimento | Geral (sem classificação) | processo |
-| 3 | Declaração de Hipossuficiência | Geral (sem classificação) | manual |
-| 4 | Contrato de Honorários Advocatícios | Geral (sem classificação) | manual |
-| 5 | Notificação Extrajudicial | Geral (sem classificação) | manual |
-| 6 | Juntada de Documentos | Geral (sem classificação) | processo |
-| 7 | Manifestação / Petição Simples | Geral (sem classificação) | processo |
-| 8 | Pedido de Habilitação nos Autos | Geral (sem classificação) | processo |
-| 9 | Embargos de Declaração | Geral (sem classificação) | processo |
-| 10 | Recurso de Apelação | Geral (sem classificação) | processo |
-| 11 | Agravo de Instrumento | Geral (sem classificação) | processo |
-| 12 | Acordo Extrajudicial | Geral (sem classificação) | manual |
+| 1 | Procuração Ad Judicia et Extra | Direito Civil › Direito Contratual | manual |
+| 2 | Substabelecimento | Direito Civil › Direito Contratual | processo |
+| 3 | Declaração de Hipossuficiência | Direito Civil › Direito das Pessoas | manual |
+| 4 | Contrato de Honorários Advocatícios | Direito Civil › Direito Contratual | manual |
+| 5 | Notificação Extrajudicial | Direito Civil › Direito das Obrigações | manual |
+| 6 | Juntada de Documentos | Direito Civil | processo |
+| 7 | Manifestação / Petição Simples | Direito Civil | processo |
+| 8 | Pedido de Habilitação nos Autos | Direito Civil | processo |
+| 9 | Embargos de Declaração | Direito Civil | processo |
+| 10 | Recurso de Apelação | Direito Civil | processo |
+| 11 | Agravo de Instrumento | Direito Civil | processo |
+| 12 | Acordo Extrajudicial | Direito Civil › Direito das Obrigações | manual |
 | 13 | Ação de Cobrança | Direito Civil › Direito das Obrigações | manual |
 | 14 | Ação Monitória | Direito Civil › Direito das Obrigações | manual |
 | 15 | Execução de Título Extrajudicial | Direito Civil › Direito das Obrigações | manual |

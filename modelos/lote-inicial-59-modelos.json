@@ -121,7 +121,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito Contratual"
+        }
+      ]
     },
     {
       "referencia": "geral-substabelecimento",
@@ -222,7 +227,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito Contratual"
+        }
+      ]
     },
     {
       "referencia": "geral-hipossuficiencia",
@@ -302,7 +312,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito das Pessoas"
+        }
+      ]
     },
     {
       "referencia": "geral-honorarios",
@@ -438,7 +453,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito Contratual"
+        }
+      ]
     },
     {
       "referencia": "geral-notificacao",
@@ -602,7 +622,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito das Obrigações"
+        }
+      ]
     },
     {
       "referencia": "geral-juntada",
@@ -696,7 +721,12 @@
           "formato": "Texto"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-manifestacao",
@@ -790,7 +820,12 @@
           "formato": "Texto"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-habilitacao",
@@ -884,7 +919,12 @@
           "formato": "DataExtenso"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-embargos-declaracao",
@@ -992,7 +1032,12 @@
           "formato": "Texto"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-apelacao",
@@ -1107,7 +1152,12 @@
           "formato": "Lista"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-agravo-instrumento",
@@ -1229,7 +1279,12 @@
           "formato": "Texto"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": null
+        }
+      ]
     },
     {
       "referencia": "geral-acordo",
@@ -1386,7 +1441,12 @@
           "formato": "Texto"
         }
       ],
-      "classificacoes": []
+      "classificacoes": [
+        {
+          "categoria": "Direito Civil",
+          "subcategoria": "Direito das Obrigações"
+        }
+      ]
     },
     {
       "referencia": "civil-cobranca",
