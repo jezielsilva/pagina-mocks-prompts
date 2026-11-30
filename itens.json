@@ -1,6 +1,14 @@
 {
-  "atualizado": "2026-11-30T16:20",
+  "atualizado": "2026-11-30T17:00",
   "itens": [
+    {
+      "id": "plano-migracao-caminho",
+      "tipo": "prompt",
+      "projeto": "elaw adv · Documentos/Anexos",
+      "titulo": "Plano — remover 'itens' do caminho dos arquivos + migração em background (S3 + banco)",
+      "data": "2026-11-30T17:00",
+      "arquivo": "prompts/2026-11-30-plano-migracao-caminho-arquivos.md"
+    },
     {
       "id": "lote-modelos-59",
       "tipo": "prompt",
