@@ -133,6 +133,7 @@ textarea.inp{height:76px;padding:10px 12px;resize:vertical}
 .rm button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;text-align:left}.rm button:hover{background:var(--s50)}.rm button:disabled{opacity:.4;cursor:not-allowed}.rm .dg{color:#dc2626}.rm hr{border:0;border-top:1px solid var(--border);margin:4px 0}
 .bulk{position:sticky;top:0;z-index:5;display:none;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:var(--p-d);color:#fff;border-radius:12px 12px 0 0}.bulk.on{display:flex}.bulk .btn{background:#fff}
 .flt{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-bottom:1px solid var(--border)}
+.bx.wide{width:min(980px,94vw)}@media print{.sb,.hd,.tabs,.flt,.act,[data-rf],.btn{display:none!important}}
 .hl-log{padding:10px 0;border-bottom:1px solid var(--border)}
 </style>
 </head>
@@ -207,7 +208,7 @@ textarea.inp{height:76px;padding:10px 12px;resize:vertical}
     <div><label class="l">Descrição</label><textarea class="inp" id="dsc" placeholder="O que foi feito — aparece no relatório enviado ao cliente"></textarea></div>
     <div class="g2" style="align-items:end">
       <label class="sw"><input type="checkbox" id="fat" checked> Faturável <span class="hint" style="margin:0">— padrão vem da atividade</span></label>
-      <div><label class="l">Valor/hora</label><input class="inp" id="vh" value="R$ 350,00"></div>
+      <div><label class="l">Valor/hora <span class="lk" data-vhcfg>Configurar</span></label><input class="inp" id="vh" value="R$ 350,00"><div class="hint" id="vhO" style="margin:4px 0 0"></div></div>
     </div>
   </div>
   <div class="dr-f"><span class="hint" id="fB" style="margin:0"></span><span style="flex:1"></span><button class="btn" id="cB">Cancelar</button><button class="btn pr" id="sB">Começar a contar</button></div>
@@ -325,19 +326,31 @@ let L=[
  {dia:1,a:'Cálculos judiciais',k:'proc',vid:'p3',r:'Fernanda Rocha (estagiária)',m:90,f:1,src:'m',ds:'Verbas rescisórias'},
  {dia:2,a:'Reunião com cliente',k:'cli',vid:'c6',r:'Paula Nunes',m:60,f:1,src:'m',ds:'Carteira de cobranças'},
  {dia:2,a:'Acompanhamento processual',k:'proc',vid:'p5',r:'Jeziel Silva',m:25,f:1,src:'m',ds:'Penhora on-line'}];
-const DIAS=['Hoje, 02/12','Ontem, 01/12','Seg, 30/11','Sex, 27/11','Qui, 26/11'];
+const DIAS=(()=>{const r=[],d=new Date(2026,11,2),W=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];while(r.length<24){const w=d.getDay();if(w&&w<6){const dd=`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;r.push(r.length===0?'Hoje, '+dd:r.length===1?'Ontem, '+dd:W[w]+', '+dd);}d.setDate(d.getDate()-1);}return r;})();
+const DCURTO=d=>DIAS[d].split(', ')[1];
 L.push({dia:3,a:'Elaboração de petição inicial',k:'proc',vid:'p4',r:'Daniel Vieira',m:180,f:1,src:'m',ds:'Inicial — revisional',st:'fatd'},
  {dia:3,a:'Reunião com cliente',k:'cli',vid:'c3',r:'Jeziel Silva',m:75,f:1,src:'t',ds:'Alinhamento da estratégia',st:'fatd'},
  {dia:4,a:'Pesquisa de jurisprudência',k:'proc',vid:'p1',r:'Paula Nunes',m:120,f:1,src:'m',ds:'Juros abusivos — STJ',st:'fatd'},
  {dia:4,a:'Treinamento interno',k:'int',vid:'i2',r:'Fernanda Rocha (estagiária)',m:60,f:0,src:'m',ds:'Uso do sistema'});
+(()=>{let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280,pk=a=>a[Math.floor(rnd()*a.length)];
+ const VS=[['proc',PROC],['cli',CLI],['tar',TAR],['prz',PRZ],['aud',AUD],['atd',ATD],['int',INT]];
+ for(let d=5;d<24;d++)USR.forEach(u=>{const n=2+Math.floor(rnd()*3);for(let i=0;i<n;i++){const[k,arr]=rnd()<.45?VS[0]:pk(VS);const x=pk(arr);const at=pk(ATV.filter(a=>a.s.includes(k)))||ATV[0];
+  L.push({dia:d,a:at.n,k,vid:x.id,r:u,m:[30,45,60,75,90,120,150,180][Math.floor(rnd()*8)],f:at.f,src:rnd()<.5?'t':'m',ds:'',st:at.f&&d>=8?'fatd':null});}});})();
 let UID=0;const ME='Jeziel Silva';const nid=()=>'l'+(++UID);
 L.forEach(e=>{e.id=nid();e.h=[[DIAS[e.dia]+' · 18:00',e.r,e.src==='t'?'Criado pelo cronômetro':'Criado manualmente']];if(e.st==='fatd')e.h.push(['01/12 · 10:12','Financeiro','Enviado para cobrança — edição bloqueada']);});
-const SK='ts-mock-v2';try{const sv=JSON.parse(localStorage.getItem(SK)||'null');if(sv){L=sv.L;UID=sv.U;}}catch(_){}
+const SK='ts-mock-v3';try{const sv=JSON.parse(localStorage.getItem(SK)||'null');if(sv){L=sv.L;UID=sv.U;}}catch(_){}
 const persist=()=>{try{localStorage.setItem(SK,JSON.stringify({L,U:UID}));}catch(_){}};
 const META=()=>{try{return +(localStorage.getItem('ts-meta-'+ME)||40);}catch(_){return 40;}};
 const now=()=>{const d=new Date();return `Hoje · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
 const log=(e,t)=>{(e.h=e.h||[]).push([now(),ME,t]);};
 const lk=e=>e.st==='fatd';
+let VH={c:{c3:450,c6:300},u:{'Fernanda Rocha (estagiária)':150,'Daniel Vieira':400}};try{const v=JSON.parse(localStorage.getItem('ts-vh')||'null');if(v)VH=v;}catch(_){}
+const cliOf=(k,vid)=>relCli({k,vid});
+function rateInfo(k,vid,r,a){const c=cliOf(k,vid),at=ATV.find(x=>x.n===a);if(at&&!at.f)return{v:0,o:'atividade não faturável'};
+ if(c&&VH.c[c])return{v:+VH.c[c],o:'contrato do cliente '+cli(c).n};if(VH.u[r])return{v:+VH.u[r],o:'valor do profissional '+r};if(at)return{v:at.v,o:'atividade '+at.n};return{v:0,o:'sem valor definido'};}
+const vhOf=e=>e.vh!=null?e.vh:rateInfo(e.k,e.vid,e.r,e.a).v;
+const val=e=>e.f?Math.round(vhOf(e)*e.m/60):0;
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const fmt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}`;
 const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
 const chip=(k,id)=>{const v=VT[k];return `<span class="vc" style="--c:${v.c};--c-lt:${v.lt}" title="${esc(label(k,id))}">${ic(v.i)}${v.n.split(' ')[0]}: ${esc(label(k,id))}</span>`;};
@@ -407,14 +420,14 @@ function flt(){return L.filter(e=>{if(FL.p==='d'&&e.dia!==0)return false;if(FL.p
  if(FL.q&&!match(FL.q,e.a,e.ds,e.r,label(e.k,e.vid)))return false;return true;});}
 const wk=()=>L.filter(e=>e.dia<=2&&e.r===ME).reduce((a,e)=>a+e.m,0);
 P.ts=(f)=>{CTX=null;if(f!==undefined)FL.f=f||null;
- const mt=META(),w=wk(),fm=L.filter(e=>e.f).reduce((a,e)=>a+e.m,0);
- return `<div class="top"><div><h1>Timesheet</h1><p class="sub">Gestão: semana, mês, revisão e relatórios. O dia a dia fica no drawer (⏱ no topo).</p></div><div class="act"><button class="btn" id="tsMan">${ic('plus')}Lançar tempo</button><button class="btn" data-rt="r">${ic('doc')}Relatório</button></div></div>
- <div class="kpis">${[['clock','Hoje (você)',fmt(L.filter(e=>e.dia===0&&e.r===ME).reduce((a,e)=>a+e.m,0)),''],['target',`Sua semana · meta ${mt}h <a class="lk" style="color:var(--p);cursor:pointer" data-x="meta">alterar</a>`,`${fmt(w)} / ${mt}h`,`<div style="height:6px;background:var(--p-lt);border-radius:4px;margin-top:6px"><div style="height:6px;border-radius:4px;background:${w>=mt*60?'var(--ok)':'var(--p)'};width:${Math.min(100,w/(mt*60)*100)}%"></div></div>`],['money','Faturável (filtro atual)',fmt(fm),''],['alert','A revisar',`<a style="cursor:pointer" data-x="frev">${L.filter(e=>e.auto).length}</a>`,'']].map(([i,a,b,x])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div style="flex:1"><small>${a}</small><b>${b}</b>${x}</div></div>`).join('')}</div>
+ const mt=META(),w=wk(),fm=L.filter(e=>e.f&&e.dia<=2).reduce((a,e)=>a+e.m,0);
+ return `<div class="top"><div><h1>Timesheet</h1><p class="sub">Gestão: semana, mês, revisão e relatórios. O dia a dia fica no drawer (⏱ no topo).</p></div><div class="act"><button class="btn" id="tsMan">${ic('plus')}Lançar tempo</button><button class="btn" data-vhcfg>${ic('money')}Valores por hora</button><button class="btn" data-rt="r">${ic('doc')}Relatório</button></div></div>
+ <div class="kpis">${[['clock','Hoje (você)',fmt(L.filter(e=>e.dia===0&&e.r===ME).reduce((a,e)=>a+e.m,0)),''],['target',`Sua semana · meta ${mt}h <button class="hbtn" title="Configurar meta semanal" data-x="meta" style="width:26px;height:26px;display:inline-grid;vertical-align:middle;color:var(--p)">${ic('gear')}</button>`,`${fmt(w)} / ${mt}h`,`<div style="height:6px;background:var(--p-lt);border-radius:4px;margin-top:6px"><div style="height:6px;border-radius:4px;background:${w>=mt*60?'var(--ok)':'var(--p)'};width:${Math.min(100,w/(mt*60)*100)}%"></div></div>`],['money','Faturável · valor',`${fmt(fm)} · ${brl(L.filter(e=>e.f&&e.dia<=2).reduce((a,e)=>a+val(e),0))}`,'<small>esta semana, equipe</small>'],['alert','A revisar',`<a style="cursor:pointer" data-x="frev">${L.filter(e=>e.auto).length}</a>`,'']].map(([i,a,b,x])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div style="flex:1"><small>${a}</small><b>${b}</b>${x}</div></div>`).join('')}</div>
  <div class="tabs"><button data-rt="l" class="${RT==='l'?'on':''}">Lançamentos</button><button data-rt="r" class="${RT==='r'?'on':''}">Relatório</button></div>${RT==='r'?REL():LST()}`;};
 function LST(){const ents=flt(),run=T.on?T.ctx:null;
  const opt=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`;
  const days=[...new Set(ents.map(e=>e.dia))].sort((a,b)=>a-b);
- const row=e=>`<tr data-r="${e.id}" class="${SEL.has(e.id)?'sel':''} ${lk(e)?'lock':''}"><td><input type="checkbox" data-sel="${e.id}" ${SEL.has(e.id)?'checked':''}></td><td><span class="src ${e.src==='t'?'t':''}" title="${e.src==='t'?'Cronômetro':'Manual'}">${ic(e.src==='t'?'clock':'hand')}</span></td><td><b>${esc(e.a)}</b><div class="sub">${esc(e.ds||'')}${e.hi?` · ${e.hi}–${e.hf}`:''}</div></td><td style="max-width:300px">${chip(e.k,e.vid)}</td><td class="hm">${e.r}</td><td class="r mono">${hm(e.m)}</td><td>${stBadge(e)}</td>
+ const row=e=>`<tr data-r="${e.id}" class="${SEL.has(e.id)?'sel':''} ${lk(e)?'lock':''}"><td><input type="checkbox" data-sel="${e.id}" ${SEL.has(e.id)?'checked':''}></td><td><span class="src ${e.src==='t'?'t':''}" title="${e.src==='t'?'Cronômetro':'Manual'}">${ic(e.src==='t'?'clock':'hand')}</span></td><td><b>${esc(e.a)}</b><div class="sub">${esc(e.ds||'')}${e.hi?` · ${e.hi}–${e.hf}`:''}</div></td><td style="max-width:300px">${chip(e.k,e.vid)}</td><td class="hm">${e.r}</td><td class="r mono">${hm(e.m)}<div class="sub">${e.f?brl(val(e)):'—'}</div></td><td>${stBadge(e)}</td>
  <td><div class="ra">${lk(e)?'':`<button class="hbtn" title="Continuar (novo cronômetro igual)" data-x="cont">${ic('play')}</button><button class="hbtn" title="Editar" data-x="edit">${ic('edit')}</button>`}<button class="hbtn" title="Mais ações" data-x="menu">${ic('more')}</button></div></td></tr>`;
  const all=ents.length&&ents.every(e=>SEL.has(e.id));
  return `<div class="card"><div class="bulk ${SEL.size?'on':''}" id="bulk"><b>${SEL.size} selecionado(s) · ${fmt(L.filter(e=>SEL.has(e.id)).reduce((a,e)=>a+e.m,0))}</b><span style="flex:1"></span>
@@ -431,32 +444,49 @@ function LST(){const ents=flt(),run=T.on?T.ctx:null;
 
 const bar=(v,mx,c)=>`<div style="background:var(--p-lt);border-radius:6px;height:10px;width:100%"><div style="height:10px;border-radius:6px;width:${Math.round(v/mx*100)}%;background:${c||'var(--p)'}"></div></div>`;
 const RTB=(h,rows)=>`<table class="tb"><thead><tr>${h.map((x,i)=>`<th class="${i?'r':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i?'r mono':''}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+let RF={p:'m',r:'',c:'',f:''};
 function REL(){
- const U=USR,dias=['02/11','03','04','05','06','09','10','11','12','13','16','17','18','19','20','23','24','25','26','27'];
- const fd=[300,340,280,410,220,360,390,300,330,250,420,380,350,290,200,400,370,440,310,260],nf=[60,40,90,50,80,70,30,60,50,90,40,60,70,80,60,50,40,30,70,60];
- const W=900,H=220,mxD=520,bw=W/dias.length;
- const col=`<svg viewBox="0 0 ${W} ${H+24}" style="width:100%;height:auto">${[0,4,8].map(h=>`<line x1="0" x2="${W}" y1="${H-h*60/mxD*H}" y2="${H-h*60/mxD*H}" stroke="var(--border)"/><text x="2" y="${H-h*60/mxD*H-3}" font-size="11" fill="var(--text2)">${h}h</text>`).join('')}${dias.map((d,i)=>{const x=i*bw+bw*.2,w=bw*.6,h1=fd[i]/mxD*H,h2=nf[i]/mxD*H;return `<rect x="${x}" y="${H-h1}" width="${w}" height="${h1}" rx="3" fill="var(--p)"><title>${d}: ${fmt(fd[i])} faturável</title></rect><rect x="${x}" y="${H-h1-h2}" width="${w}" height="${h2}" rx="3" fill="#c9b8ef"><title>${d}: ${fmt(nf[i])} não faturável</title></rect><text x="${x+w/2}" y="${H+16}" font-size="11" text-anchor="middle" fill="var(--text2)">${d}</text>`}).join('')}</svg>`;
- const at=[['Peças',1450,'#6d3fd1'],['Estudo e pesquisa',710,'#2f80ed'],['Audiências',620,'#e07b1f'],['Reuniões',540,'#1fa37a'],['Acompanhamento',480,'#c94f9b'],['Cálculos',250,'#8a6d1f'],['Interno',480,'#9aa0ab']];
- const tot=at.reduce((x,a)=>x+a[1],0);let acc=0;const R=70,C=2*Math.PI*R;
- const donut=`<svg viewBox="0 0 200 200" style="width:190px;flex:none"><g transform="rotate(-90 100 100)">${at.map(a=>{const l=a[1]/tot*C,o=-acc;acc+=l;return `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${a[2]}" stroke-width="30" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${o}"><title>${a[0]}: ${fmt(a[1])}</title></circle>`}).join('')}</g><text x="100" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)">${fmt(tot)}</text><text x="100" y="118" text-anchor="middle" font-size="11" fill="var(--text2)">no mês</text></svg>`;
- const cl=CLI.map((c,i)=>[c.n,[1520,380,1180,640,300,820][i],[1260,300,1080,520,240,700][i],[7350,1750,6300,3000,1400,4100][i]]).sort((a,b)=>b[1]-a[1]);const mx=cl[0][1];
- const rs=[[U[0],2010,1650,9600],[U[1],1620,1380,9600],[U[3],1440,1210,9600],[U[2],900,450,7200]];
- const brl=v=>'R$ '+v.toLocaleString('pt-BR');
- const leg=(c,t)=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="width:10px;height:10px;border-radius:3px;background:${c}"></i>${t}</span>`;
- return `<div class="card box" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><select class="inp" style="width:auto"><option>Novembro/2026</option><option>Esta semana</option><option>Período…</option></select><select class="inp" style="width:auto"><option>Toda a equipe</option>${U.map(u=>`<option>${u}</option>`).join('')}</select><select class="inp" style="width:auto"><option>Todos os clientes</option>${CLI.map(c=>`<option>${c.n}</option>`).join('')}</select><select class="inp" style="width:auto"><option>Faturável e não faturável</option><option>Só faturável</option></select><span style="flex:1"></span><button class="btn sm">${ic('doc')}PDF</button><button class="btn sm">${ic('doc')}Excel</button></div>
- <div class="kpis">${[['clock','Total da equipe no mês','75h 30'],['money','Faturável','58h 00 · 77%'],['hand','Não faturável','17h 30'],['money','Valor a faturar','R$ 23.900']].map(([i,a,b])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div><small>${a}</small><b>${b}</b></div></div>`).join('')}</div>
- <div class="card box" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>Horas por dia — equipe toda</h3><div class="sub">${leg('var(--p)','Faturável')}${leg('#c9b8ef','Não faturável')}</div></div>${col}</div>
- <div class="det"><div class="card box"><h3>Horas por cliente</h3><p class="sub">Escura = total · clara = faturável · à direita, valor a faturar.</p>
- ${cl.map(c=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${c[0]}</b><span class="mono">${fmt(c[1])} · ${brl(c[3])}</span></div><div style="position:relative;height:12px;background:var(--p-lt);border-radius:6px"><div style="position:absolute;inset:0 auto 0 0;width:${c[1]/mx*100}%;background:#c9b8ef;border-radius:6px"></div><div style="position:absolute;inset:0 auto 0 0;width:${c[2]/mx*100}%;background:var(--p);border-radius:6px"></div></div></div>`).join('')}</div>
- <div class="card box"><h3>Por tipo de atividade</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut}<div style="flex:1;min-width:180px">${at.map(a=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">${leg(a[2],a[0])}<span class="mono">${fmt(a[1])} · ${Math.round(a[1]/tot*100)}%</span></div>`).join('')}</div></div></div></div>
- <div class="card box" style="margin-top:16px"><h3>Equipe — produtividade no mês</h3><p class="sub">Barra = horas lançadas contra a meta do mês; marcação clara = parte faturável.</p>
- ${rs.map(r=>`<div style="display:grid;grid-template-columns:220px 1fr 170px;gap:14px;align-items:center;margin:12px 0"><b>${r[0]}</b><div style="position:relative;height:16px;background:var(--p-lt);border-radius:8px"><div style="position:absolute;inset:0 auto 0 0;width:${Math.min(100,r[1]/r[3]*100)}%;background:var(--p);border-radius:8px"></div><div style="position:absolute;inset:0 auto 0 0;width:${r[2]/r[3]*100}%;background:#c9b8ef;opacity:.55;border-radius:8px"></div></div><span class="mono">${fmt(r[1])} / ${fmt(r[3])} · ${Math.round(r[1]/r[3]*100)}%</span></div>`).join('')}</div>
- <div class="card box" style="margin-top:16px"><h3>Por processo</h3><p class="sub">Tempo investido × valor faturado: mostra processo que dá prejuízo.</p>
- ${RTB(['Processo','Cliente','Horas','Faturável','Valor'],PROC.slice(0,5).map((p,i)=>[`<span class="mono">${p.num}</span><div class="sub">${p.t}</div>`,cli(p.cli).n,['18h 40','14h 10','9h 20','6h 50','4h 30'][i],['16h 00','13h 00','8h 00','5h 00','2h 00'][i],['R$ 5.600','R$ 4.550','R$ 2.800','R$ 1.750','R$ 700 ⚠ abaixo do custo'][i]]))}</div>
- <div class="card box" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Extrato para o cliente (prévia)</h3><button class="btn pr sm">${ic('doc')}Gerar extrato</button></div><p class="sub">Só lançamentos faturáveis, sem valores internos.</p>
- <div style="border:1px solid var(--border);border-radius:10px;padding:16px;font-family:Georgia,serif"><b>${CLI[0].n} — serviços de novembro/2026</b><div class="sub">Processo ${PROC[0].num} · ${PROC[0].t}</div>
- ${RTB(['Data e serviço','Profissional','Horas'],[['03/11 · Reunião de alinhamento com a cliente',U[0],'1h 00'],['10/11 · Análise da inicial e documentos',U[0],'2h 30'],['18/11 · Pesquisa de jurisprudência',U[1],'3h 00'],['25/11 · Elaboração da contestação',U[0],'6h 00'],['28/11 · Audiência de conciliação',U[1],'3h 30']])}
- <p style="text-align:right;margin:10px 0 0"><b>Total: 16h 00 · R$ 5.600,00</b></p></div></div>`;}
+ const U=USR,inP=e=>RF.p==='d'?e.dia===0:RF.p==='w'?e.dia<=2:true;
+ const E=L.filter(e=>inP(e)&&(!RF.r||e.r===RF.r)&&(!RF.c||relCli(e)===RF.c)&&(RF.f!=='f'||e.f));
+ const S=a=>a.reduce((x,e)=>x+e.m,0),V=a=>a.reduce((x,e)=>x+val(e),0);
+ const tot=S(E),fat=S(E.filter(e=>e.f)),nf=tot-fat,vt=V(E);
+ const opt=(v,t,c)=>`<option value="${v}" ${c===v?'selected':''}>${t}</option>`;
+ const leg=(c,t)=>`<span style="display:inline-flex;align-items:center;gap:6px;margin-right:14px"><i style="width:10px;height:10px;border-radius:3px;background:${c};flex:none"></i>${t}</span>`;
+ const grp=(fn)=>{const m={};E.forEach(e=>{const k=fn(e)||'—';(m[k]=m[k]||[]).push(e);});return Object.entries(m).map(([k,a])=>({k,a,t:S(a),f:S(a.filter(e=>e.f)),v:V(a)})).sort((x,y)=>y.t-x.t);};
+ if(!E.length)return filt()+'<div class="card box sub" style="text-align:center;padding:40px">Nenhum lançamento nesse filtro.</div>';
+ function filt(){return `<div class="card box" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><select class="inp" style="width:auto" data-rf="p">${opt('d','Hoje',RF.p)}${opt('w','Esta semana',RF.p)}${opt('m','Últimos 30 dias',RF.p)}</select><select class="inp" style="width:auto" data-rf="r">${opt('','Toda a equipe',RF.r)}${U.map(u=>opt(u,u,RF.r)).join('')}</select><select class="inp" style="width:auto" data-rf="c">${opt('','Todos os clientes',RF.c)}${CLI.map(c=>opt(c.id,c.n,RF.c)).join('')}</select><select class="inp" style="width:auto" data-rf="f">${opt('','Faturável e não faturável',RF.f)}${opt('f','Só faturável',RF.f)}</select><span style="flex:1"></span><button class="btn sm" data-x="rcsv">${ic('doc')}Excel (CSV)</button><button class="btn sm" onclick="print()">${ic('doc')}PDF</button></div>`;}
+ // por dia
+ const ds=[...new Set(E.map(e=>e.dia))].sort((a,b)=>b-a),W=Math.max(600,ds.length*46),H=200;
+ const dd=ds.map(d=>{const a=E.filter(e=>e.dia===d);return[d,S(a.filter(e=>e.f)),S(a.filter(e=>!e.f))];}),mxD=Math.max(60,...dd.map(x=>x[1]+x[2])),bw=W/ds.length,stp=Math.max(60,Math.ceil(mxD/4/60)*60);
+ const col=`<svg viewBox="0 0 ${W} ${H+24}" style="width:100%;height:auto;max-height:260px">${[1,2,3,4].map(i=>i*stp).filter(v=>v<=mxD).map(v=>`<line x1="0" x2="${W}" y1="${H-v/mxD*H}" y2="${H-v/mxD*H}" stroke="var(--border)"/><text x="2" y="${H-v/mxD*H-3}" font-size="11" fill="var(--text2)">${v/60}h</text>`).join('')}${dd.map(([d,f,n],i)=>{const x=i*bw+bw*.2,w=bw*.6,h1=f/mxD*H,h2=n/mxD*H;return `<g><title>${DIAS[d]} — faturável ${fmt(f)} · não faturável ${fmt(n)}</title><rect x="${x}" y="${H-h1}" width="${w}" height="${h1}" rx="3" fill="var(--p)"/><rect x="${x}" y="${H-h1-h2}" width="${w}" height="${h2}" rx="3" fill="#c9b8ef"/></g><text x="${x+w/2}" y="${H+16}" font-size="11" text-anchor="middle" fill="var(--text2)">${DCURTO(d).slice(0,5)}</text>`}).join('')}</svg>`;
+ // clientes
+ const cl=grp(e=>{const c=relCli(e);return c?cli(c).n:'Interno do escritório';}),mx=cl[0].t;
+ // atividades por grupo
+ const CO=['#6d3fd1','#2f80ed','#1fa37a','#e07b1f','#c94f9b','#8a6d1f','#9aa0ab','#5b6472'];
+ const at=grp(e=>(ATV.find(x=>x.n===e.a)||{g:'Outros'}).g);let acc=0;const R=70,C=2*Math.PI*R;
+ const donut=`<svg viewBox="0 0 200 200" style="width:190px;flex:none"><g transform="rotate(-90 100 100)">${at.map((a,i)=>{const l=a.t/tot*C,o=-acc;acc+=l;return `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${CO[i%8]}" stroke-width="30" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${o}"><title>${a.k}: ${fmt(a.t)}</title></circle>`}).join('')}</g><text x="100" y="98" text-anchor="middle" font-size="20" font-weight="700" fill="var(--text)">${fmt(tot)}</text><text x="100" y="118" text-anchor="middle" font-size="11" fill="var(--text2)">no período</text></svg>`;
+ // equipe
+ const wks=RF.p==='d'?.2:RF.p==='w'?.6:4.3;const mt=u=>u===ME?META():40;
+ const eq=U.filter(u=>!RF.r||u===RF.r).map(u=>{const a=E.filter(e=>e.r===u);return{u,t:S(a),f:S(a.filter(e=>e.f)),v:V(a),m:Math.round(mt(u)*60*wks)};});
+ // processos
+ const pr=grp(e=>relProc(e)||'').filter(x=>x.k!=='—').slice(0,8);
+ // extrato
+ const xc=RF.c||(cl.find(c=>c.k!=='Interno do escritório')&&CLI.find(c=>c.n===cl.find(c=>c.k!=='Interno do escritório').k)?.id);
+ const xe=L.filter(e=>inP(e)&&relCli(e)===xc&&e.f).sort((a,b)=>b.dia-a.dia);
+ window.__REL=E;
+ return filt()+`<div class="kpis">${[['clock','Total no período',fmt(tot)],['money','Faturável',`${fmt(fat)} · ${tot?Math.round(fat/tot*100):0}%`],['hand','Não faturável',fmt(nf)],['money','Valor a faturar',brl(vt)]].map(([i,a,b])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div><small>${a}</small><b>${b}</b></div></div>`).join('')}</div>
+ <div class="card box" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h3>Horas por dia</h3><div class="sub">${leg('var(--p)','Faturável')}${leg('#c9b8ef','Não faturável')}</div></div><div style="overflow-x:auto">${col}</div></div>
+ <div class="det"><div class="card box"><h3>Horas por cliente</h3><p class="sub">Escura = faturável · clara = total · à direita, valor. Clique para filtrar.</p>
+ ${cl.map(c=>{const id=(CLI.find(x=>x.n===c.k)||{}).id;return `<div style="margin:12px 0;${id?'cursor:pointer':''}" ${id?`data-rc="${id}"`:''}><div style="display:flex;justify-content:space-between;gap:8px"><b>${c.k}</b><span class="mono">${fmt(c.t)} · ${brl(c.v)}</span></div><div style="position:relative;height:12px;background:var(--p-lt);border-radius:6px"><div style="position:absolute;inset:0 auto 0 0;width:${c.t/mx*100}%;background:#c9b8ef;border-radius:6px"></div><div style="position:absolute;inset:0 auto 0 0;width:${c.f/mx*100}%;background:var(--p);border-radius:6px"></div></div></div>`}).join('')}</div>
+ <div class="card box"><h3>Por tipo de atividade</h3><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">${donut}<div style="flex:1;min-width:200px">${at.map((a,i)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)">${leg(CO[i%8],a.k)}<span class="mono">${fmt(a.t)} · ${Math.round(a.t/tot*100)}%</span></div>`).join('')}</div></div></div></div>
+ <div class="card box" style="margin-top:16px"><h3>Equipe — produtividade</h3><p class="sub">Horas lançadas contra a meta de cada um no período (a meta semanal é definida por cada usuário). Escura = faturável.</p>
+ ${eq.map(r=>`<div style="display:grid;grid-template-columns:minmax(140px,220px) 1fr minmax(150px,230px);gap:14px;align-items:center;margin:12px 0"><b>${r.u}</b><div style="position:relative;height:16px;background:var(--p-lt);border-radius:8px"><div style="position:absolute;inset:0 auto 0 0;width:${Math.min(100,r.t/r.m*100)}%;background:#c9b8ef;border-radius:8px"></div><div style="position:absolute;inset:0 auto 0 0;width:${Math.min(100,r.f/r.m*100)}%;background:var(--p);border-radius:8px"></div></div><span class="mono">${fmt(r.t)} / ${fmt(r.m)} · ${Math.round(r.t/r.m*100)}% · ${brl(r.v)}</span></div>`).join('')}</div>
+ <div class="card box" style="margin-top:16px"><h3>Por processo</h3><p class="sub">Tempo investido × valor faturado. Valor/hora médio abaixo de R$ 250 aparece em alerta.</p>
+ ${RTB(['Processo','Cliente','Horas','Faturável','Valor','R$/h médio'],pr.map(x=>{const p=proc(x.k),mh=x.t?x.v/(x.t/60):0;return[`<a style="cursor:pointer" data-go="proc|${p.id}"><span class="mono">${p.num}</span></a><div class="sub">${p.t}</div>`,cli(p.cli).n,fmt(x.t),fmt(x.f),brl(x.v),mh<250?`<span class="bd w">${brl(mh)} ⚠</span>`:brl(mh)];}))}</div>
+ <div class="card box" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Extrato para o cliente (prévia)</h3><button class="btn pr sm" onclick="print()">${ic('doc')}Gerar extrato</button></div><p class="sub">Só lançamentos faturáveis do período, sem valores internos. Escolha o cliente no filtro acima.</p>
+ ${xc?`<div style="border:1px solid var(--border);border-radius:10px;padding:16px;font-family:Georgia,serif"><b>${cli(xc).n} — serviços prestados</b><div class="sub">${RF.p==='d'?'Hoje':RF.p==='w'?'Esta semana':'Últimos 30 dias'}</div>
+ ${RTB(['Data e serviço','Profissional','Horas'],xe.map(e=>[`${DCURTO(e.dia)} · ${esc(e.a)}${e.ds?' — '+esc(e.ds):''}<div class="sub">${VT[e.k].n}: ${esc(label(e.k,e.vid))}</div>`,e.r,fmt(e.m)]))}
+ <p style="text-align:right;margin:10px 0 0"><b>Total: ${fmt(S(xe))} · ${brl(V(xe))}</b></p></div>`:'<p class="sub">Sem cliente no período.</p>'}</div>`;}
 const TIT={home:'Home',procs:'Processos',proc:'Processo',clis:'Clientes',cli:'Cliente',agenda:'Agenda e prazos',tarefas:'Tarefas',pubs:'Publicações',atends:'Atendimentos',gerador:'Gerador de Peças',ts:'Timesheet'};
 const NAVOF={proc:'procs',cli:'clis'};
 function go(p,arg){$('#main').innerHTML=P[p](arg);$('#hdT').textContent=TIT[p];$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(NAVOF[p]||p)));$('#hClock').classList.toggle('ctx',!!CTX);$('#hClock').title=CTX?`Timesheet — contexto: ${VT[CTX.k].n} ${label(CTX.k,CTX.id)}`:'Timesheet — meu dia';const t=$('#tsMan');if(t)t.onclick=()=>openB({mode:'h'});window.scrollTo(0,0);}
@@ -508,6 +538,7 @@ function openB(o){if(o.mode==='c'&&T.on){toast('Já existe um cronômetro rodand
  const E=B.edit&&L.find(x=>x.id===B.edit);if(E){$('#aIn').value=E.a;B.atv=E.a;$('#rIn').value=E.r;$('#dsc').value=E.ds||'';$('#fat').checked=!!E.f;if(E.hi){setMode('i');$('#hI').value=E.hi;$('#hF').value=E.hf;}else{setMode('h');$('#hD').value=hm(E.m);}$('#modes').style.display='none';$('#tB').textContent='Editar lançamento';$('#sB').textContent='Salvar alterações';}
  else if(B.bulk){$('#modes').style.display='none';$('#tB').textContent=`Mover ${B.bulk.length} lançamento(s)`;$('#sB').textContent='Mover';}
  else $('#modes').style.display='';
+ updVH();if(E&&E.vh!=null)$('#vh').value=brl(E.vh)+',00';
  $('#fB').textContent=B.edit||B.bulk?'':o.id?'Vínculo preenchido pela tela em que você está.':'';
  $('#backB').style.display=$('#drA').classList.contains('on')?'':'none';$('#ovB').classList.add('on');$('#drB').classList.add('on');setTimeout(()=>(B.vid?$('#aIn'):$('#vIn')).focus(),260);}
 const closeB=()=>{$('#ovB').classList.remove('on');$('#drB').classList.remove('on');};
@@ -539,24 +570,26 @@ function ac(inp,list,src,pick){let hl=-1,items=[];
   if(e.key==='Enter'&&items[hl]){e.preventDefault();pick(items[hl]);inp.value=items[hl].l;list.classList.remove('on');}});
  list.addEventListener('mousedown',e=>{const d=e.target.closest('[data-ix]');if(d){const x=items[d.dataset.ix];pick(x);inp.value=x.l;list.classList.remove('on');}});}
 const match=(q,...f)=>!q||f.some(t=>norm(t||'').includes(norm(q)));
-ac($('#vIn'),$('#vAc'),q=>{const v=VT[B.k];return v.all().filter(x=>match(q,v.l(x),v.s(x))).slice(0,8).map(x=>({id:x.id,l:v.l(x),s:v.s(x)}));},x=>{B.vid=x.id;renderDer();$('#aIn').focus();});
+ac($('#vIn'),$('#vAc'),q=>{const v=VT[B.k];return v.all().filter(x=>match(q,v.l(x),v.s(x))).slice(0,8).map(x=>({id:x.id,l:v.l(x),s:v.s(x)}));},x=>{B.vid=x.id;renderDer();updVH();$('#aIn').focus();});
 ac($('#aIn'),$('#aAc'),q=>{const on=ATV.filter(a=>a.on&&match(q,a.n,a.g));const sug=on.filter(a=>a.s.includes(B.k)),out=on.filter(a=>!a.s.includes(B.k));
  const r=[];if(sug.length)r.push({grp:`Sugeridas para ${VT[B.k].n}`},...sug.map(a=>({id:a.id,l:a.n,s:`${a.g} · ${a.f?'faturável · R$ '+a.v+'/h':'não faturável'}`})));
  if(out.length&&q)r.push({grp:'Outras'},...out.slice(0,6).map(a=>({id:a.id,l:a.n,s:a.g})));
  if(q&&!on.some(a=>norm(a.n)===norm(q)))r.push({grp:'Nova'},{id:'new',l:q,s:'+ Cadastrar esta atividade'});return r;},
  x=>{if(x.id==='new'){ATV.push({id:'at'+ATV.length,n:x.l,g:GR[0],f:1,v:350,s:[B.k],on:1});toast(`Atividade “${x.l}” cadastrada.`);x=ATV[ATV.length-1];}
-  else x=ATV.find(a=>a.id===x.id);B.atv=x.n;$('#fat').checked=!!x.f;$('#vh').value=x.f?`R$ ${x.v},00`:'—';});
-ac($('#rIn'),$('#rAc'),q=>USR.filter(u=>match(q,u)).map(u=>({id:u,l:u})),()=>{});
+  else x=ATV.find(a=>a.id===x.id);B.atv=x.n;$('#fat').checked=!!x.f;updVH();});
+ac($('#rIn'),$('#rAc'),q=>USR.filter(u=>match(q,u)).map(u=>({id:u,l:u})),()=>setTimeout(updVH));
+function updVH(){if(!B.vid){$('#vhO').textContent='';return;}const ri=rateInfo(B.k,B.vid,$('#rIn').value,B.atv||$('#aIn').value);$('#vh').value=ri.v?brl(ri.v)+',00':'—';$('#vhO').textContent='Vem de: '+ri.o+'. Pode alterar só neste lançamento.';}
+document.addEventListener('click',e=>{if(e.target.closest('[data-vhcfg]'))cfgVH();});
 
 $('#sB').onclick=()=>{if(!B.vid){toast('Escolha o item vinculado.');$('#vIn').focus();return;}
  if(B.bulk){B.bulk.forEach(id=>{const e=L.find(x=>x.id===id);if(e&&!lk(e)){e.k=B.k;e.vid=B.vid;log(e,'Vínculo alterado para '+label(B.k,B.vid));}});SEL.clear();persist();closeB();refresh();toast('Vínculo alterado.');return;}
  const a=B.atv||$('#aIn').value.trim();if(!a){toast('Escolha a atividade.');$('#aIn').focus();return;}
  if(B.mode==='c'){startT({k:B.k,vid:B.vid,a});closeB();renderA();return;}
  let m=90;if(B.mode==='h'){const[h,mm]=($('#hD').value||'1:00').split(':').map(Number);m=h*60+(mm||0);}else{const[a1,b1]=$('#hI').value.split(':').map(Number),[c1,d1]=$('#hF').value.split(':').map(Number);m=c1*60+d1-(a1*60+b1);}
- if(!(m>0)){toast('Duração inválida.');return;}const tm=B.mode==='i'?{hi:$('#hI').value,hf:$('#hF').value}:{hi:null,hf:null};
+ if(!(m>0)){toast('Duração inválida.');return;}const vhN=parseInt(($('#vh').value||'').replace(/[^\d,]/g,'').split(',')[0])||0,vhA=rateInfo(B.k,B.vid,$('#rIn').value,a).v,vhX=vhN!==vhA?{vh:vhN}:{vh:null};const tm=B.mode==='i'?{hi:$('#hI').value,hf:$('#hF').value}:{hi:null,hf:null};
  const E=B.edit&&L.find(x=>x.id===B.edit);
- if(E){Object.assign(E,{a,k:B.k,vid:B.vid,r:$('#rIn').value,m,f:$('#fat').checked?1:0,ds:$('#dsc').value},tm);delete E.auto;log(E,'Editado');}
- else{const n={id:nid(),dia:0,a,k:B.k,vid:B.vid,r:$('#rIn').value,m,f:$('#fat').checked?1:0,src:'m',ds:$('#dsc').value,...tm};log(n,'Criado manualmente');L.unshift(n);}
+ if(E){Object.assign(E,{a,k:B.k,vid:B.vid,r:$('#rIn').value,m,f:$('#fat').checked?1:0,ds:$('#dsc').value},tm,vhX);delete E.auto;log(E,'Editado');}
+ else{const n={id:nid(),dia:0,a,k:B.k,vid:B.vid,r:$('#rIn').value,m,f:$('#fat').checked?1:0,src:'m',ds:$('#dsc').value,...tm,...vhX};log(n,'Criado manualmente');L.unshift(n);}
  persist();closeB();renderA();refresh();toast(E?'Lançamento atualizado.':'Lançamento salvo.');};
 const refresh=()=>{const on=$('#nav a.on');if(on&&['ts','home'].includes(on.dataset.p)){const y=scrollY;go(on.dataset.p);scrollTo(0,y);}};
 
@@ -584,13 +617,14 @@ $('#mdK').onclick=()=>{T.paused=0;$('#gt').classList.remove('paused');$('#md').c
 
 /* ============ AÇÕES DA GRID ============ */
 const byId=id=>L.find(e=>e.id===id);
-const mdX=(h)=>{$('#mdXb').innerHTML=h;$('#mdX').classList.add('on');};const xX=()=>$('#mdX').classList.remove('on');
+const mdX=(h)=>{$('#mdXb').innerHTML=h;$('#mdX').classList.add('on');};const xX=()=>{$('#mdX').classList.remove('on');$('#mdXb').classList.remove('wide');};
 $('#mdX').onclick=e=>{if(e.target.id==='mdX'||e.target.closest('[data-c="x"]'))xX();};
 let RMid=null;
 function menu(btn,e){RMid=e.id;const L1=lk(e),rv=!!e.auto,lp=relProc(e),lc=relCli(e);
  const it=(a,i,t,dis,cl='')=>`<button data-m="${a}" ${dis?'disabled title="Bloqueado: já faturado"':''} class="${cl}">${ic(i)}${t}</button>`;
  $('#rm').innerHTML=it('edit','edit','Editar',L1)+it('dup','copy','Duplicar para hoje')+(rv?it('ok','check','Revisar e confirmar'):'')+it('fat','money',e.f?'Marcar como não faturável':'Marcar como faturável',L1)+it('split','split','Dividir em dois',L1)+it('mv','move','Mover vínculo',L1)+'<hr>'+(lp?it('gp','proc','Ir para o processo'):'')+(lc?it('gc','users','Ir para o cliente'):'')+it('hist','hist','Ver histórico')+'<hr>'+it('del','trash','Excluir',L1,'dg');
  const r=btn.getBoundingClientRect(),m=$('#rm');m.classList.add('on');const h=m.offsetHeight;m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';m.style.top=(r.bottom+h>innerHeight-8?r.top-h-4:r.bottom+4)+'px';}
+$('#rm').onclick=e=>{const b=e.target.closest('[data-m]');if(!b||b.disabled)return;const en=byId(RMid);if(en)act(b.dataset.m,en);};
 document.addEventListener('click',e=>{if(!e.target.closest('#rm')&&!e.target.closest('[data-x="menu"]'))$('#rm').classList.remove('on');});
 function del(ids){const bk=L.map(x=>x);L=L.filter(x=>!ids.includes(x.id)||lk(x));ids.forEach(i=>SEL.delete(i));persist();refresh();toast(`${ids.length} lançamento(s) excluído(s).`,'Desfazer',()=>{L=bk;persist();refresh();});}
 function act(a,e){$('#rm').classList.remove('on');
@@ -610,6 +644,15 @@ function act(a,e){$('#rm').classList.remove('on');
   const pm=v=>{const[h,m]=v.split(':').map(Number);return h*60+(m||0);};
   $('#spA').oninput=()=>{const r=e.m-pm($('#spA').value);$('#spB').value=r>0?hm(r):'inválido';};
   $('#spGo').onclick=()=>{const k=pm($('#spA').value);if(!(k>0&&k<e.m))return toast('Valor precisa ser menor que o total.');const n={...e,id:nid(),m:e.m-k,a:$('#spAt').value,h:[]};log(n,'Criado por divisão');e.m=k;log(e,'Dividido');L.splice(L.indexOf(e)+1,0,n);persist();xX();refresh();toast('Lançamento dividido.');};}}
+function cfgVH(){const inp=(g,k,v)=>`<input class="inp mono" style="width:120px;text-align:right" data-vh="${g}|${k}" value="${v||''}" placeholder="—">`;
+ mdX(`<h3>${ic('money')}Valor/hora — 3 níveis<button class="hbtn" style="margin-left:auto" data-c="x">${ic('x')}</button></h3>
+ <p class="sub" style="margin:0">Na hora de calcular, o sistema usa o <b>primeiro nível preenchido</b>: <b>1. Contrato do cliente</b> → <b>2. Profissional</b> → <b>3. Atividade</b>. Vazio = passa para o próximo. Em cada lançamento ainda dá para ajustar à mão.</p>
+ <div class="g2" style="align-items:start"><div><div class="sec-t">1. Por cliente (contrato)</div><table class="tb">${CLI.map(c=>`<tr><td>${c.n}</td><td class="r">${inp('c',c.id,VH.c[c.id])}</td></tr>`).join('')}</table></div>
+ <div><div class="sec-t">2. Por profissional</div><table class="tb">${USR.map(u=>`<tr><td>${u}</td><td class="r">${inp('u',u,VH.u[u])}</td></tr>`).join('')}</table>
+ <div class="sec-t" style="margin-top:14px">3. Por atividade</div><p class="sub">Definido no <a class="lk" style="color:var(--p);cursor:pointer" id="vhAt">cadastro de atividades</a> (padrão quando nada acima estiver preenchido).</p></div></div>
+ <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-c="x">Cancelar</button><button class="btn pr" id="vhGo">Salvar</button></div>`);
+ $('#mdXb').classList.add('wide');$('#vhAt').onclick=()=>{xX();$('#gerAt').click();};
+ $('#vhGo').onclick=()=>{VH={c:{},u:{}};$$('[data-vh]').forEach(i=>{const[g,k]=i.dataset.vh.split('|'),v=parseInt(i.value.replace(/\D/g,''));if(v)VH[g][k]=v;});try{localStorage.setItem('ts-vh',JSON.stringify(VH));}catch(_){}xX();refresh();if($('#drB').classList.contains('on'))updVH();toast('Valores por hora salvos.');};}
 function bulk(b){const ids=[...SEL],es=ids.map(byId).filter(Boolean),ed=es.filter(e=>!lk(e)),skip=es.length-ed.length;
  const done=t=>{persist();refresh();toast(t+(skip?` (${skip} faturado(s) ignorado(s))`:''));};
  if(b==='clr'){SEL.clear();return refresh();}
@@ -621,16 +664,18 @@ function bulk(b){const ids=[...SEL],es=ids.map(byId).filter(Boolean),ed=es.filte
   const blob=new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='timesheet.csv';a.click();return;}
  if(b==='del')return mdX(`<h3>Excluir ${ed.length} lançamento(s)?</h3><p class="sub">${skip?`${skip} já faturado(s) não serão excluídos.`:'Você pode desfazer logo em seguida.'}</p><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-c="x">Cancelar</button><button class="btn pr" id="dGo" style="background:#dc2626;border-color:#dc2626">Excluir</button></div>`)||($('#dGo').onclick=()=>{xX();del(ed.map(e=>e.id));});}
 $('#main').addEventListener('click',e=>{if(!$('#main').querySelector('.tabs'))return;
+ const rc=e.target.closest('[data-rc]');if(rc){RF.c=rc.dataset.rc;return refresh();}
  const x=e.target.closest('[data-x]'),bb=e.target.closest('[data-b]'),sl=e.target.closest('[data-sel]');
  if(sl){SEL[sl.checked?'add':'delete'](sl.dataset.sel);return refresh();}
  if(bb)return bulk(bb.dataset.b);
  if(!x)return;const a=x.dataset.x,r=x.closest('[data-r]'),en=r&&byId(r.dataset.r);
  if(a==='menu')return menu(x,en);if(en)return act(a,en);
  if(a==='all'){const ids=flt().map(e=>e.id);const on=ids.every(i=>SEL.has(i));ids.forEach(i=>SEL[on?'delete':'add'](i));return refresh();}
+ if(a==='rcsv'){const E=window.__REL||[];const rows=[['Dia','Atividade','Vínculo','Cliente','Responsável','Minutos','Faturável','Valor/h','Valor']].concat(E.map(e=>[DIAS[e.dia],e.a,label(e.k,e.vid),relCli(e)?cli(relCli(e)).n:'Interno',e.r,e.m,e.f?'Sim':'Não',vhOf(e),val(e)]));const blob=new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv'});const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='relatorio-timesheet.csv';l.click();return;}
  if(a==='stop')return askStop();if(a==='frev'){FL.st='rev';RT='l';return refresh();}if(a==='clrf'){FL.f=null;return refresh();}
  if(a==='reset'){try{localStorage.removeItem(SK);}catch(_){}location.reload();}
  if(a==='meta')return mdX(`<h3>${ic('target')}Sua meta semanal</h3><p class="sub" style="margin:0">Definida por você. Aparece no “Meu dia” e no relatório de produtividade.</p><div><label class="l">Horas por semana</label><input class="inp" id="mtV" type="number" min="1" max="80" value="${META()}"></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" data-c="x">Cancelar</button><button class="btn pr" id="mtGo">Salvar</button></div>`)||($('#mtGo').onclick=()=>{try{localStorage.setItem('ts-meta-'+ME,Math.max(1,+$('#mtV').value||40));}catch(_){}xX();refresh();renderA();toast('Meta atualizada.');});});
-$('#main').addEventListener('change',e=>{const f=e.target.closest('[data-fl]');if(f&&f.tagName==='SELECT'){FL[f.dataset.fl]=f.value;SEL.clear();refresh();}});
+$('#main').addEventListener('change',e=>{const g=e.target.closest('[data-rf]');if(g){RF[g.dataset.rf]=g.value;return refresh();}const f=e.target.closest('[data-fl]');if(f&&f.tagName==='SELECT'){FL[f.dataset.fl]=f.value;SEL.clear();refresh();}});
 let qT;$('#main').addEventListener('input',e=>{const f=e.target.closest('[data-fl="q"]');if(!f)return;clearTimeout(qT);qT=setTimeout(()=>{FL.q=f.value;refresh();const n=$('[data-fl="q"]');n.focus();n.setSelectionRange(n.value.length,n.value.length);},250);});
 setInterval(()=>{const r=$('#runT');if(r)r.textContent=hms(T.s);},1000);
 let tt;function toast(msg,act,fn){$('#toastT').textContent=msg;const a=$('#toastA');a.hidden=!act;if(act){a.textContent=act;a.onclick=()=>{$('#toast').classList.remove('on');fn();};}

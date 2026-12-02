@@ -38,6 +38,9 @@
 - Contar tempo a partir de uma tela abre **só** o drawer de contagem.
 - Relatório (gestor vê tudo): KPIs, horas por dia, por cliente, por atividade, produtividade da equipe, por processo, extrato para o cliente.
 
+### 0.y Valor/hora em 3 níveis (decidido)
+Ordem de cálculo: **1. contrato do cliente → 2. profissional → 3. atividade** (primeiro preenchido vale). Ajuste manual por lançamento grava o valor no próprio lançamento. Tela "Valores por hora" para configurar. Relatório calculado a partir dos lançamentos reais (período, responsável, cliente, faturável), com exportação CSV e PDF.
+
 ## 1. O que é
 Uma página própria **Timesheet** no menu, mais um **cronômetro global** que pode ser iniciado de várias telas do sistema e fica visível no topo enquanto conta.
 
