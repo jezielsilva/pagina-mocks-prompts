@@ -28,6 +28,16 @@
   - *Interno (não faturável):* administrativo, capacitação, prospecção, reunião interna.
 - **Totais nas telas:** detalhe do processo e do cliente mostram "Tempo neste processo/cliente" com os últimos lançamentos e "Ver no Timesheet" (página já filtrada).
 
+### 0.x Grid de lançamentos — ações
+- Linha: **▶ Continuar** (novo cronômetro com mesma atividade/vínculo) e **✎ Editar**; menu **⋮**: Editar, Duplicar para hoje, Revisar e confirmar (só automáticos), Marcar faturável/não faturável, Dividir em dois, Mover vínculo, Ir para processo/cliente, Ver histórico (auditoria), Excluir (com desfazer).
+- **Faturado** (enviado ao Financeiro) trava: só Duplicar, Ir para e Histórico.
+- **Em andamento**: o cronômetro ativo aparece no topo da grid com ⏹ Parar.
+- Lote (checkbox): Confirmar, Faturável, Não faturável, Mover vínculo, Enviar ao Financeiro (só faturáveis já revisados), Exportar CSV, Excluir.
+- Filtros: período, responsável, tipo de vínculo, status, busca; agrupado por dia com subtotal e faturável do dia.
+- **Meta semanal: definida pelo próprio usuário** (decidido). Exibida no "Meu dia" e na página.
+- Contar tempo a partir de uma tela abre **só** o drawer de contagem.
+- Relatório (gestor vê tudo): KPIs, horas por dia, por cliente, por atividade, produtividade da equipe, por processo, extrato para o cliente.
+
 ## 1. O que é
 Uma página própria **Timesheet** no menu, mais um **cronômetro global** que pode ser iniciado de várias telas do sistema e fica visível no topo enquanto conta.
 
