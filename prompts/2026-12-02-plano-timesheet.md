@@ -1,0 +1,66 @@
+# Plano — Timesheet (controle de tempo) · elaw adv
+
+- Mock: **https://jezielsilva.github.io/pagina-mocks-prompts/artefatos/timesheet-mock.html**
+- Status: **planejamento** (decisões abaixo antes de virar prompt de implementação).
+
+## 1. O que é
+Uma página própria **Timesheet** no menu, mais um **cronômetro global** que pode ser iniciado de várias telas do sistema e fica visível no topo enquanto conta.
+
+## 2. Página Timesheet
+- **Indicadores:** horas de hoje, da semana (com meta), faturável no mês (horas × valor/hora) e lançamentos **pendentes de revisão** (contagens automáticas).
+- **Lista por dia:** origem (cronômetro ou manual), tipo de atividade, vínculo (chip colorido), responsável, duração e se é faturável.
+- **Filtros:** período, responsável, tipo de vínculo, faturável.
+- **Ações:** "Lançamento manual" e "Iniciar cronômetro".
+- **Relatório (fase 2):** horas por cliente, processo, responsável e tipo; exportação; envio ao Financeiro.
+
+## 3. Lançamento (drawer à direita)
+- **Vincular a:** Processo · Cliente · Tarefa · Prazo · Atendimento · Audiência · Publicação · **Interno** (administrativo, capacitação, prospecção — não cobrável).
+- **Item vinculado:** busca com autocomplete do tipo escolhido.
+- **Tipo de atividade:** Elaboração de Petição, de Contrato, de Parecer, Estudo de Caso, Pesquisa de Jurisprudência, Análise de Documentos, Revisão de Peça, Reunião Interna/Externa, Atendimento ao Cliente, Ligação/Mensagem, Audiência, Diligência/Deslocamento, Protocolo, Acompanhamento Processual, Cálculos, Administrativo. (Lista editável pelo escritório.)
+- **Responsável** (padrão: usuário logado).
+- **Tempo em 3 modos:** informar horas · início e fim · cronômetro.
+- **Descrição** (vai para o relatório do cliente), **Faturável** (sim/não) e **valor/hora** (padrão do escritório ou do responsável, editável).
+
+## 4. Cronômetro global
+- **Onde aparece:** pílula no **header de todas as telas** (tempo, atividade e vínculo, pausar, parar) + mini-tempo no item "Timesheet" do menu lateral.
+- **Um por usuário:** tentar iniciar outro mostra aviso (ou oferece trocar, registrando o atual).
+- **Parar = revisar:** modal com a duração (ajustável), tipo, descrição e faturável → Registrar / Continuar contando / Descartar. **Nada é salvo sem confirmação.**
+- **Ociosidade:** sem atividade por 15 min → pergunta se mantém ou desconta o período ocioso.
+- **Persistência:** o cronômetro vive no **back-end** (início, pausas, contexto). Recarregar a página, trocar de aba ou de computador não perde a contagem. O front só exibe.
+
+## 5. Onde oferecer "⏱ Contar tempo" (ações demoradas)
+| Tela | Gatilho | Vínculo/tipo preenchidos |
+|---|---|---|
+| Gerador de peças (editor) | **Sugestão** ao abrir; para ao salvar/baixar | Processo · Elaboração de Petição |
+| Detalhe do processo | Botão + total de horas do processo | Processo · Acompanhamento Processual |
+| Prazo / Expediente do dia | Botão; sugere parar ao marcar como cumprido | Prazo · Elaboração de Petição |
+| Tarefas | **Sugestão** ao mover para "Em andamento"; parar ao concluir | Tarefa · conforme a tarefa |
+| Publicações / Intimações | Botão ao tratar | Publicação · Acompanhamento Processual |
+| Agenda / Audiências | **Lembrete** na hora do evento | Audiência · Audiência |
+| Cliente / Atendimento | "Registrar atendimento" com cronômetro | Atendimento · Atendimento ao Cliente |
+| Meus documentos | Botão ao abrir documento longo | Processo · Análise de Documentos |
+| Financeiro | Consome as horas faturáveis | — |
+
+Regras: sugestões automáticas são **opt-in** (o usuário pode desligar em Configurações) e contagens automáticas entram como **"Revisar"** até a confirmação.
+
+## 6. Como escrever (arquitetura)
+- **Back-end (toda a regra):** cadastro de lançamentos; **um cronômetro ativo por usuário**; cálculo de duração e valor; tipos de atividade por escritório; permissões (quem vê e edita o tempo de quem); relatório.
+- **Front (burro):**
+  - **um serviço global de cronômetro** (singleton) que consulta o cronômetro ativo ao carregar e atualiza só o display a cada segundo;
+  - **um componente de pílula** no header do layout;
+  - **um botão reutilizável "Contar tempo"** que recebe o contexto (tipo de vínculo, id, rótulo, tipo de atividade sugerido) — cada tela só coloca o botão passando o contexto.
+- **Sincronizar abas:** evento entre abas (BroadcastChannel/storage) ou polling leve para a pílula refletir pausa/parada feita em outra aba.
+- **Banco (responsabilidade do usuário):** coleção de lançamentos (vínculo tipo+id+rótulo, tipo de atividade, responsável, início/fim/duração, faturável, valor/hora, origem manual/cronômetro/automática, status revisar/confirmado), coleção do cronômetro ativo por usuário e tipos de atividade por escritório.
+
+## 7. Fases
+1. Página + lançamento manual + cronômetro global (header) + botão "Contar tempo" no **processo, prazo e cliente**.
+2. Sugestões automáticas (Gerador de peças, Tarefas, Agenda) + ociosidade + revisão.
+3. Relatórios, exportação e integração com Financeiro (cobrança por hora).
+
+## 8. Decisões em aberto
+1. Valor/hora: por escritório, por responsável ou por cliente/contrato?
+2. Usuário pode lançar/ver tempo de outros (gestor)? Quem aprova?
+3. Meta semanal: existe? Por usuário?
+4. Quais telas entram na fase 1 além de processo, prazo e cliente?
+5. Arredondamento (ex.: frações de 6 ou 15 min, comum em cobrança por hora)?
+6. Lançamentos podem ser editados depois de faturados?

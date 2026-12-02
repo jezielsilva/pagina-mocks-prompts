@@ -1,6 +1,23 @@
 {
-  "atualizado": "2026-12-02T09:20",
+  "atualizado": "2026-12-02T17:00",
   "itens": [
+    {
+      "id": "plano-timesheet",
+      "tipo": "prompt",
+      "projeto": "elaw adv · Timesheet",
+      "titulo": "Plano — Timesheet (vínculos, cronômetro global, onde contar, arquitetura e fases)",
+      "data": "2026-12-02T17:00",
+      "arquivo": "prompts/2026-12-02-plano-timesheet.md"
+    },
+    {
+      "id": "timesheet-mock",
+      "tipo": "artefato",
+      "projeto": "elaw adv · Timesheet",
+      "titulo": "Mock — Timesheet (página, lançamento, cronômetro global e onde contar)",
+      "data": "2026-12-02T17:00",
+      "arquivo": "artefatos/timesheet-mock.html",
+      "principal": true
+    },
     {
       "id": "treino-2026-12-02",
       "tipo": "artefato",
@@ -20,14 +37,6 @@
       "titulo": "Treino de terça, 01/12 — 4 perguntas",
       "data": "2026-12-01T09:25:00-03:00",
       "arquivo": "treino/index.html?d=2026-12-01"
-    },
-    {
-      "id": "plano-migracao-caminho",
-      "tipo": "prompt",
-      "projeto": "elaw adv · Documentos/Anexos",
-      "titulo": "Plano — remover 'itens' do caminho dos arquivos + migração em background (S3 + banco)",
-      "data": "2026-11-30T17:00",
-      "arquivo": "prompts/2026-11-30-plano-migracao-caminho-arquivos.md"
     },
     {
       "id": "lote-modelos-59",
@@ -53,8 +62,7 @@
       "titulo": "Mock — Gerador de peças (Grade com miniaturas sempre preenchidas)",
       "data": "2026-11-26T15:45",
       "arquivo": "artefatos/gerador-pecas-mock.html",
-      "fixo": true,
-      "principal": true
+      "fixo": true
     },
     {
       "id": "documentos-mock",

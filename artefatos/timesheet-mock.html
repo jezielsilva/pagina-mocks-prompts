@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>elaw adv — Timesheet</title>
+<style>
+:root{
+  --p-dk:#4a2661;--p-d:#5c2e74;--p:#70398c;--p-l:#9a6bb5;--p-ll:#d9c6e6;--p-lt:#f6f0fa;
+  --ok:#2e7d5b;--ok-lt:#e6f2ec;--neg:#dc2626;--neg-lt:#fef2f2;--warn:#d97706;--warn-lt:#fffbeb;--info:#2563eb;--info-lt:#eff6ff;
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;--s400:#94a3b8;--s500:#64748b;--s700:#334155;--s900:#0f172a;
+  --bg:#f1f2f6;--card:#fff;--text:var(--s900);--text2:var(--s500);--border:var(--s200);
+}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--text);background:var(--bg);line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+/* menu lateral (identidade do sistema) */
+.sb{background:linear-gradient(180deg,#5b2a86,#6d35a0);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.logo{font:800 34px/1 system-ui;letter-spacing:-1.5px;margin:4px 8px 18px}
+.sb a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:.92;cursor:pointer}
+.sb a:hover{background:rgba(255,255,255,.1)}.sb a.on{background:#fff;color:var(--p-d);opacity:1}
+.sb .new{margin-left:auto;font-size:10.5px;font-weight:800;background:#ef4444;color:#fff;border-radius:6px;padding:1px 6px}
+.sb .tm-mini{margin-left:auto;font:700 12px ui-monospace,monospace;background:#22c55e;color:#06260f;border-radius:999px;padding:1px 8px}
+/* header */
+.hd{height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:20}
+.hd .t{font-weight:600;display:flex;gap:8px;align-items:center}
+.hd .s{flex:0 1 420px;margin:0 auto;height:38px;border:1px solid var(--border);border-radius:999px;display:flex;align-items:center;padding:0 14px;color:var(--text2);font-size:14px}
+.ic{width:20px;height:20px;display:inline-grid;place-items:center;flex-shrink:0}
+.ic svg{width:100%;height:100%}
+.hbtn{width:38px;height:38px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--s700)}
+.user{display:flex;align-items:center;gap:8px;font-size:13px}.user b{display:block;font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--p-lt);color:var(--p);display:grid;place-items:center;font-weight:800}
+/* cronômetro global no header */
+.gt{display:none;align-items:center;gap:10px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:999px;padding:4px 6px 4px 12px;max-width:420px}
+.gt.on{display:flex}
+.gt .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:pulse 1.6s infinite}
+.gt.paused{border-color:#fde68a;background:var(--warn-lt)}.gt.paused .dot{background:var(--warn);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.gt .tm{font:700 15px ui-monospace,monospace}
+.gt .lb{font-size:13px;color:var(--s700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.gt button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.gt .stop{background:var(--neg);color:#fff}
+/* conteúdo */
+.main{padding:24px;max-width:1360px}
+h1{font-size:22px;margin:0}.sub{color:var(--text2);margin:2px 0 0;font-size:14px}
+.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:40px;border-radius:999px;border:1px solid var(--border);background:#fff;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--p-l)}
+.btn.pr{background:var(--p);border-color:var(--p);color:#fff}.btn.pr:hover{background:var(--p-d)}
+.btn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--text2);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--p-d);border-color:var(--p)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--border);border-radius:16px}
+.kpi{padding:16px 18px;display:flex;gap:14px;align-items:center}
+.kpi .k-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--p-lt);color:var(--p)}
+.kpi small{color:var(--text2);font-size:13px;display:block}.kpi b{font-size:22px}
+.kpi .bar{height:6px;border-radius:9px;background:var(--s100);margin-top:6px;overflow:hidden;width:140px}.kpi .bar i{display:block;height:100%;background:var(--ok)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
+.sel{height:38px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:#fff;min-width:150px}
+.day{padding:10px 16px;background:var(--s50);border-bottom:1px solid var(--border);display:flex;font-weight:700;font-size:13.5px;color:var(--s700)}
+.day span{margin-left:auto}
+.row{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(0,1.3fr) 140px 90px 110px 36px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
+.row:hover{background:#fcfbfe}
+.row .ty{font-weight:600}.row .ds{color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px 2px 6px;font-size:13px;font-weight:600;background:var(--c-lt);color:var(--c);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc .ic{width:16px;height:16px}
+.hrs{font:700 15px ui-monospace,monospace;text-align:right}
+.bd{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;display:inline-block}
+.bd.fat{background:var(--ok-lt);color:var(--ok)}.bd.nf{background:var(--s100);color:var(--s500)}.bd.auto{background:var(--info-lt);color:var(--info)}
+.src{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--s100);color:var(--s500)}
+.src.t{background:#dcfce7;color:#16a34a}
+.kebab{border:0;background:none;cursor:pointer;color:var(--s400)}
+/* drawer de lançamento */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;z-index:50}.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:51;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dr-h{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center}.dr-h h2{margin:0;font-size:19px}
+.dr-b{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.dr-f{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
+label.l{font-size:13px;font-weight:700;color:var(--s700);display:block;margin-bottom:6px}label.l i{color:var(--neg);font-style:normal}
+.inp{width:100%;height:42px;border:1px solid var(--s300);border-radius:10px;padding:0 12px;background:#fff}
+textarea.inp{height:80px;padding:10px 12px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.vt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.vt button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--s700)}
+.vt button.on{border-color:var(--p);background:var(--p-lt);color:var(--p-d)}
+.mode{display:flex;background:var(--s100);border-radius:999px;padding:3px;width:max-content}
+.mode button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer;color:var(--text2)}.mode button.on{background:#fff;color:var(--p-d);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.sw input{width:40px;height:22px;accent-color:var(--p)}
+.hint{font-size:12.5px;color:var(--text2)}
+/* demo: onde contar */
+.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dc{padding:16px;display:flex;flex-direction:column;gap:10px}
+.dc h3{margin:0;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.dc p{margin:0;color:var(--text2);font-size:13.5px}
+.dc .mock{border:1px dashed var(--s300);border-radius:12px;padding:10px 12px;font-size:13px;background:var(--s50);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip-t{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--p-ll);background:#fff;color:var(--p-d);border-radius:999px;padding:4px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
+.chip-t:hover{background:var(--p-lt)}
+.trig{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--warn-lt);color:var(--warn-dk,#92400e)}
+/* toast/modais */
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#111827;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:80;transition:transform .25s;max-width:92vw;font-size:14px}
+.toast.on{transform:translateX(-50%)}
+.toast button{border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.md{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(15,23,42,.45)}.md.on{display:grid}
+.md .box{background:#fff;border-radius:18px;width:min(460px,92vw);padding:22px;display:flex;flex-direction:column;gap:14px}
+.md h3{margin:0;font-size:18px}
+.sum{background:var(--p-lt);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.sum b{font:800 24px ui-monospace,monospace;color:var(--p-d)}
+.pv{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:4px;background:#111827;border-radius:999px;padding:6px 8px;font-size:13px}
+.pv button{border:0;background:none;color:#cbd5e1;padding:5px 11px;border-radius:999px;cursor:pointer}.pv button.on{background:#fff;color:#111827;font-weight:700}
+body.m .app{grid-template-columns:1fr;max-width:400px;margin:0 auto}body.m .sb{display:none}
+body.m .kpis,body.m .demo{grid-template-columns:1fr}body.m .row{grid-template-columns:28px 1fr 70px;}
+body.m .row>:nth-child(3),body.m .row>:nth-child(4),body.m .row>:nth-child(6),body.m .row>:nth-child(7){display:none}
+body.m .hd .s,body.m .user div{display:none}body.m .gt .lb{display:none}body.m .main{padding:14px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.demo{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="pv"><span style="color:#94a3b8;padding:0 6px">Ver como</span><button class="on" data-pv="d">Desktop</button><button data-pv="m">Celular</button></div>
+<div class="app">
+  <nav class="sb">
+    <div class="logo">elaw adv</div>
+    <a data-i="home">Home</a><a data-i="proc">Processos</a><a data-i="agenda">Agenda</a><a data-i="users">Clientes</a><a data-i="doc">Meus Documentos</a><a data-i="gear">Gerador de Peças</a>
+    <a class="on" data-i="clock">Timesheet <span class="tm-mini" id="sbT" hidden>00:00</span><span class="new" id="sbN">NOVO</span></a>
+    <a data-i="money">Financeiro</a>
+  </nav>
+  <div>
+    <header class="hd">
+      <span class="t"><span class="ic" data-i="menu"></span>Timesheet</span>
+      <div class="s">Buscar processos, clientes, tarefas…</div>
+      <!-- cronômetro global: aparece em TODAS as telas quando há contagem -->
+      <div class="gt" id="gt" title="Cronômetro em andamento — clique para ver">
+        <span class="dot"></span><span class="tm" id="gtT">00:00:00</span><span class="lb" id="gtL"></span>
+        <button id="gtP" aria-label="Pausar"><span class="ic" data-i="pause"></span></button>
+        <button class="stop" id="gtS" aria-label="Parar e registrar"><span class="ic" data-i="stop"></span></button>
+      </div>
+      <button class="hbtn" aria-label="Notificações"><span class="ic" data-i="bell"></span></button>
+      <div class="user"><span class="av">JS</span><div><b>Jeziel Silva</b>OAB 999999</div></div>
+    </header>
+    <main class="main">
+      <div class="top">
+        <div><h1>Timesheet</h1><p class="sub">Registre e acompanhe o tempo dedicado a processos, clientes e atividades do escritório.</p></div>
+        <div class="act">
+          <button class="btn" id="bManual"><span class="ic" data-i="plus"></span>Lançamento manual</button>
+          <button class="btn pr" id="bStart"><span class="ic" data-i="play"></span>Iniciar cronômetro</button>
+        </div>
+      </div>
+      <div class="tabs"><button class="on" data-tab="l">Lançamentos</button><button data-tab="d">Onde contar no sistema (demo)</button><button data-tab="r">Relatório</button></div>
+
+      <section id="tab-l">
+        <div class="kpis">
+          <div class="card kpi"><span class="k-ic"><span class="ic" data-i="clock"></span></span><div><small>Hoje</small><b id="kHoje">3h 40min</b></div></div>
+          <div class="card kpi"><span class="k-ic"><span class="ic" data-i="cal"></span></span><div><small>Esta semana</small><b>18h 25min</b><div class="bar"><i style="width:46%"></i></div><small>Meta 40h</small></div></div>
+          <div class="card kpi"><span class="k-ic" style="background:var(--ok-lt);color:var(--ok)"><span class="ic" data-i="money"></span></span><div><small>Faturável no mês</small><b>62h 10min</b><small>R$ 18.650,00 a R$ 300/h</small></div></div>
+          <div class="card kpi"><span class="k-ic" style="background:var(--warn-lt);color:var(--warn)"><span class="ic" data-i="alert"></span></span><div><small>Pendentes de revisão</small><b>4</b><small>Contagens automáticas</small></div></div>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <select class="sel"><option>Esta semana</option><option>Hoje</option><option>Este mês</option><option>Período…</option></select>
+            <select class="sel"><option>Todos os responsáveis</option><option>Jeziel Silva</option><option>Daniel Vieira</option></select>
+            <select class="sel"><option>Todos os vínculos</option><option>Processo</option><option>Cliente</option><option>Tarefa</option><option>Prazo</option><option>Atendimento</option><option>Interno</option></select>
+            <select class="sel"><option>Faturável e não faturável</option><option>Só faturável</option><option>Só não faturável</option></select>
+          </div>
+          <div id="list"></div>
+        </div>
+      </section>
+
+      <section id="tab-d" hidden>
+        <p class="sub" style="margin:0 0 14px">Cada tela de ação demorada ganha o botão <b>⏱ Contar tempo</b>, já com o vínculo preenchido. Algumas oferecem contar <b>automaticamente</b> (sempre com revisão antes de salvar). Clique para simular.</p>
+        <div class="demo" id="demo"></div>
+      </section>
+
+      <section id="tab-r" hidden>
+        <div class="card" style="padding:18px"><h3 style="margin:0 0 10px">Relatório (próxima fase)</h3><p class="sub">Horas por cliente, processo, responsável e tipo de atividade; faturável × não faturável; exportação PDF/Excel; envio ao Financeiro para gerar cobrança.</p></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Lançamento de tempo">
+  <div class="dr-h"><h2 id="drT">Novo lançamento</h2><button class="hbtn" style="margin-left:auto" id="drX" aria-label="Fechar"><span class="ic" data-i="x"></span></button></div>
+  <div class="dr-b">
+    <div><label class="l">Vincular a <i>*</i></label><div class="vt" id="vt"></div></div>
+    <div><label class="l" id="vLb">Processo <i>*</i></label><input class="inp" id="vIn" list="vList" placeholder="Busque pelo número, cliente ou título"><datalist id="vList"></datalist><div class="hint" id="vHint">O tempo também aparece no histórico do item vinculado.</div></div>
+    <div class="g2">
+      <div><label class="l">Tipo de atividade <i>*</i></label><select class="inp" id="tipo"></select></div>
+      <div><label class="l">Responsável <i>*</i></label><select class="inp"><option>Jeziel Silva</option><option>Daniel Vieira</option></select></div>
+    </div>
+    <div><div class="mode" id="mode"><button class="on" data-m="h">Informar horas</button><button data-m="i">Início e fim</button><button data-m="c">Cronômetro</button></div></div>
+    <div class="g3" id="fH"><div><label class="l">Data <i>*</i></label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Horas <i>*</i></label><input class="inp" placeholder="1:30" id="hIn"></div><div><label class="l">Valor/hora</label><input class="inp" value="R$ 300,00"></div></div>
+    <div class="g3" id="fI" hidden><div><label class="l">Data</label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Início</label><input class="inp" type="time" value="09:00"></div><div><label class="l">Fim</label><input class="inp" type="time" value="10:30"></div></div>
+    <div id="fC" hidden class="sum"><span class="ic" data-i="play"></span><div><b>00:00:00</b><div class="hint">Ao salvar, o cronômetro começa e aparece no topo de todas as telas.</div></div></div>
+    <div><label class="l">Descrição</label><textarea class="inp" placeholder="O que foi feito (aparece no relatório para o cliente)"></textarea></div>
+    <label class="sw"><input type="checkbox" checked> Faturável <span class="hint">— entra no relatório de cobrança</span></label>
+  </div>
+  <div class="dr-f"><button class="btn" id="drC">Cancelar</button><button class="btn pr" id="drS">Salvar lançamento</button></div>
+</aside>
+
+<div class="md" id="md"><div class="box">
+  <h3>Registrar tempo?</h3>
+  <div class="sum"><span class="ic" data-i="clock"></span><div><b id="mdT">00:00:00</b><div class="hint" id="mdL"></div></div></div>
+  <div class="g2"><div><label class="l">Tipo de atividade</label><select class="inp" id="mdTipo"></select></div><div><label class="l">Ajustar duração</label><input class="inp" id="mdH"></div></div>
+  <div><label class="l">Descrição</label><textarea class="inp" placeholder="Opcional"></textarea></div>
+  <label class="sw"><input type="checkbox" checked> Faturável</label>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mdD">Descartar</button><button class="btn" id="mdK">Continuar contando</button><button class="btn pr" id="mdS">Registrar</button></div>
+</div></div>
+
+<div class="md" id="idle"><div class="box">
+  <h3>Você ainda está aí?</h3>
+  <p class="sub">O cronômetro está rodando, mas não houve atividade nos últimos <b>15 minutos</b>.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="idD">Descontar os 15 min</button><button class="btn pr" id="idK">Manter tudo</button></div>
+</div></div>
+
+<div class="toast" id="toast"><span id="toastT"></span><button id="toastA" style="background:#fff;color:#111827"></button><button id="toastN" style="background:none;color:#cbd5e1">Agora não</button></div>
+
+<script>
+const I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',proc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.6 3.5 5.4"/>',doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',money:'<path d="M12 2v20M17 6.5c-1-1.3-2.8-2-5-2-2.8 0-5 1.4-5 3.5s2.2 3 5 3.5 5 1.4 5 3.5-2.2 3.5-5 3.5c-2.2 0-4-.7-5-2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pause:'<path d="M9 5v14M15 5v14"/>',play:'<path d="M7 4l13 8-13 8z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',task:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',prazo:'<path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',build:'<path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/>',pub:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',aud:'<path d="M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18M12 3l9 5H3z"/>',more:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',hand:'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7M16 9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-4a1.5 1.5 0 0 1 2.6-1.5L7 13"/>'};
+const ic=(n)=>`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg></span>`;
+const hydr=r=>r.querySelectorAll('[data-i]').forEach(e=>{const n=e.dataset.i;if(e.classList.contains('ic'))e.outerHTML=ic(n);else e.insertAdjacentHTML('afterbegin',ic(n));});
+hydr(document);
+const $=s=>document.querySelector(s);
+/* Vínculos possíveis */
+const VT=[
+ {k:'proc',n:'Processo',i:'proc',c:'#70398c',lt:'#f6f0fa',ex:['0801234-56.2025.8.19.0001 · Aline Carvalho','5004321-11.2024.4.02.5101 · Bruno Lima']},
+ {k:'cli',n:'Cliente',i:'users',c:'#2563eb',lt:'#eff6ff',ex:['Aline Carvalho','Construtora Horizonte Ltda.']},
+ {k:'task',n:'Tarefa',i:'task',c:'#0e7490',lt:'#ecfeff',ex:['Revisar contrato de locação','Preparar audiência de conciliação']},
+ {k:'prazo',n:'Prazo',i:'prazo',c:'#d97706',lt:'#fffbeb',ex:['Contestação · vence 05/12','Réplica · vence 09/12']},
+ {k:'atend',n:'Atendimento',i:'talk',c:'#2e7d5b',lt:'#e6f2ec',ex:['Consulta inicial · Bruno Lima']},
+ {k:'aud',n:'Audiência',i:'aud',c:'#b45309',lt:'#fff7ed',ex:['Conciliação · 10/12 14h']},
+ {k:'pub',n:'Publicação',i:'pub',c:'#64748b',lt:'#f1f5f9',ex:['Intimação · DJE 01/12']},
+ {k:'int',n:'Interno',i:'build',c:'#475569',lt:'#f1f5f9',ex:['Administrativo do escritório','Capacitação','Prospecção']}];
+const TIPOS=['Elaboração de Petição','Elaboração de Contrato','Elaboração de Parecer','Estudo de Caso','Pesquisa de Jurisprudência','Análise de Documentos','Revisão de Peça','Reunião Interna','Reunião Externa','Atendimento ao Cliente','Ligação/Mensagem','Audiência','Diligência/Deslocamento','Protocolo','Acompanhamento Processual','Cálculos','Administrativo'];
+const fill=(sel,v)=>{sel.innerHTML=TIPOS.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('');};
+fill($('#tipo'));fill($('#mdTipo'));
+/* lançamentos de exemplo */
+let L=[
+ {d:'Hoje, 02/12',t:'Elaboração de Petição',ds:'Contestação — Ação de Cobrança',v:'proc',vn:'0801234-56.2025 · Aline Carvalho',r:'Jeziel Silva',h:'1:45',f:1,src:'t'},
+ {d:'Hoje, 02/12',t:'Atendimento ao Cliente',ds:'Alinhamento sobre acordo',v:'atend',vn:'Bruno Lima',r:'Jeziel Silva',h:'0:35',f:1,src:'m'},
+ {d:'Hoje, 02/12',t:'Revisão de Peça',ds:'Gerada no Gerador de peças',v:'proc',vn:'5004321-11.2024 · Bruno Lima',r:'Daniel Vieira',h:'1:20',f:1,src:'t',auto:1},
+ {d:'Ontem, 01/12',t:'Análise de Documentos',ds:'Contrato de locação + aditivos',v:'task',vn:'Revisar contrato de locação',r:'Jeziel Silva',h:'2:10',f:1,src:'m'},
+ {d:'Ontem, 01/12',t:'Administrativo',ds:'Organização de pastas',v:'int',vn:'Administrativo do escritório',r:'Jeziel Silva',h:'0:50',f:0,src:'m'},
+ {d:'Ontem, 01/12',t:'Audiência',ds:'Audiência de conciliação (on-line)',v:'aud',vn:'Conciliação · Aline Carvalho',r:'Daniel Vieira',h:'1:05',f:1,src:'t'}];
+const vt=k=>VT.find(x=>x.k===k);
+const toMin=h=>{const[a,b]=h.split(':').map(Number);return a*60+b;};
+const fmt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}min`;
+function renderList(){
+  const days=[...new Set(L.map(x=>x.d))];
+  $('#list').innerHTML=days.map(d=>{const it=L.filter(x=>x.d===d);const tot=it.reduce((a,x)=>a+toMin(x.h),0);
+    return `<div class="day">${d}<span>${fmt(tot)}</span></div>`+it.map(x=>{const v=vt(x.v);return `<div class="row">
+      <span class="src ${x.src==='t'?'t':''}" title="${x.src==='t'?'Cronômetro':'Manual'}">${ic(x.src==='t'?'clock':'hand')}</span>
+      <div style="min-width:0"><div class="ty">${x.t}</div><div class="ds">${x.ds}</div></div>
+      <div style="min-width:0"><span class="vc" style="--c:${v.c};--c-lt:${v.lt}">${ic(v.i)}${v.n}: ${x.vn}</span></div>
+      <div class="ds">${x.r}</div>
+      <div class="hrs">${x.h}</div>
+      <div>${x.auto?'<span class="bd auto">Revisar</span>':x.f?'<span class="bd fat">Faturável</span>':'<span class="bd nf">Não faturável</span>'}</div>
+      <button class="kebab" aria-label="Opções">${ic('more')}</button></div>`}).join('');}).join('');
+  $('#kHoje').textContent=fmt(L.filter(x=>x.d.startsWith('Hoje')).reduce((a,x)=>a+toMin(x.h),0));
+}
+renderList();
+/* drawer */
+let curV='proc';
+function renderVT(){ $('#vt').innerHTML=VT.map(v=>`<button class="${v.k===curV?'on':''}" data-v="${v.k}">${ic(v.i)}${v.n}</button>`).join('');
+  const v=vt(curV);$('#vLb').innerHTML=v.n+' <i>*</i>';$('#vList').innerHTML=v.ex.map(e=>`<option value="${e}">`).join('');
+  $('#vIn').placeholder=curV==='int'?'Ex.: Administrativo, Capacitação, Prospecção':'Busque pelo nome ou número';
+  $('#vHint').textContent=curV==='int'?'Tempo interno não é cobrado de cliente.':'O tempo também aparece no histórico do item vinculado.';}
+function openDr(o={}){curV=o.v||'proc';renderVT();$('#vIn').value=o.vn||'';if(o.tipo)$('#tipo').value=o.tipo;setMode(o.mode||'h');$('#drT').textContent=o.mode==='c'?'Iniciar cronômetro':'Novo lançamento';$('#drS').textContent=o.mode==='c'?'Começar a contar':'Salvar lançamento';$('#ov').classList.add('on');$('#dr').classList.add('on');}
+const closeDr=()=>{$('#ov').classList.remove('on');$('#dr').classList.remove('on');};
+let mode='h';function setMode(m){mode=m;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#fH').hidden=m!=='h';$('#fI').hidden=m!=='i';$('#fC').hidden=m!=='c';}
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.m);$('#drS').textContent=b.dataset.m==='c'?'Começar a contar':'Salvar lançamento';}};
+$('#vt').onclick=e=>{const b=e.target.closest('button');if(b){curV=b.dataset.v;renderVT();}};
+$('#bManual').onclick=()=>openDr({mode:'h'});$('#bStart').onclick=()=>T.on?toast('Já existe um cronômetro rodando. Pare-o antes de iniciar outro.'):openDr({mode:'c'});
+$('#drX').onclick=$('#drC').onclick=$('#ov').onclick=closeDr;
+$('#drS').onclick=()=>{const vn=$('#vIn').value||vt(curV).ex[0];
+  if(mode==='c'){startT({v:curV,vn,tipo:$('#tipo').value});closeDr();return;}
+  L.unshift({d:'Hoje, 02/12',t:$('#tipo').value,ds:'Lançamento manual',v:curV,vn,r:'Jeziel Silva',h:mode==='i'?'1:30':($('#hIn').value||'1:00'),f:1,src:'m'});renderList();closeDr();toast('Lançamento salvo.');};
+/* cronômetro global */
+const T={on:0,paused:0,s:0,ctx:null,int:null};
+const hms=s=>[s/3600|0,(s%3600)/60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function tick(){if(!T.paused)T.s++;$('#gtT').textContent=hms(T.s);$('#sbT').textContent=hms(T.s).slice(0,5);if(T.s===20&&!T.idleShown){T.idleShown=1;$('#idle').classList.add('on');}}
+function startT(ctx){if(T.on){toast('Já existe um cronômetro rodando. Pare-o antes de iniciar outro.');return;}
+  Object.assign(T,{on:1,paused:0,s:0,ctx,idleShown:0});const v=vt(ctx.v);$('#gtL').textContent=`${ctx.tipo} · ${v.n}: ${ctx.vn}`;
+  $('#gt').classList.add('on');$('#gt').classList.remove('paused');$('#sbT').hidden=false;$('#sbN').hidden=true;T.int=setInterval(tick,1000);toast('Cronômetro iniciado. Ele fica visível no topo de todas as telas.');}
+$('#gtP').onclick=()=>{T.paused=!T.paused;$('#gt').classList.toggle('paused',T.paused);$('#gtP').innerHTML=ic(T.paused?'play':'pause');};
+$('#gtS').onclick=()=>{T.paused=1;$('#mdT').textContent=hms(T.s);const v=vt(T.ctx.v);$('#mdL').textContent=`${v.n}: ${T.ctx.vn}`;$('#mdTipo').value=T.ctx.tipo;$('#mdH').value=hms(Math.max(T.s,60)).slice(0,5).replace(/^0/,'');$('#md').classList.add('on');};
+function stopT(){clearInterval(T.int);T.on=0;$('#gt').classList.remove('on');$('#sbT').hidden=true;$('#sbN').hidden=false;$('#md').classList.remove('on');}
+$('#mdS').onclick=()=>{const c=T.ctx;L.unshift({d:'Hoje, 02/12',t:$('#mdTipo').value,ds:c.auto?'Contagem automática':'Cronômetro',v:c.v,vn:c.vn,r:'Jeziel Silva',h:$('#mdH').value||'0:01',f:1,src:'t'});stopT();renderList();showTab('l');toast('Tempo registrado no Timesheet.');};
+$('#mdD').onclick=()=>{stopT();toast('Contagem descartada.');};
+$('#mdK').onclick=()=>{T.paused=0;$('#gt').classList.remove('paused');$('#md').classList.remove('on');};
+$('#idD').onclick=()=>{T.s=Math.max(0,T.s-15);$('#idle').classList.remove('on');toast('15 minutos ociosos descontados.');};
+$('#idK').onclick=()=>$('#idle').classList.remove('on');
+/* toast */
+let tt;function toast(msg,act,fn){$('#toastT').textContent=msg;const a=$('#toastA'),n=$('#toastN');a.hidden=n.hidden=!act;if(act){a.textContent=act;a.onclick=()=>{fn();$('#toast').classList.remove('on');};n.onclick=()=>$('#toast').classList.remove('on');}
+  $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),act?9000:3200);}
+/* demo: onde contar */
+const D=[
+ {i:'gear',t:'Gerador de peças',p:'Ao abrir o editor de uma peça, sugere contar o tempo de elaboração. Para ao salvar/baixar a peça.',m:'Editor · Contestação — Ação de Cobrança',trig:'Sugestão automática',ctx:{v:'proc',vn:'0801234-56.2025 · Aline Carvalho',tipo:'Elaboração de Petição',auto:1},ask:1},
+ {i:'proc',t:'Detalhe do processo',p:'Botão no cabeçalho do processo. Também mostra o total de horas gastas naquele processo.',m:'Processo 0801234-56 · <b>12h 40min</b> registradas',trig:'Botão',ctx:{v:'proc',vn:'0801234-56.2025 · Aline Carvalho',tipo:'Acompanhamento Processual'}},
+ {i:'prazo',t:'Prazo / Expediente do dia',p:'Ao tratar um prazo (ex.: elaborar a contestação), conta o tempo até marcar como cumprido.',m:'Contestação · vence 05/12',trig:'Botão + ao concluir',ctx:{v:'prazo',vn:'Contestação · vence 05/12',tipo:'Elaboração de Petição'}},
+ {i:'task',t:'Tarefas',p:'Ao mover a tarefa para “Em andamento”, sugere iniciar; ao concluir, sugere parar e registrar.',m:'Revisar contrato de locação · Em andamento',trig:'Sugestão automática',ctx:{v:'task',vn:'Revisar contrato de locação',tipo:'Análise de Documentos',auto:1},ask:1},
+ {i:'pub',t:'Publicações / Intimações',p:'Tratar uma publicação (ler, analisar, criar prazo) pode contar como Acompanhamento Processual.',m:'Intimação · DJE 01/12',trig:'Botão',ctx:{v:'pub',vn:'Intimação · DJE 01/12',tipo:'Acompanhamento Processual'}},
+ {i:'aud',t:'Agenda / Audiências',p:'Na hora da audiência ou reunião, um lembrete oferece contar; o evento já traz cliente e processo.',m:'Conciliação · 10/12 14h',trig:'Lembrete na hora',ctx:{v:'aud',vn:'Conciliação · 10/12 14h',tipo:'Audiência'},ask:1},
+ {i:'users',t:'Cliente / Atendimento',p:'Na ficha do cliente: “Registrar atendimento” com cronômetro (ligações, reuniões, consultas).',m:'Bruno Lima · Atendimento',trig:'Botão',ctx:{v:'atend',vn:'Bruno Lima',tipo:'Atendimento ao Cliente'}},
+ {i:'doc',t:'Meus documentos',p:'Ao abrir um documento para análise longa (PDF de processo), botão para contar Análise de Documentos.',m:'Processo_integral.pdf · 320 págs.',trig:'Botão',ctx:{v:'proc',vn:'5004321-11.2024 · Bruno Lima',tipo:'Análise de Documentos'}},
+ {i:'money',t:'Financeiro (saída)',p:'Horas faturáveis viram base para cobrança por hora ou relatório de prestação de contas ao cliente.',m:'Aline Carvalho · 14h30 faturáveis no mês',trig:'Consome os dados',ctx:null}];
+$('#demo').innerHTML=D.map((x,n)=>`<div class="card dc"><h3>${ic(x.i)}${x.t}</h3><p>${x.p}</p><div class="mock">${x.m}${x.ctx?`<button class="chip-t" data-d="${n}">${ic('clock')}Contar tempo</button>`:''}</div><span><span class="trig">${x.trig}</span></span></div>`).join('');
+$('#demo').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const x=D[b.dataset.d];
+  if(x.ask)toast(`${x.t}: contar o tempo de “${x.ctx.tipo}”?`,'Começar',()=>startT(x.ctx));else startT(x.ctx);};
+/* abas e visualização */
+function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['l','d','r'].forEach(k=>$('#tab-'+k).hidden=k!==t);}
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.tab);};
+document.querySelector('.pv').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.pv button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('m',b.dataset.pv==='m');};
+</script>
+</body>
+</html>
