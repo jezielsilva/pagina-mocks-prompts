@@ -1,12 +1,12 @@
 {
-  "atualizado": "2026-12-02T17:00",
+  "atualizado": "2026-12-02",
   "itens": [
     {
       "id": "plano-timesheet",
       "tipo": "prompt",
       "projeto": "elaw adv · Timesheet",
       "titulo": "Plano — Timesheet (vínculos, cronômetro global, onde contar, arquitetura e fases)",
-      "data": "2026-12-02T17:00",
+      "data": "2026-12-02",
       "arquivo": "prompts/2026-12-02-plano-timesheet.md"
     },
     {
@@ -14,9 +14,10 @@
       "tipo": "artefato",
       "projeto": "elaw adv · Timesheet",
       "titulo": "Mock — Timesheet (página, lançamento, cronômetro global e onde contar)",
-      "data": "2026-12-02T17:00",
+      "data": "2026-12-02",
       "arquivo": "artefatos/timesheet-mock.html",
-      "principal": true
+      "principal": true,
+      "descricao": "Timesheet com drawer contextual \"Meu dia\", drawer de lançamento sobre ele, autocomplete, cadastro de atividades e páginas fictícias (processos, clientes, agenda, tarefas, publicações, atendimentos)."
     },
     {
       "id": "treino-2026-12-02",

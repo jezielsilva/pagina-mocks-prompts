@@ -3,6 +3,31 @@
 - Mock: **https://jezielsilva.github.io/pagina-mocks-prompts/artefatos/timesheet-mock.html**
 - Status: **planejamento** (decisões abaixo antes de virar prompt de implementação).
 
+## 0. Revisão — drawer contextual (decisão atual; prevalece sobre as seções 2 e 3)
+- **Drawer "Meu dia" (grande, ~880 px)**, aberto pelo ⏱ do header, pela pílula do cronômetro ou por qualquer botão "Contar tempo". É o uso diário.
+  - **Contextual:** se a tela atual é um processo, cliente, tarefa, prazo, audiência, publicação ou atendimento, o drawer abre com um cartão "Você está em…" e as ações **Contar aqui / Lançar aqui**, já com o vínculo e o cliente/processo derivados. O ⏱ do header ganha um ponto roxo quando há contexto.
+  - Conteúdo: cronômetro em andamento (pausar/parar), números do dia (hoje, faturável, % da meta, a revisar), lançamentos de hoje (com "Revisar" para os automáticos) e **sugestões** (atendimento da agenda, publicação aberta) com "Lançar" em 1 clique.
+  - Rodapé: "Ver tudo no Timesheet" → a **página** fica só para gestão: semana/mês, filtros, revisão, relatórios, exportação.
+- **Drawer de lançamento abre SOBRE o "Meu dia"** (voltar/fechar retorna ao primeiro).
+  - **Vincular a** em **combo** (Processo, Cliente, Tarefa, Prazo, Audiência, Publicação, Atendimento, Interno) + campo **autocomplete** do tipo escolhido (busca por número, nome, CPF/CNPJ, parte, data; teclado ↑↓ Enter). Ao escolher, mostra os vínculos derivados (ex.: prazo → processo + cliente) preenchidos automaticamente.
+  - **Atividade** em autocomplete: primeiro as **sugeridas para o vínculo**, depois "Outras"; digitar algo inexistente oferece **+ Cadastrar**. A atividade define o faturável e o valor/hora padrão.
+  - **Responsável** em autocomplete (padrão: usuário logado).
+- **3 formas de registrar — distintas e explicadas no próprio cartão:**
+  | Forma | Pergunta que responde | Quando usar | Campos |
+  |---|---|---|---|
+  | **Cronômetro** | "Vou começar agora" | trabalho que começa neste momento (petição, estudo, ligação) | nenhum; conta até parar, revisão ao parar |
+  | **Início e fim** | "Já fiz e sei o horário" | reunião/audiência com horário (14:00–15:30) | data, início, fim; calcula a duração e **avisa sobreposição** com outros lançamentos |
+  | **Só a duração** | "Já fiz, sei quanto tempo" | trabalho picado ao longo do dia, sem horário | data, duração (atalhos 0:15/0:30/1:00/2:00) |
+- **Cadastro de atividades** (configuração do escritório): nome, grupo, faturável padrão, valor/hora padrão, vínculos em que é sugerida, ativa/inativa. Lista inicial de exemplo:
+  - *Peças e documentos:* petição inicial, contestação, recurso, réplica/manifestação, contrato, parecer, notificação extrajudicial, revisão de peça/contrato.
+  - *Estudo e pesquisa:* estudo do caso, pesquisa de jurisprudência, análise de documentos, leitura de autos/laudo.
+  - *Reuniões e atendimento:* reunião com cliente, consulta inicial, ligação/mensagem, negociação de acordo.
+  - *Audiências e diligências:* preparação, participação em audiência, sustentação oral, diligência/deslocamento, despacho com juiz.
+  - *Acompanhamento:* acompanhamento processual, análise de publicação/intimação, protocolo/peticionamento.
+  - *Financeiro e cálculos:* cálculos judiciais, relatório ao cliente.
+  - *Interno (não faturável):* administrativo, capacitação, prospecção, reunião interna.
+- **Totais nas telas:** detalhe do processo e do cliente mostram "Tempo neste processo/cliente" com os últimos lançamentos e "Ver no Timesheet" (página já filtrada).
+
 ## 1. O que é
 Uma página própria **Timesheet** no menu, mais um **cronômetro global** que pode ser iniciado de várias telas do sistema e fica visível no topo enquanto conta.
 

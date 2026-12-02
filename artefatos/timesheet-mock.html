@@ -15,307 +15,492 @@
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--text);background:var(--bg);line-height:1.45}
 button,input,select,textarea{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
-/* menu lateral (identidade do sistema) */
 .sb{background:linear-gradient(180deg,#5b2a86,#6d35a0);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .logo{font:800 34px/1 system-ui;letter-spacing:-1.5px;margin:4px 8px 18px}
-.sb a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:.92;cursor:pointer}
+.sb a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600;opacity:.92;cursor:pointer}
 .sb a:hover{background:rgba(255,255,255,.1)}.sb a.on{background:#fff;color:var(--p-d);opacity:1}
-.sb .new{margin-left:auto;font-size:10.5px;font-weight:800;background:#ef4444;color:#fff;border-radius:6px;padding:1px 6px}
 .sb .tm-mini{margin-left:auto;font:700 12px ui-monospace,monospace;background:#22c55e;color:#06260f;border-radius:999px;padding:1px 8px}
-/* header */
-.hd{height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:20}
-.hd .t{font-weight:600;display:flex;gap:8px;align-items:center}
-.hd .s{flex:0 1 420px;margin:0 auto;height:38px;border:1px solid var(--border);border-radius:999px;display:flex;align-items:center;padding:0 14px;color:var(--text2);font-size:14px}
-.ic{width:20px;height:20px;display:inline-grid;place-items:center;flex-shrink:0}
-.ic svg{width:100%;height:100%}
+.hd{height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:20}
+.hd .t{font-weight:600;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.hd .s{flex:0 1 380px;margin:0 auto;height:38px;border:1px solid var(--border);border-radius:999px;display:flex;align-items:center;padding:0 14px;color:var(--text2);font-size:14px}
+.ic{width:20px;height:20px;display:inline-grid;place-items:center;flex-shrink:0}.ic svg{width:100%;height:100%}
 .hbtn{width:38px;height:38px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--s700)}
-.user{display:flex;align-items:center;gap:8px;font-size:13px}.user b{display:block;font-size:13px}
+.hbtn:hover{background:var(--s100)}
+.hclock{position:relative}.hclock.ctx::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--p)}
+.user{display:flex;align-items:center;gap:8px;font-size:13px}.user b{display:block}
 .av{width:36px;height:36px;border-radius:50%;background:var(--p-lt);color:var(--p);display:grid;place-items:center;font-weight:800}
-/* cronômetro global no header */
-.gt{display:none;align-items:center;gap:10px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:999px;padding:4px 6px 4px 12px;max-width:420px}
+.gt{display:none;align-items:center;gap:10px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:999px;padding:4px 6px 4px 12px;max-width:420px;cursor:pointer}
 .gt.on{display:flex}
-.gt .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.6);animation:pulse 1.6s infinite}
+.gt .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.6s infinite}
 .gt.paused{border-color:#fde68a;background:var(--warn-lt)}.gt.paused .dot{background:var(--warn);animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
 .gt .tm{font:700 15px ui-monospace,monospace}
-.gt .lb{font-size:13px;color:var(--s700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.gt .lb{font-size:13px;color:var(--s700);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
 .gt button{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
 .gt .stop{background:var(--neg);color:#fff}
-/* conteúdo */
 .main{padding:24px;max-width:1360px}
 h1{font-size:22px;margin:0}.sub{color:var(--text2);margin:2px 0 0;font-size:14px}
-.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.top .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.btn{height:40px;border-radius:999px;border:1px solid var(--border);background:#fff;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px}
-.btn:hover{border-color:var(--p-l)}
-.btn.pr{background:var(--p);border-color:var(--p);color:#fff}.btn.pr:hover{background:var(--p-d)}
-.btn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
-.btn.sm{height:32px;padding:0 12px;font-size:13px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:18px}
-.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--text2);border-bottom:3px solid transparent}
-.tabs button.on{color:var(--p-d);border-color:var(--p)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.top .act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.crumb{font-size:13px;color:var(--text2);margin-bottom:6px}.crumb a{color:var(--p);cursor:pointer;font-weight:600}
+.btn{height:40px;border-radius:999px;border:1px solid var(--border);background:#fff;padding:0 16px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--p-l)}.btn.pr{background:var(--p);border-color:var(--p);color:#fff}.btn.pr:hover{background:var(--p-d)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}.btn.lk{border:0;background:none;color:var(--p);padding:0 4px}
 .card{background:#fff;border:1px solid var(--border);border-radius:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 .kpi{padding:16px 18px;display:flex;gap:14px;align-items:center}
 .kpi .k-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--p-lt);color:var(--p)}
 .kpi small{color:var(--text2);font-size:13px;display:block}.kpi b{font-size:22px}
-.kpi .bar{height:6px;border-radius:9px;background:var(--s100);margin-top:6px;overflow:hidden;width:140px}.kpi .bar i{display:block;height:100%;background:var(--ok)}
-.filters{display:flex;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--border)}
-.sel{height:38px;border:1px solid var(--border);border-radius:10px;padding:0 10px;background:#fff;min-width:150px}
-.day{padding:10px 16px;background:var(--s50);border-bottom:1px solid var(--border);display:flex;font-weight:700;font-size:13.5px;color:var(--s700)}
-.day span{margin-left:auto}
-.row{display:grid;grid-template-columns:28px minmax(0,1.6fr) minmax(0,1.3fr) 140px 90px 110px 36px;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)}
-.row:hover{background:#fcfbfe}
-.row .ty{font-weight:600}.row .ds{color:var(--text2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px 2px 6px;font-size:13px;font-weight:600;background:var(--c-lt);color:var(--c);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vc .ic{width:16px;height:16px}
-.hrs{font:700 15px ui-monospace,monospace;text-align:right}
-.bd{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;display:inline-block}
-.bd.fat{background:var(--ok-lt);color:var(--ok)}.bd.nf{background:var(--s100);color:var(--s500)}.bd.auto{background:var(--info-lt);color:var(--info)}
-.src{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--s100);color:var(--s500)}
-.src.t{background:#dcfce7;color:#16a34a}
-.kebab{border:0;background:none;cursor:pointer;color:var(--s400)}
-/* drawer de lançamento */
-.ov{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;z-index:50}.ov.on{display:block}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:#fff;z-index:51;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.tb th{text-align:left;font-size:12.5px;color:var(--text2);font-weight:700;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--s50)}
+.tb td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tb tr.cl{cursor:pointer}.tb tr.cl:hover td{background:#fcfbfe}
+.tb td.r{text-align:right}.mono{font-family:ui-monospace,monospace;font-size:13px}
+.chip-t{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--p-ll);background:#fff;color:var(--p-d);border-radius:999px;padding:4px 10px;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chip-t:hover{background:var(--p-lt)}.chip-t .ic{width:16px;height:16px}
+.bd{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;display:inline-block;white-space:nowrap}
+.bd.fat{background:var(--ok-lt);color:var(--ok)}.bd.nf{background:var(--s100);color:var(--s500)}.bd.auto{background:var(--info-lt);color:var(--info)}.bd.w{background:var(--warn-lt);color:#92400e}.bd.n{background:var(--neg-lt);color:var(--neg)}
+.det{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+.box{padding:18px}.box h3{margin:0 0 12px;font-size:16px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.kv small{display:block;color:var(--text2);font-size:12.5px}.kv b{font-weight:600}
+.tl{display:flex;flex-direction:column;gap:12px}.tl div{display:flex;gap:10px;font-size:14px}.tl time{color:var(--text2);font-size:13px;min-width:78px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--text2);border-bottom:3px solid transparent}.tabs button.on{color:var(--p-d);border-color:var(--p)}
+.tsum{display:flex;align-items:center;gap:12px;background:var(--p-lt);border-radius:12px;padding:12px 14px;margin-bottom:12px}.tsum b{font:800 22px ui-monospace,monospace;color:var(--p-d)}
+.vc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px 2px 6px;font-size:12.5px;font-weight:600;background:var(--c-lt);color:var(--c);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vc .ic{width:15px;height:15px}
+.src{width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;background:var(--s100);color:var(--s500)}.src.t{background:#dcfce7;color:#16a34a}.src .ic{width:15px;height:15px}
+/* drawers */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.42);display:none}.ov.on{display:block}
+#ovA{z-index:50}#ovB{z-index:52}
+.dr{position:fixed;top:0;right:0;bottom:0;background:#fff;transform:translateX(102%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(15,23,42,.18)}
 .dr.on{transform:none}
-.dr-h{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center}.dr-h h2{margin:0;font-size:19px}
+#drA{width:min(880px,100%);z-index:51}#drB{width:min(660px,100%);z-index:53}
+.dr-h{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}.dr-h h2{margin:0;font-size:19px}
 .dr-b{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
-.dr-f{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
-label.l{font-size:13px;font-weight:700;color:var(--s700);display:block;margin-bottom:6px}label.l i{color:var(--neg);font-style:normal}
+.dr-f{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center}
+.ctx{border:1px solid var(--p-ll);background:var(--p-lt);border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ctx .ci{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--p);display:grid;place-items:center}
+.ctx small{display:block;color:var(--p-d);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.ctx .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.ctx.none{background:var(--s50);border-color:var(--border)}.ctx.none small{color:var(--s500)}
+.run{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.run b.tm{font:800 28px ui-monospace,monospace;color:#166534}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mini{padding:12px 14px;border:1px solid var(--border);border-radius:12px}.mini small{color:var(--text2);font-size:12.5px;display:block}.mini b{font-size:19px}
+.today{border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.trow{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1.4fr) 64px 96px;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--border);font-size:14px}
+.trow:last-child{border-bottom:0}.trow .ds{color:var(--text2);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hrs{font:700 14px ui-monospace,monospace;text-align:right}
+.sec-t{font-size:13px;font-weight:800;color:var(--s700);text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.sec-t .lk{margin-left:auto;text-transform:none;letter-spacing:0}
+label.l{font-size:13px;font-weight:700;color:var(--s700);display:flex;gap:6px;align-items:center;margin-bottom:6px}label.l i{color:var(--neg);font-style:normal}
+label.l .lk{margin-left:auto;font-weight:600;color:var(--p);cursor:pointer;font-size:12.5px}
 .inp{width:100%;height:42px;border:1px solid var(--s300);border-radius:10px;padding:0 12px;background:#fff}
-textarea.inp{height:80px;padding:10px 12px;resize:vertical}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.vt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.vt button{border:1px solid var(--border);background:#fff;border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--s700)}
-.vt button.on{border-color:var(--p);background:var(--p-lt);color:var(--p-d)}
-.mode{display:flex;background:var(--s100);border-radius:999px;padding:3px;width:max-content}
-.mode button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;cursor:pointer;color:var(--text2)}.mode button.on{background:#fff;color:var(--p-d);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
-.sw input{width:40px;height:22px;accent-color:var(--p)}
-.hint{font-size:12.5px;color:var(--text2)}
-/* demo: onde contar */
-.demo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.dc{padding:16px;display:flex;flex-direction:column;gap:10px}
-.dc h3{margin:0;font-size:15.5px;display:flex;gap:8px;align-items:center}
-.dc p{margin:0;color:var(--text2);font-size:13.5px}
-.dc .mock{border:1px dashed var(--s300);border-radius:12px;padding:10px 12px;font-size:13px;background:var(--s50);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.chip-t{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--p-ll);background:#fff;color:var(--p-d);border-radius:999px;padding:4px 10px;font-weight:700;font-size:12.5px;cursor:pointer}
-.chip-t:hover{background:var(--p-lt)}
-.trig{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--warn-lt);color:var(--warn-dk,#92400e)}
-/* toast/modais */
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#111827;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:80;transition:transform .25s;max-width:92vw;font-size:14px}
+.inp:focus{outline:2px solid var(--p-ll);border-color:var(--p)}
+textarea.inp{height:76px;padding:10px 12px;resize:vertical}
+.hint{font-size:12.5px;color:var(--text2);margin-top:5px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.modes button{text-align:left;border:1.5px solid var(--border);background:#fff;border-radius:14px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.modes button b{font-size:14px;display:flex;gap:8px;align-items:center}.modes button span.q{font-size:12.5px;color:var(--p-d);font-weight:700}.modes button small{font-size:12px;color:var(--text2)}
+.modes button.on{border-color:var(--p);background:var(--p-lt)}
+.mpanel{border:1px dashed var(--p-ll);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;background:#fdfbfe}
+.calc{font-size:13.5px;color:var(--p-d);font-weight:700}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}.sw input{width:20px;height:20px;accent-color:var(--p)}
+.vsel{display:grid;grid-template-columns:200px 1fr;gap:10px}
+.ac{position:relative}
+.acl{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,.16);z-index:5;max-height:280px;overflow:auto;display:none}
+.acl.on{display:block}
+.acl div{padding:9px 12px;cursor:pointer;display:flex;flex-direction:column}.acl div:hover,.acl div.hl{background:var(--p-lt)}
+.acl div small{color:var(--text2);font-size:12.5px}.acl .grp{font-size:11.5px;font-weight:800;color:var(--s400);text-transform:uppercase;padding:8px 12px 4px;cursor:default}.acl .grp:hover{background:none}
+.acl mark{background:#fef08a;padding:0}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+/* modais */
+.md{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(15,23,42,.45)}.md.on{display:grid}
+.md .bx{background:#fff;border-radius:18px;width:min(480px,92vw);padding:22px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
+.md .bx.wide{width:min(860px,94vw)}
+.md h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.sum{background:var(--p-lt);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}.sum b{font:800 24px ui-monospace,monospace;color:var(--p-d)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(140px);background:#111827;color:#fff;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;z-index:90;transition:transform .25s;max-width:92vw;font-size:14px}
 .toast.on{transform:translateX(-50%)}
 .toast button{border:0;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
-.md{position:fixed;inset:0;display:none;place-items:center;z-index:70;background:rgba(15,23,42,.45)}.md.on{display:grid}
-.md .box{background:#fff;border-radius:18px;width:min(460px,92vw);padding:22px;display:flex;flex-direction:column;gap:14px}
-.md h3{margin:0;font-size:18px}
-.sum{background:var(--p-lt);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
-.sum b{font:800 24px ui-monospace,monospace;color:var(--p-d)}
-.pv{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;gap:4px;background:#111827;border-radius:999px;padding:6px 8px;font-size:13px}
-.pv button{border:0;background:none;color:#cbd5e1;padding:5px 11px;border-radius:999px;cursor:pointer}.pv button.on{background:#fff;color:#111827;font-weight:700}
-body.m .app{grid-template-columns:1fr;max-width:400px;margin:0 auto}body.m .sb{display:none}
-body.m .kpis,body.m .demo{grid-template-columns:1fr}body.m .row{grid-template-columns:28px 1fr 70px;}
-body.m .row>:nth-child(3),body.m .row>:nth-child(4),body.m .row>:nth-child(6),body.m .row>:nth-child(7){display:none}
-body.m .hd .s,body.m .user div{display:none}body.m .gt .lb{display:none}body.m .main{padding:14px}
-@media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.demo{grid-template-columns:1fr 1fr}}
+.dot-c{width:10px;height:10px;border-radius:50%;display:inline-block}
+@media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.det{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.sb{display:none}.hd .s,.user div,.gt .lb{display:none}.main{padding:14px}.modes,.g3,.g4,.vsel,.kv{grid-template-columns:1fr}.trow{grid-template-columns:26px 1fr 64px}.trow>:nth-child(3),.trow>:nth-child(5){display:none}.tb .hm{display:none}}
 </style>
 </head>
 <body>
-<div class="pv"><span style="color:#94a3b8;padding:0 6px">Ver como</span><button class="on" data-pv="d">Desktop</button><button data-pv="m">Celular</button></div>
 <div class="app">
-  <nav class="sb">
+  <nav class="sb" id="nav">
     <div class="logo">elaw adv</div>
-    <a data-i="home">Home</a><a data-i="proc">Processos</a><a data-i="agenda">Agenda</a><a data-i="users">Clientes</a><a data-i="doc">Meus Documentos</a><a data-i="gear">Gerador de Peças</a>
-    <a class="on" data-i="clock">Timesheet <span class="tm-mini" id="sbT" hidden>00:00</span><span class="new" id="sbN">NOVO</span></a>
-    <a data-i="money">Financeiro</a>
+    <a data-p="home" data-i="home">Home</a>
+    <a data-p="procs" data-i="proc">Processos</a>
+    <a data-p="clis" data-i="users">Clientes</a>
+    <a data-p="agenda" data-i="agenda">Agenda e prazos</a>
+    <a data-p="tarefas" data-i="task">Tarefas</a>
+    <a data-p="pubs" data-i="pub">Publicações</a>
+    <a data-p="atends" data-i="talk">Atendimentos</a>
+    <a data-p="gerador" data-i="gear">Gerador de Peças</a>
+    <a data-p="ts" data-i="clock">Timesheet <span class="tm-mini" id="sbT" hidden>00:00</span></a>
   </nav>
   <div>
     <header class="hd">
-      <span class="t"><span class="ic" data-i="menu"></span>Timesheet</span>
+      <span class="t"><span class="ic" data-i="menu"></span><span id="hdT">Home</span></span>
       <div class="s">Buscar processos, clientes, tarefas…</div>
-      <!-- cronômetro global: aparece em TODAS as telas quando há contagem -->
-      <div class="gt" id="gt" title="Cronômetro em andamento — clique para ver">
+      <div class="gt" id="gt" title="Abrir meu dia">
         <span class="dot"></span><span class="tm" id="gtT">00:00:00</span><span class="lb" id="gtL"></span>
         <button id="gtP" aria-label="Pausar"><span class="ic" data-i="pause"></span></button>
         <button class="stop" id="gtS" aria-label="Parar e registrar"><span class="ic" data-i="stop"></span></button>
       </div>
+      <button class="hbtn hclock" id="hClock" title="Timesheet — meu dia" aria-label="Timesheet"><span class="ic" data-i="clock"></span></button>
       <button class="hbtn" aria-label="Notificações"><span class="ic" data-i="bell"></span></button>
-      <div class="user"><span class="av">JS</span><div><b>Jeziel Silva</b>OAB 999999</div></div>
+      <div class="user"><span class="av">JS</span><div><b>Jeziel Silva</b>Advogado</div></div>
     </header>
-    <main class="main">
-      <div class="top">
-        <div><h1>Timesheet</h1><p class="sub">Registre e acompanhe o tempo dedicado a processos, clientes e atividades do escritório.</p></div>
-        <div class="act">
-          <button class="btn" id="bManual"><span class="ic" data-i="plus"></span>Lançamento manual</button>
-          <button class="btn pr" id="bStart"><span class="ic" data-i="play"></span>Iniciar cronômetro</button>
-        </div>
-      </div>
-      <div class="tabs"><button class="on" data-tab="l">Lançamentos</button><button data-tab="d">Onde contar no sistema (demo)</button><button data-tab="r">Relatório</button></div>
-
-      <section id="tab-l">
-        <div class="kpis">
-          <div class="card kpi"><span class="k-ic"><span class="ic" data-i="clock"></span></span><div><small>Hoje</small><b id="kHoje">3h 40min</b></div></div>
-          <div class="card kpi"><span class="k-ic"><span class="ic" data-i="cal"></span></span><div><small>Esta semana</small><b>18h 25min</b><div class="bar"><i style="width:46%"></i></div><small>Meta 40h</small></div></div>
-          <div class="card kpi"><span class="k-ic" style="background:var(--ok-lt);color:var(--ok)"><span class="ic" data-i="money"></span></span><div><small>Faturável no mês</small><b>62h 10min</b><small>R$ 18.650,00 a R$ 300/h</small></div></div>
-          <div class="card kpi"><span class="k-ic" style="background:var(--warn-lt);color:var(--warn)"><span class="ic" data-i="alert"></span></span><div><small>Pendentes de revisão</small><b>4</b><small>Contagens automáticas</small></div></div>
-        </div>
-        <div class="card">
-          <div class="filters">
-            <select class="sel"><option>Esta semana</option><option>Hoje</option><option>Este mês</option><option>Período…</option></select>
-            <select class="sel"><option>Todos os responsáveis</option><option>Jeziel Silva</option><option>Daniel Vieira</option></select>
-            <select class="sel"><option>Todos os vínculos</option><option>Processo</option><option>Cliente</option><option>Tarefa</option><option>Prazo</option><option>Atendimento</option><option>Interno</option></select>
-            <select class="sel"><option>Faturável e não faturável</option><option>Só faturável</option><option>Só não faturável</option></select>
-          </div>
-          <div id="list"></div>
-        </div>
-      </section>
-
-      <section id="tab-d" hidden>
-        <p class="sub" style="margin:0 0 14px">Cada tela de ação demorada ganha o botão <b>⏱ Contar tempo</b>, já com o vínculo preenchido. Algumas oferecem contar <b>automaticamente</b> (sempre com revisão antes de salvar). Clique para simular.</p>
-        <div class="demo" id="demo"></div>
-      </section>
-
-      <section id="tab-r" hidden>
-        <div class="card" style="padding:18px"><h3 style="margin:0 0 10px">Relatório (próxima fase)</h3><p class="sub">Horas por cliente, processo, responsável e tipo de atividade; faturável × não faturável; exportação PDF/Excel; envio ao Financeiro para gerar cobrança.</p></div>
-      </section>
-    </main>
+    <main class="main" id="main"></main>
   </div>
 </div>
 
-<div class="ov" id="ov"></div>
-<aside class="dr" id="dr" aria-label="Lançamento de tempo">
-  <div class="dr-h"><h2 id="drT">Novo lançamento</h2><button class="hbtn" style="margin-left:auto" id="drX" aria-label="Fechar"><span class="ic" data-i="x"></span></button></div>
-  <div class="dr-b">
-    <div><label class="l">Vincular a <i>*</i></label><div class="vt" id="vt"></div></div>
-    <div><label class="l" id="vLb">Processo <i>*</i></label><input class="inp" id="vIn" list="vList" placeholder="Busque pelo número, cliente ou título"><datalist id="vList"></datalist><div class="hint" id="vHint">O tempo também aparece no histórico do item vinculado.</div></div>
-    <div class="g2">
-      <div><label class="l">Tipo de atividade <i>*</i></label><select class="inp" id="tipo"></select></div>
-      <div><label class="l">Responsável <i>*</i></label><select class="inp"><option>Jeziel Silva</option><option>Daniel Vieira</option></select></div>
-    </div>
-    <div><div class="mode" id="mode"><button class="on" data-m="h">Informar horas</button><button data-m="i">Início e fim</button><button data-m="c">Cronômetro</button></div></div>
-    <div class="g3" id="fH"><div><label class="l">Data <i>*</i></label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Horas <i>*</i></label><input class="inp" placeholder="1:30" id="hIn"></div><div><label class="l">Valor/hora</label><input class="inp" value="R$ 300,00"></div></div>
-    <div class="g3" id="fI" hidden><div><label class="l">Data</label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Início</label><input class="inp" type="time" value="09:00"></div><div><label class="l">Fim</label><input class="inp" type="time" value="10:30"></div></div>
-    <div id="fC" hidden class="sum"><span class="ic" data-i="play"></span><div><b>00:00:00</b><div class="hint">Ao salvar, o cronômetro começa e aparece no topo de todas as telas.</div></div></div>
-    <div><label class="l">Descrição</label><textarea class="inp" placeholder="O que foi feito (aparece no relatório para o cliente)"></textarea></div>
-    <label class="sw"><input type="checkbox" checked> Faturável <span class="hint">— entra no relatório de cobrança</span></label>
-  </div>
-  <div class="dr-f"><button class="btn" id="drC">Cancelar</button><button class="btn pr" id="drS">Salvar lançamento</button></div>
+<!-- DRAWER A: Meu dia (contextual) -->
+<div class="ov" id="ovA"></div>
+<aside class="dr" id="drA" aria-label="Timesheet — meu dia">
+  <div class="dr-h"><span class="ic" data-i="clock"></span><h2>Timesheet · Meu dia</h2><span class="sub" style="margin:0">qua, 02/12/2026</span><button class="hbtn" style="margin-left:auto" id="xA" aria-label="Fechar"><span class="ic" data-i="x"></span></button></div>
+  <div class="dr-b" id="bodyA"></div>
+  <div class="dr-f"><button class="btn lk" id="goTs">Ver tudo no Timesheet (semana, mês, relatórios) →</button><span style="flex:1"></span><button class="btn" id="aMan"><span class="ic" data-i="plus"></span>Lançar tempo</button><button class="btn pr" id="aStart"><span class="ic" data-i="play"></span>Iniciar cronômetro</button></div>
 </aside>
 
-<div class="md" id="md"><div class="box">
+<!-- DRAWER B: lançamento / iniciar (abre SOBRE o A) -->
+<div class="ov" id="ovB"></div>
+<aside class="dr" id="drB" aria-label="Lançamento de tempo">
+  <div class="dr-h"><button class="hbtn" id="backB" aria-label="Voltar"><span class="ic" data-i="back"></span></button><h2 id="tB">Iniciar cronômetro</h2><button class="hbtn" style="margin-left:auto" id="xB" aria-label="Fechar"><span class="ic" data-i="x"></span></button></div>
+  <div class="dr-b">
+    <div>
+      <label class="l">Como você quer registrar? <i>*</i></label>
+      <div class="modes" id="modes">
+        <button data-m="c"><b><span class="ic" data-i="play"></span>Cronômetro</b><span class="q">Vou começar agora</span><small>Conta em tempo real até você parar. Ideal para petição, estudo, ligação.</small></button>
+        <button data-m="i"><b><span class="ic" data-i="cal"></span>Início e fim</b><span class="q">Já fiz e sei o horário</span><small>Ex.: reunião das 14:00 às 15:30. O sistema calcula a duração e evita sobreposição.</small></button>
+        <button data-m="h"><b><span class="ic" data-i="hand"></span>Só a duração</b><span class="q">Já fiz, sei quanto tempo</span><small>Ex.: 1h30 de pesquisa espalhada pelo dia, sem horário exato.</small></button>
+      </div>
+    </div>
+    <div>
+      <label class="l">Vincular a <i>*</i></label>
+      <div class="vsel">
+        <select class="inp" id="vTipo"></select>
+        <div class="ac"><input class="inp" id="vIn" autocomplete="off"><div class="acl" id="vAc"></div></div>
+      </div>
+      <div class="picked" id="vDer"></div>
+    </div>
+    <div class="g2">
+      <div><label class="l">Atividade <i>*</i><span class="lk" id="gerAt">Gerenciar atividades</span></label>
+        <div class="ac"><input class="inp" id="aIn" autocomplete="off" placeholder="Digite: petição, reunião, cálculo…"><div class="acl" id="aAc"></div></div>
+        <div class="hint" id="aHint">Sugestões conforme o vínculo escolhido.</div></div>
+      <div><label class="l">Responsável <i>*</i></label>
+        <div class="ac"><input class="inp" id="rIn" autocomplete="off" value="Jeziel Silva"><div class="acl" id="rAc"></div></div></div>
+    </div>
+    <div class="mpanel" id="mp"></div>
+    <div><label class="l">Descrição</label><textarea class="inp" id="dsc" placeholder="O que foi feito — aparece no relatório enviado ao cliente"></textarea></div>
+    <div class="g2" style="align-items:end">
+      <label class="sw"><input type="checkbox" id="fat" checked> Faturável <span class="hint" style="margin:0">— padrão vem da atividade</span></label>
+      <div><label class="l">Valor/hora</label><input class="inp" id="vh" value="R$ 350,00"></div>
+    </div>
+  </div>
+  <div class="dr-f"><span class="hint" id="fB" style="margin:0"></span><span style="flex:1"></span><button class="btn" id="cB">Cancelar</button><button class="btn pr" id="sB">Começar a contar</button></div>
+</aside>
+
+<!-- Cadastro de atividades -->
+<div class="md" id="mdAt"><div class="bx wide">
+  <h3><span class="ic" data-i="list"></span>Cadastro de atividades<button class="hbtn" style="margin-left:auto" id="xAt" aria-label="Fechar"><span class="ic" data-i="x"></span></button></h3>
+  <p class="sub" style="margin:0">Lista do escritório. Cada atividade define se é faturável por padrão, o valor/hora sugerido e em quais vínculos aparece primeiro nas sugestões.</p>
+  <div class="card" style="overflow:auto"><table class="tb"><thead><tr><th>Atividade</th><th>Grupo</th><th>Faturável</th><th class="r">Valor/hora</th><th>Sugerida em</th><th>Ativa</th></tr></thead><tbody id="atBody"></tbody></table></div>
+  <div class="g4" style="align-items:end">
+    <div><label class="l">Nova atividade</label><input class="inp" id="nAt" placeholder="Ex.: Sustentação oral"></div>
+    <div><label class="l">Grupo</label><select class="inp" id="nGr"></select></div>
+    <div><label class="l">Valor/hora</label><input class="inp" id="nVh" value="R$ 350,00"></div>
+    <div><label class="sw" style="margin-bottom:10px"><input type="checkbox" id="nFat" checked> Faturável</label><button class="btn pr" id="addAt" style="width:100%"><span class="ic" data-i="plus"></span>Adicionar</button></div>
+  </div>
+</div></div>
+
+<!-- Parar = revisar -->
+<div class="md" id="md"><div class="bx">
   <h3>Registrar tempo?</h3>
-  <div class="sum"><span class="ic" data-i="clock"></span><div><b id="mdT">00:00:00</b><div class="hint" id="mdL"></div></div></div>
-  <div class="g2"><div><label class="l">Tipo de atividade</label><select class="inp" id="mdTipo"></select></div><div><label class="l">Ajustar duração</label><input class="inp" id="mdH"></div></div>
+  <div class="sum"><span class="ic" data-i="clock"></span><div><b id="mdT">00:00:00</b><div class="hint" id="mdL" style="margin:0"></div></div></div>
+  <div class="g2"><div><label class="l">Atividade</label><input class="inp" id="mdA"></div><div><label class="l">Ajustar duração</label><input class="inp" id="mdH"></div></div>
   <div><label class="l">Descrição</label><textarea class="inp" placeholder="Opcional"></textarea></div>
-  <label class="sw"><input type="checkbox" checked> Faturável</label>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="mdD">Descartar</button><button class="btn" id="mdK">Continuar contando</button><button class="btn pr" id="mdS">Registrar</button></div>
+  <label class="sw"><input type="checkbox" checked id="mdF"> Faturável</label>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="mdD">Descartar</button><button class="btn" id="mdK">Continuar contando</button><button class="btn pr" id="mdS">Registrar</button></div>
 </div></div>
 
-<div class="md" id="idle"><div class="box">
-  <h3>Você ainda está aí?</h3>
-  <p class="sub">O cronômetro está rodando, mas não houve atividade nos últimos <b>15 minutos</b>.</p>
-  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="idD">Descontar os 15 min</button><button class="btn pr" id="idK">Manter tudo</button></div>
-</div></div>
-
-<div class="toast" id="toast"><span id="toastT"></span><button id="toastA" style="background:#fff;color:#111827"></button><button id="toastN" style="background:none;color:#cbd5e1">Agora não</button></div>
-
+<div class="toast" id="toast"><span id="toastT"></span><button id="toastA" style="background:#fff;color:#111827"></button></div>
 <script>
 const I={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',proc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>',agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.6 3.5 5.4"/>',doc:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',money:'<path d="M12 2v20M17 6.5c-1-1.3-2.8-2-5-2-2.8 0-5 1.4-5 3.5s2.2 3 5 3.5 5 1.4 5 3.5-2.2 3.5-5 3.5c-2.2 0-4-.7-5-2"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',pause:'<path d="M9 5v14M15 5v14"/>',play:'<path d="M7 4l13 8-13 8z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',task:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',prazo:'<path d="M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/>',talk:'<path d="M4 5h16v11H9l-5 4z"/>',build:'<path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6"/>',pub:'<path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/>',aud:'<path d="M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 20h18M12 3l9 5H3z"/>',more:'<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',hand:'<path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7M16 9a1.5 1.5 0 0 1 3 0v5a7 7 0 0 1-7 7c-3 0-4.5-1.5-6-4l-2-4a1.5 1.5 0 0 1 2.6-1.5L7 13"/>'};
 const ic=(n)=>`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]||''}</svg></span>`;
 const hydr=r=>r.querySelectorAll('[data-i]').forEach(e=>{const n=e.dataset.i;if(e.classList.contains('ic'))e.outerHTML=ic(n);else e.insertAdjacentHTML('afterbegin',ic(n));});
-hydr(document);
-const $=s=>document.querySelector(s);
-/* Vínculos possíveis */
-const VT=[
- {k:'proc',n:'Processo',i:'proc',c:'#70398c',lt:'#f6f0fa',ex:['0801234-56.2025.8.19.0001 · Aline Carvalho','5004321-11.2024.4.02.5101 · Bruno Lima']},
- {k:'cli',n:'Cliente',i:'users',c:'#2563eb',lt:'#eff6ff',ex:['Aline Carvalho','Construtora Horizonte Ltda.']},
- {k:'task',n:'Tarefa',i:'task',c:'#0e7490',lt:'#ecfeff',ex:['Revisar contrato de locação','Preparar audiência de conciliação']},
- {k:'prazo',n:'Prazo',i:'prazo',c:'#d97706',lt:'#fffbeb',ex:['Contestação · vence 05/12','Réplica · vence 09/12']},
- {k:'atend',n:'Atendimento',i:'talk',c:'#2e7d5b',lt:'#e6f2ec',ex:['Consulta inicial · Bruno Lima']},
- {k:'aud',n:'Audiência',i:'aud',c:'#b45309',lt:'#fff7ed',ex:['Conciliação · 10/12 14h']},
- {k:'pub',n:'Publicação',i:'pub',c:'#64748b',lt:'#f1f5f9',ex:['Intimação · DJE 01/12']},
- {k:'int',n:'Interno',i:'build',c:'#475569',lt:'#f1f5f9',ex:['Administrativo do escritório','Capacitação','Prospecção']}];
-const TIPOS=['Elaboração de Petição','Elaboração de Contrato','Elaboração de Parecer','Estudo de Caso','Pesquisa de Jurisprudência','Análise de Documentos','Revisão de Peça','Reunião Interna','Reunião Externa','Atendimento ao Cliente','Ligação/Mensagem','Audiência','Diligência/Deslocamento','Protocolo','Acompanhamento Processual','Cálculos','Administrativo'];
-const fill=(sel,v)=>{sel.innerHTML=TIPOS.map(t=>`<option ${t===v?'selected':''}>${t}</option>`).join('');};
-fill($('#tipo'));fill($('#mdTipo'));
-/* lançamentos de exemplo */
+Object.assign(I,{back:'<path d="M15 5l-7 7 7 7"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+/* ============ DADOS FICTÍCIOS ============ */
+const CLI=[
+ {id:'c1',n:'Aline Carvalho',doc:'CPF ***.456.789-**',tel:'(21) 99876-1122',tp:'PF'},
+ {id:'c2',n:'Bruno Lima',doc:'CPF ***.111.222-**',tel:'(21) 98765-4433',tp:'PF'},
+ {id:'c3',n:'Construtora Horizonte Ltda.',doc:'CNPJ 12.345.678/0001-90',tel:'(21) 3222-1000',tp:'PJ'},
+ {id:'c4',n:'Mercado Bom Preço Eireli',doc:'CNPJ 98.765.432/0001-10',tel:'(21) 3555-2020',tp:'PJ'},
+ {id:'c5',n:'Carla Mendes',doc:'CPF ***.333.444-**',tel:'(21) 97777-8899',tp:'PF'},
+ {id:'c6',n:'Transportes Rota Sul S.A.',doc:'CNPJ 45.678.912/0001-33',tel:'(51) 3030-4545',tp:'PJ'}];
+const PROC=[
+ {id:'p1',num:'0801234-56.2025.8.19.0001',t:'Ação de Cobrança',cli:'c1',parte:'Banco Ômega S.A.',vara:'2ª Vara Cível — Capital/RJ',fase:'Contestação',area:'Cível',hs:760},
+ {id:'p2',num:'5004321-11.2024.4.02.5101',t:'Aposentadoria por Tempo de Contribuição',cli:'c2',parte:'INSS',vara:'3ª Vara Federal Previdenciária/RJ',fase:'Instrução',area:'Previdenciário',hs:540},
+ {id:'p3',num:'0100555-20.2025.5.01.0012',t:'Reclamação Trabalhista',cli:'c3',parte:'Marcos Paulo Souza',vara:'12ª Vara do Trabalho/RJ',fase:'Audiência inicial',area:'Trabalhista',hs:310},
+ {id:'p4',num:'0809876-33.2025.8.19.0209',t:'Indenização por Danos Morais',cli:'c5',parte:'Viação Céu Azul Ltda.',vara:'1º Juizado Especial Cível — Barra/RJ',fase:'Sentença',area:'Consumidor',hs:220},
+ {id:'p5',num:'5012345-67.2025.8.21.0001',t:'Execução de Título Extrajudicial',cli:'c6',parte:'Comercial Pampa Ltda.',vara:'5ª Vara Cível — Porto Alegre/RS',fase:'Penhora',area:'Cível',hs:180},
+ {id:'p6',num:'0802222-44.2026.8.19.0001',t:'Revisional de Aluguel',cli:'c4',parte:'Imobiliária Centro Ltda.',vara:'7ª Vara Cível — Capital/RJ',fase:'Citação',area:'Imobiliário',hs:95}];
+const TAR=[
+ {id:'t1',n:'Revisar contrato de locação comercial',cli:'c4',proc:'p6',venc:'03/12',st:'Em andamento'},
+ {id:'t2',n:'Preparar quesitos para perícia médica',cli:'c2',proc:'p2',venc:'05/12',st:'A fazer'},
+ {id:'t3',n:'Montar planilha de cálculos rescisórios',cli:'c3',proc:'p3',venc:'04/12',st:'A fazer'},
+ {id:'t4',n:'Due diligence — aquisição de terreno',cli:'c3',proc:null,venc:'12/12',st:'Em andamento'},
+ {id:'t5',n:'Enviar relatório mensal ao cliente',cli:'c6',proc:'p5',venc:'02/12',st:'A fazer'}];
+const PRZ=[
+ {id:'z1',n:'Contestação',proc:'p1',venc:'05/12',d:3},
+ {id:'z2',n:'Réplica',proc:'p4',venc:'09/12',d:7},
+ {id:'z3',n:'Manifestação sobre laudo pericial',proc:'p2',venc:'03/12',d:1},
+ {id:'z4',n:'Recurso Inominado',proc:'p4',venc:'15/12',d:13},
+ {id:'z5',n:'Impugnação à penhora',proc:'p5',venc:'04/12',d:2}];
+const AUD=[
+ {id:'u1',n:'Audiência inicial (una)',proc:'p3',dt:'04/12 · 09:30',loc:'Presencial — 12ª VT/RJ'},
+ {id:'u2',n:'Conciliação',proc:'p1',dt:'10/12 · 14:00',loc:'Virtual (Teams)'},
+ {id:'u3',n:'Instrução e julgamento',proc:'p2',dt:'18/12 · 13:00',loc:'Virtual (Zoom)'}];
+const PUB=[
+ {id:'b1',n:'Intimação para contestar',proc:'p1',dt:'01/12',dje:'DJERJ'},
+ {id:'b2',n:'Despacho — juntada do laudo pericial',proc:'p2',dt:'01/12',dje:'DJEN'},
+ {id:'b3',n:'Sentença de procedência parcial',proc:'p4',dt:'28/11',dje:'DJERJ'},
+ {id:'b4',n:'Penhora on-line positiva',proc:'p5',dt:'27/11',dje:'DJERS'}];
+const ATD=[
+ {id:'a1',n:'Consulta inicial — divórcio consensual',cli:'c5',dt:'02/12 · 10:00',canal:'Presencial'},
+ {id:'a2',n:'Alinhamento sobre proposta de acordo',cli:'c1',dt:'02/12 · 16:00',canal:'Telefone'},
+ {id:'a3',n:'Reunião mensal de carteira',cli:'c6',dt:'05/12 · 11:00',canal:'Videochamada'}];
+const INT=[{id:'i1',n:'Administrativo do escritório'},{id:'i2',n:'Capacitação / cursos'},{id:'i3',n:'Prospecção de clientes'},{id:'i4',n:'Reunião de equipe'},{id:'i5',n:'Marketing jurídico'}];
+const USR=['Jeziel Silva','Daniel Vieira','Fernanda Rocha (estagiária)','Paula Nunes'];
+const cli=id=>CLI.find(x=>x.id===id),proc=id=>PROC.find(x=>x.id===id);
+/* vínculos: cada tipo sabe listar, rotular e derivar cliente/processo */
+const VT={
+ proc:{n:'Processo',i:'proc',c:'#70398c',lt:'#f6f0fa',all:()=>PROC,l:x=>x.num,s:x=>`${x.t} · ${cli(x.cli).n}`,der:x=>({cli:x.cli}),ph:'Número, cliente, parte contrária ou ação'},
+ cli:{n:'Cliente',i:'users',c:'#2563eb',lt:'#eff6ff',all:()=>CLI,l:x=>x.n,s:x=>x.doc,der:()=>({}),ph:'Nome, CPF ou CNPJ'},
+ tar:{n:'Tarefa',i:'task',c:'#0e7490',lt:'#ecfeff',all:()=>TAR,l:x=>x.n,s:x=>`${cli(x.cli).n} · vence ${x.venc}`,der:x=>({cli:x.cli,proc:x.proc}),ph:'Título da tarefa'},
+ prz:{n:'Prazo',i:'prazo',c:'#d97706',lt:'#fffbeb',all:()=>PRZ,l:x=>`${x.n} · vence ${x.venc}`,s:x=>`${proc(x.proc).num} · ${cli(proc(x.proc).cli).n}`,der:x=>({proc:x.proc,cli:proc(x.proc).cli}),ph:'Prazo, processo ou cliente'},
+ aud:{n:'Audiência',i:'aud',c:'#b45309',lt:'#fff7ed',all:()=>AUD,l:x=>`${x.n} · ${x.dt}`,s:x=>`${proc(x.proc).num} · ${x.loc}`,der:x=>({proc:x.proc,cli:proc(x.proc).cli}),ph:'Audiência, processo ou data'},
+ pub:{n:'Publicação',i:'pub',c:'#64748b',lt:'#f1f5f9',all:()=>PUB,l:x=>`${x.n}`,s:x=>`${x.dje} ${x.dt} · ${proc(x.proc).num}`,der:x=>({proc:x.proc,cli:proc(x.proc).cli}),ph:'Teor, processo ou data'},
+ atd:{n:'Atendimento',i:'talk',c:'#2e7d5b',lt:'#e6f2ec',all:()=>ATD,l:x=>x.n,s:x=>`${cli(x.cli).n} · ${x.dt} · ${x.canal}`,der:x=>({cli:x.cli}),ph:'Cliente ou assunto'},
+ int:{n:'Interno (sem cliente)',i:'build',c:'#475569',lt:'#f1f5f9',all:()=>INT,l:x=>x.n,s:()=>'Não cobrado de cliente',der:()=>({}),ph:'Administrativo, capacitação…'}};
+const label=(k,id)=>{const v=VT[k],x=v.all().find(o=>o.id===id);return x?v.l(x):'';};
+/* cadastro de atividades (exemplos de timesheet jurídico) */
+const GR=['Peças e documentos','Estudo e pesquisa','Reuniões e atendimento','Audiências e diligências','Acompanhamento','Financeiro e cálculos','Interno'];
+let ATV=[
+ ['Elaboração de petição inicial',0,1,450,['proc','prz','tar']],['Elaboração de contestação',0,1,450,['proc','prz']],['Elaboração de recurso',0,1,500,['proc','prz','pub']],
+ ['Elaboração de réplica / manifestação',0,1,400,['proc','prz','pub']],['Elaboração de contrato',0,1,450,['cli','tar']],['Elaboração de parecer',0,1,500,['cli','tar']],
+ ['Notificação extrajudicial',0,1,350,['cli','tar']],['Revisão de peça / contrato',0,1,350,['proc','tar','cli']],
+ ['Estudo do caso',1,1,350,['proc','cli','tar']],['Pesquisa de jurisprudência',1,1,350,['proc','prz','tar']],['Análise de documentos',1,1,350,['proc','tar','cli']],['Leitura de autos / laudo',1,1,350,['proc','pub','prz']],
+ ['Reunião com cliente',2,1,400,['cli','atd','proc']],['Atendimento / consulta inicial',2,1,300,['atd','cli']],['Ligação / mensagem ao cliente',2,1,250,['atd','cli','proc']],['Negociação de acordo',2,1,450,['proc','atd','cli']],
+ ['Preparação para audiência',3,1,400,['aud','proc']],['Participação em audiência',3,1,500,['aud']],['Sustentação oral',3,1,600,['aud','proc']],['Diligência / deslocamento',3,1,200,['aud','proc','tar']],['Despacho com juiz',3,1,450,['proc','aud']],
+ ['Acompanhamento processual',4,1,250,['proc','pub']],['Análise de publicação / intimação',4,1,250,['pub','prz']],['Protocolo / peticionamento',4,1,150,['proc','prz']],
+ ['Cálculos judiciais',5,1,350,['proc','prz','tar']],['Relatório ao cliente',5,1,250,['cli','tar']],
+ ['Administrativo',6,0,0,['int']],['Capacitação',6,0,0,['int']],['Prospecção',6,0,0,['int']],['Reunião interna',6,0,0,['int','proc']]
+].map(([n,g,f,v,s],i)=>({id:'at'+i,n,g:GR[g],f,v,s,on:1}));
+/* lançamentos */
 let L=[
- {d:'Hoje, 02/12',t:'Elaboração de Petição',ds:'Contestação — Ação de Cobrança',v:'proc',vn:'0801234-56.2025 · Aline Carvalho',r:'Jeziel Silva',h:'1:45',f:1,src:'t'},
- {d:'Hoje, 02/12',t:'Atendimento ao Cliente',ds:'Alinhamento sobre acordo',v:'atend',vn:'Bruno Lima',r:'Jeziel Silva',h:'0:35',f:1,src:'m'},
- {d:'Hoje, 02/12',t:'Revisão de Peça',ds:'Gerada no Gerador de peças',v:'proc',vn:'5004321-11.2024 · Bruno Lima',r:'Daniel Vieira',h:'1:20',f:1,src:'t',auto:1},
- {d:'Ontem, 01/12',t:'Análise de Documentos',ds:'Contrato de locação + aditivos',v:'task',vn:'Revisar contrato de locação',r:'Jeziel Silva',h:'2:10',f:1,src:'m'},
- {d:'Ontem, 01/12',t:'Administrativo',ds:'Organização de pastas',v:'int',vn:'Administrativo do escritório',r:'Jeziel Silva',h:'0:50',f:0,src:'m'},
- {d:'Ontem, 01/12',t:'Audiência',ds:'Audiência de conciliação (on-line)',v:'aud',vn:'Conciliação · Aline Carvalho',r:'Daniel Vieira',h:'1:05',f:1,src:'t'}];
-const vt=k=>VT.find(x=>x.k===k);
-const toMin=h=>{const[a,b]=h.split(':').map(Number);return a*60+b;};
-const fmt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}min`;
-function renderList(){
-  const days=[...new Set(L.map(x=>x.d))];
-  $('#list').innerHTML=days.map(d=>{const it=L.filter(x=>x.d===d);const tot=it.reduce((a,x)=>a+toMin(x.h),0);
-    return `<div class="day">${d}<span>${fmt(tot)}</span></div>`+it.map(x=>{const v=vt(x.v);return `<div class="row">
-      <span class="src ${x.src==='t'?'t':''}" title="${x.src==='t'?'Cronômetro':'Manual'}">${ic(x.src==='t'?'clock':'hand')}</span>
-      <div style="min-width:0"><div class="ty">${x.t}</div><div class="ds">${x.ds}</div></div>
-      <div style="min-width:0"><span class="vc" style="--c:${v.c};--c-lt:${v.lt}">${ic(v.i)}${v.n}: ${x.vn}</span></div>
-      <div class="ds">${x.r}</div>
-      <div class="hrs">${x.h}</div>
-      <div>${x.auto?'<span class="bd auto">Revisar</span>':x.f?'<span class="bd fat">Faturável</span>':'<span class="bd nf">Não faturável</span>'}</div>
-      <button class="kebab" aria-label="Opções">${ic('more')}</button></div>`}).join('');}).join('');
-  $('#kHoje').textContent=fmt(L.filter(x=>x.d.startsWith('Hoje')).reduce((a,x)=>a+toMin(x.h),0));
-}
-renderList();
-/* drawer */
-let curV='proc';
-function renderVT(){ $('#vt').innerHTML=VT.map(v=>`<button class="${v.k===curV?'on':''}" data-v="${v.k}">${ic(v.i)}${v.n}</button>`).join('');
-  const v=vt(curV);$('#vLb').innerHTML=v.n+' <i>*</i>';$('#vList').innerHTML=v.ex.map(e=>`<option value="${e}">`).join('');
-  $('#vIn').placeholder=curV==='int'?'Ex.: Administrativo, Capacitação, Prospecção':'Busque pelo nome ou número';
-  $('#vHint').textContent=curV==='int'?'Tempo interno não é cobrado de cliente.':'O tempo também aparece no histórico do item vinculado.';}
-function openDr(o={}){curV=o.v||'proc';renderVT();$('#vIn').value=o.vn||'';if(o.tipo)$('#tipo').value=o.tipo;setMode(o.mode||'h');$('#drT').textContent=o.mode==='c'?'Iniciar cronômetro':'Novo lançamento';$('#drS').textContent=o.mode==='c'?'Começar a contar':'Salvar lançamento';$('#ov').classList.add('on');$('#dr').classList.add('on');}
-const closeDr=()=>{$('#ov').classList.remove('on');$('#dr').classList.remove('on');};
-let mode='h';function setMode(m){mode=m;document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#fH').hidden=m!=='h';$('#fI').hidden=m!=='i';$('#fC').hidden=m!=='c';}
-$('#mode').onclick=e=>{const b=e.target.closest('button');if(b){setMode(b.dataset.m);$('#drS').textContent=b.dataset.m==='c'?'Começar a contar':'Salvar lançamento';}};
-$('#vt').onclick=e=>{const b=e.target.closest('button');if(b){curV=b.dataset.v;renderVT();}};
-$('#bManual').onclick=()=>openDr({mode:'h'});$('#bStart').onclick=()=>T.on?toast('Já existe um cronômetro rodando. Pare-o antes de iniciar outro.'):openDr({mode:'c'});
-$('#drX').onclick=$('#drC').onclick=$('#ov').onclick=closeDr;
-$('#drS').onclick=()=>{const vn=$('#vIn').value||vt(curV).ex[0];
-  if(mode==='c'){startT({v:curV,vn,tipo:$('#tipo').value});closeDr();return;}
-  L.unshift({d:'Hoje, 02/12',t:$('#tipo').value,ds:'Lançamento manual',v:curV,vn,r:'Jeziel Silva',h:mode==='i'?'1:30':($('#hIn').value||'1:00'),f:1,src:'m'});renderList();closeDr();toast('Lançamento salvo.');};
-/* cronômetro global */
+ {dia:0,a:'Leitura de autos / laudo',k:'proc',vid:'p2',r:'Jeziel Silva',m:55,f:1,src:'t',ds:'Laudo pericial — pontos para manifestação'},
+ {dia:0,a:'Atendimento / consulta inicial',k:'atd',vid:'a1',r:'Jeziel Silva',m:45,f:1,src:'t',ds:'Divórcio consensual — documentos necessários'},
+ {dia:0,a:'Elaboração de contestação',k:'prz',vid:'z1',r:'Jeziel Silva',m:100,f:1,src:'t',auto:1,ds:'Contagem iniciada pelo Gerador de peças'},
+ {dia:0,a:'Administrativo',k:'int',vid:'i1',r:'Jeziel Silva',m:20,f:0,src:'m',ds:'Organização de pastas'},
+ {dia:1,a:'Revisão de peça / contrato',k:'tar',vid:'t1',r:'Jeziel Silva',m:130,f:1,src:'m',ds:'Cláusulas de reajuste e garantia'},
+ {dia:1,a:'Participação em audiência',k:'aud',vid:'u2',r:'Daniel Vieira',m:65,f:1,src:'t',ds:'Sem acordo; redesignada'},
+ {dia:1,a:'Cálculos judiciais',k:'proc',vid:'p3',r:'Fernanda Rocha (estagiária)',m:90,f:1,src:'m',ds:'Verbas rescisórias'},
+ {dia:2,a:'Reunião com cliente',k:'cli',vid:'c6',r:'Paula Nunes',m:60,f:1,src:'m',ds:'Carteira de cobranças'},
+ {dia:2,a:'Acompanhamento processual',k:'proc',vid:'p5',r:'Jeziel Silva',m:25,f:1,src:'m',ds:'Penhora on-line'}];
+const DIAS=['Hoje, 02/12','Ontem, 01/12','Seg, 30/11'];
+const fmt=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}`;
+const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const chip=(k,id)=>{const v=VT[k];return `<span class="vc" style="--c:${v.c};--c-lt:${v.lt}" title="${esc(label(k,id))}">${ic(v.i)}${v.n.split(' ')[0]}: ${esc(label(k,id))}</span>`;};
+/* tempo total por processo/cliente (lançamentos + histórico) */
+const relProc=(e)=>{if(e.k==='proc')return e.vid;const v=VT[e.k],x=v.all().find(o=>o.id===e.vid);return x&&v.der(x).proc;};
+const relCli=(e)=>{if(e.k==='cli')return e.vid;const v=VT[e.k],x=v.all().find(o=>o.id===e.vid);const d=x&&v.der(x);return d&&(d.cli||(d.proc&&proc(d.proc).cli));};
+
+/* ============ ROTEAMENTO / PÁGINAS ============ */
+let CTX=null; // contexto da tela atual: {k,id}
+const tbtn=(k,id,txt='Contar tempo')=>`<button class="chip-t" data-ct="${k}|${id}">${ic('clock')}${txt}</button>`;
+const P={};
+P.home=()=>{CTX=null;return `<div class="top"><div><h1>Bom dia, Jeziel</h1><p class="sub">Resumo do dia — abra qualquer item para ver o Timesheet contextual (ícone ⏱ no topo).</p></div></div>
+ <div class="kpis">${[['clock','Hoje no Timesheet',fmt(sum(0))],['prazo','Prazos na semana',PRZ.length],['aud','Audiências próximas',AUD.length],['pub','Publicações não lidas',2]].map(([i,a,b])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div><small>${a}</small><b>${b}</b></div></div>`).join('')}</div>
+ <div class="g2"><div class="card box"><h3>Prazos próximos</h3>${listPrz()}</div><div class="card box"><h3>Agenda de hoje</h3>${ATD.slice(0,2).map(a=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div style="flex:1"><b>${a.n}</b><div class="sub">${cli(a.cli).n} · ${a.dt}</div></div>${tbtn('atd',a.id)}</div>`).join('')}</div></div>`;};
+const sum=d=>L.filter(e=>e.dia===d).reduce((a,e)=>a+e.m,0);
+const listPrz=()=>`<table class="tb"><tbody>${PRZ.map(z=>{const p=proc(z.proc);return `<tr><td><b>${z.n}</b><div class="sub mono">${p.num}</div></td><td class="hm">${cli(p.cli).n}</td><td><span class="bd ${z.d<=1?'n':z.d<=3?'w':'nf'}">vence ${z.venc}</span></td><td class="r">${tbtn('prz',z.id)}</td></tr>`;}).join('')}</tbody></table>`;
+P.procs=()=>{CTX=null;return `<div class="top"><div><h1>Processos</h1><p class="sub">${PROC.length} processos ativos. Clique para abrir.</p></div></div>
+ <div class="card"><table class="tb"><thead><tr><th>Número</th><th>Ação</th><th class="hm">Cliente</th><th class="hm">Vara</th><th>Fase</th><th class="r">Horas</th></tr></thead><tbody>
+ ${PROC.map(p=>`<tr class="cl" data-go="proc|${p.id}"><td class="mono">${p.num}</td><td>${p.t}</td><td class="hm">${cli(p.cli).n}</td><td class="hm sub">${p.vara}</td><td><span class="bd nf">${p.fase}</span></td><td class="r mono">${fmt(totProc(p.id))}</td></tr>`).join('')}</tbody></table></div>`;};
+const totProc=id=>proc(id).hs+L.filter(e=>relProc(e)===id).reduce((a,e)=>a+e.m,0);
+const totCli=id=>PROC.filter(p=>p.cli===id).reduce((a,p)=>a+p.hs,0)+L.filter(e=>relCli(e)===id&&!relProc(e)).reduce((a,e)=>a+e.m,0);
+P.proc=id=>{const p=proc(id),c=cli(p.cli);CTX={k:'proc',id};
+ const ents=L.filter(e=>relProc(e)===id);
+ return `<div class="crumb"><a data-go="procs">Processos</a> / ${p.num}</div>
+ <div class="top"><div><h1>${p.t}</h1><p class="sub mono">${p.num} · ${p.area}</p></div><div class="act">${tbtn('proc',id,'Contar tempo neste processo')}<button class="btn sm">Gerar peça</button></div></div>
+ <div class="det"><div style="display:flex;flex-direction:column;gap:16px">
+  <div class="card box"><div class="kv"><div><small>Cliente</small><b><a class="lk" style="color:var(--p);cursor:pointer" data-go="cli|${c.id}">${c.n}</a></b></div><div><small>Parte contrária</small><b>${p.parte}</b></div><div><small>Vara</small><b>${p.vara}</b></div><div><small>Fase</small><b>${p.fase}</b></div><div><small>Responsável</small><b>Jeziel Silva</b></div><div><small>Valor da causa</small><b>R$ 48.320,00</b></div></div></div>
+  <div class="card box"><h3>Prazos e audiências</h3><table class="tb"><tbody>
+   ${PRZ.filter(z=>z.proc===id).map(z=>`<tr><td>${ic('prazo')}</td><td><b>${z.n}</b></td><td><span class="bd w">vence ${z.venc}</span></td><td class="r">${tbtn('prz',z.id)}</td></tr>`).join('')}
+   ${AUD.filter(u=>u.proc===id).map(u=>`<tr><td>${ic('aud')}</td><td><b>${u.n}</b><div class="sub">${u.loc}</div></td><td><span class="bd nf">${u.dt}</span></td><td class="r">${tbtn('aud',u.id)}</td></tr>`).join('')||''}
+   ${!PRZ.some(z=>z.proc===id)&&!AUD.some(u=>u.proc===id)?'<tr><td class="sub">Nada pendente.</td></tr>':''}</tbody></table></div>
+  <div class="card box"><h3>Andamentos</h3><div class="tl">
+   ${PUB.filter(b=>b.proc===id).map(b=>`<div><time>${b.dt}</time><span style="flex:1">${b.n} <span class="sub">(${b.dje})</span></span>${tbtn('pub',b.id,'Contar')}</div>`).join('')}
+   <div><time>20/11</time><span>Juntada de procuração</span></div><div><time>12/11</time><span>Distribuição por sorteio</span></div></div></div>
+ </div>
+ <div class="card box"><h3>Tempo neste processo</h3><div class="tsum">${ic('clock')}<div><b>${fmt(totProc(id))}</b><div class="hint" style="margin:0">desde a distribuição</div></div></div>
+  ${ents.length?ents.map(e=>`<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13.5px"><span style="flex:1">${e.a}<div class="sub">${DIAS[e.dia]} · ${e.r}</div></span><span class="hrs">${hm(e.m)}</span></div>`).join(''):'<p class="sub">Sem lançamentos recentes.</p>'}
+  <button class="btn sm" style="margin-top:12px;width:100%" data-ts="proc|${id}">Ver no Timesheet</button></div></div>`;};
+P.clis=()=>{CTX=null;return `<div class="top"><div><h1>Clientes</h1><p class="sub">${CLI.length} clientes.</p></div></div>
+ <div class="card"><table class="tb"><thead><tr><th>Nome</th><th class="hm">Documento</th><th class="hm">Telefone</th><th>Processos</th><th class="r">Horas</th></tr></thead><tbody>
+ ${CLI.map(c=>`<tr class="cl" data-go="cli|${c.id}"><td><b>${c.n}</b> <span class="bd nf">${c.tp}</span></td><td class="hm mono">${c.doc}</td><td class="hm">${c.tel}</td><td>${PROC.filter(p=>p.cli===c.id).length}</td><td class="r mono">${fmt(totCli(c.id))}</td></tr>`).join('')}</tbody></table></div>`;};
+P.cli=id=>{const c=cli(id);CTX={k:'cli',id};const ps=PROC.filter(p=>p.cli===id);
+ return `<div class="crumb"><a data-go="clis">Clientes</a> / ${c.n}</div>
+ <div class="top"><div><h1>${c.n}</h1><p class="sub">${c.doc} · ${c.tel}</p></div><div class="act">${tbtn('cli',id,'Contar tempo para este cliente')}<button class="btn sm">Registrar atendimento</button></div></div>
+ <div class="det"><div style="display:flex;flex-direction:column;gap:16px">
+  <div class="card box"><h3>Processos</h3><table class="tb"><tbody>${ps.map(p=>`<tr class="cl" data-go="proc|${p.id}"><td class="mono">${p.num}</td><td>${p.t}</td><td class="r">${tbtn('proc',p.id)}</td></tr>`).join('')||'<tr><td class="sub">Nenhum processo.</td></tr>'}</tbody></table></div>
+  <div class="card box"><h3>Tarefas e atendimentos</h3><table class="tb"><tbody>
+   ${TAR.filter(t=>t.cli===id).map(t=>`<tr><td>${ic('task')}</td><td>${t.n}<div class="sub">vence ${t.venc} · ${t.st}</div></td><td class="r">${tbtn('tar',t.id)}</td></tr>`).join('')}
+   ${ATD.filter(a=>a.cli===id).map(a=>`<tr><td>${ic('talk')}</td><td>${a.n}<div class="sub">${a.dt} · ${a.canal}</div></td><td class="r">${tbtn('atd',a.id)}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card box"><h3>Tempo com este cliente</h3><div class="tsum">${ic('clock')}<div><b>${fmt(totCli(id))}</b><div class="hint" style="margin:0">processos + consultivo</div></div></div><p class="sub">Faturável no mês: <b>${fmt(Math.round(totCli(id)*.3))}</b></p><button class="btn sm" style="width:100%" data-ts="cli|${id}">Ver no Timesheet</button></div></div>`;};
+P.agenda=()=>{CTX=null;return `<div class="top"><div><h1>Agenda e prazos</h1></div></div><div class="det"><div class="card box"><h3>Prazos</h3>${listPrz()}</div>
+ <div class="card box"><h3>Audiências</h3>${AUD.map(u=>`<div style="padding:10px 0;border-bottom:1px solid var(--border)"><b>${u.n}</b><div class="sub">${u.dt} · ${u.loc}</div><div class="sub mono">${proc(u.proc).num}</div><div style="margin-top:6px">${tbtn('aud',u.id)}</div></div>`).join('')}</div></div>`;};
+P.tarefas=()=>{CTX=null;return `<div class="top"><div><h1>Tarefas</h1></div></div><div class="card"><table class="tb"><thead><tr><th>Tarefa</th><th class="hm">Cliente</th><th>Status</th><th>Vence</th><th></th></tr></thead><tbody>
+ ${TAR.map(t=>`<tr><td><b>${t.n}</b>${t.proc?`<div class="sub mono">${proc(t.proc).num}</div>`:''}</td><td class="hm">${cli(t.cli).n}</td><td><span class="bd ${t.st==='Em andamento'?'auto':'nf'}">${t.st}</span></td><td>${t.venc}</td><td class="r">${tbtn('tar',t.id)}</td></tr>`).join('')}</tbody></table></div>`;};
+P.pubs=()=>{CTX=null;return `<div class="top"><div><h1>Publicações</h1></div></div><div class="card"><table class="tb"><thead><tr><th>Data</th><th>Teor</th><th class="hm">Processo</th><th class="hm">Cliente</th><th></th></tr></thead><tbody>
+ ${PUB.map(b=>`<tr><td>${b.dt}<div class="sub">${b.dje}</div></td><td><b>${b.n}</b></td><td class="hm mono">${proc(b.proc).num}</td><td class="hm">${cli(proc(b.proc).cli).n}</td><td class="r">${tbtn('pub',b.id,'Contar análise')}</td></tr>`).join('')}</tbody></table></div>`;};
+P.atends=()=>{CTX=null;return `<div class="top"><div><h1>Atendimentos</h1></div></div><div class="card"><table class="tb"><thead><tr><th>Assunto</th><th>Cliente</th><th class="hm">Quando</th><th class="hm">Canal</th><th></th></tr></thead><tbody>
+ ${ATD.map(a=>`<tr><td><b>${a.n}</b></td><td>${cli(a.cli).n}</td><td class="hm">${a.dt}</td><td class="hm">${a.canal}</td><td class="r">${tbtn('atd',a.id,'Iniciar atendimento')}</td></tr>`).join('')}</tbody></table></div>`;};
+P.gerador=()=>{CTX={k:'prz',id:'z1'};return `<div class="crumb">Gerador de Peças / Editor</div><div class="top"><div><h1>Contestação — Ação de Cobrança</h1><p class="sub">Vinculada ao prazo <b>Contestação · vence 05/12</b> do processo ${proc('p1').num}</p></div><div class="act">${tbtn('prz','z1','Contar tempo desta peça')}<button class="btn pr sm">Baixar</button></div></div>
+ <div class="card box" style="min-height:340px;max-width:820px;margin:auto;font-family:Georgia,serif;line-height:1.7"><p style="text-align:center"><b>EXCELENTÍSSIMO SENHOR DOUTOR JUIZ DE DIREITO DA 2ª VARA CÍVEL DA COMARCA DA CAPITAL — RJ</b></p><p>Processo nº 0801234-56.2025.8.19.0001</p><p><b>ALINE CARVALHO</b>, já qualificada nos autos da ação de cobrança que lhe move <b>BANCO ÔMEGA S.A.</b>, vem, por seu advogado, apresentar <b>CONTESTAÇÃO</b>…</p></div>`;};
+P.ts=(f)=>{CTX=null;let ents=L;let tit='Todos os lançamentos';
+ if(f){const[k,id]=f.split('|');ents=L.filter(e=>k==='proc'?relProc(e)===id:relCli(e)===id);tit=`Filtrado: ${VT[k].n} ${label(k,id)}`;}
+ return `<div class="top"><div><h1>Timesheet</h1><p class="sub">Gestão: semana, mês, revisão e relatórios. O dia a dia fica no drawer (⏱ no topo).</p></div><div class="act"><button class="btn" id="tsMan">${ic('plus')}Lançar tempo</button><button class="btn">${ic('doc')}Exportar relatório</button></div></div>
+ <div class="kpis">${[['clock','Hoje',fmt(sum(0))],['cal','Semana',fmt(L.reduce((a,e)=>a+e.m,0)+600)+' / 40h'],['money','Faturável no mês','62h 10 · R$ 21.735'],['alert','A revisar',L.filter(e=>e.auto).length]].map(([i,a,b])=>`<div class="card kpi"><span class="k-ic">${ic(i)}</span><div><small>${a}</small><b>${b}</b></div></div>`).join('')}</div>
+ <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--border)"><select class="inp" style="width:auto"><option>Esta semana</option><option>Este mês</option><option>Período…</option></select><select class="inp" style="width:auto"><option>Todos os responsáveis</option>${USR.map(u=>`<option>${u}</option>`).join('')}</select><select class="inp" style="width:auto"><option>Todos os vínculos</option>${Object.values(VT).map(v=>`<option>${v.n}</option>`).join('')}</select><span class="sub" style="align-self:center">${tit}${f?' · <a class="lk" style="color:var(--p);cursor:pointer" data-go="ts">limpar</a>':''}</span></div>
+ <table class="tb"><thead><tr><th></th><th>Atividade</th><th>Vínculo</th><th class="hm">Responsável</th><th class="hm">Dia</th><th class="r">Duração</th><th></th></tr></thead><tbody>
+ ${ents.map(e=>`<tr><td><span class="src ${e.src==='t'?'t':''}">${ic(e.src==='t'?'clock':'hand')}</span></td><td><b>${e.a}</b><div class="sub">${esc(e.ds||'')}</div></td><td style="max-width:280px">${chip(e.k,e.vid)}</td><td class="hm">${e.r}</td><td class="hm">${DIAS[e.dia]}</td><td class="r mono">${hm(e.m)}</td><td>${e.auto?'<span class="bd auto">Revisar</span>':e.f?'<span class="bd fat">Faturável</span>':'<span class="bd nf">Não fat.</span>'}</td></tr>`).join('')||'<tr><td colspan="7" class="sub">Nenhum lançamento.</td></tr>'}</tbody></table></div>`;};
+const TIT={home:'Home',procs:'Processos',proc:'Processo',clis:'Clientes',cli:'Cliente',agenda:'Agenda e prazos',tarefas:'Tarefas',pubs:'Publicações',atends:'Atendimentos',gerador:'Gerador de Peças',ts:'Timesheet'};
+const NAVOF={proc:'procs',cli:'clis'};
+function go(p,arg){$('#main').innerHTML=P[p](arg);$('#hdT').textContent=TIT[p];$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===(NAVOF[p]||p)));$('#hClock').classList.toggle('ctx',!!CTX);$('#hClock').title=CTX?`Timesheet — contexto: ${VT[CTX.k].n} ${label(CTX.k,CTX.id)}`:'Timesheet — meu dia';const t=$('#tsMan');if(t)t.onclick=()=>openB({mode:'h'});window.scrollTo(0,0);}
+$('#nav').onclick=e=>{const a=e.target.closest('a');if(a)go(a.dataset.p);};
+$('#main').onclick=e=>{const ct=e.target.closest('[data-ct]');if(ct){e.stopPropagation();const[k,id]=ct.dataset.ct.split('|');openA({k,id});openB({mode:'c',k,id});return;}
+ const ts=e.target.closest('[data-ts]');if(ts){go('ts',ts.dataset.ts);return;}
+ const g=e.target.closest('[data-go]');if(g){const[p,id]=g.dataset.go.split('|');go(p,id);}};
+
+/* ============ DRAWER A — MEU DIA (contextual) ============ */
+let ctxA=null;
+function renderA(){const c=ctxA;let ctxHtml;
+ if(c){const v=VT[c.k],x=v.all().find(o=>o.id===c.id),d=v.der(x);
+  const extra=[d.proc&&c.k!=='proc'?`Processo ${proc(d.proc).num}`:'',d.cli&&c.k!=='cli'?`Cliente ${cli(d.cli).n}`:''].filter(Boolean).join(' · ');
+  const tot=c.k==='proc'?totProc(c.id):c.k==='cli'?totCli(c.id):L.filter(e=>e.k===c.k&&e.vid===c.id).reduce((a,e)=>a+e.m,0);
+  ctxHtml=`<div class="ctx"><span class="ci">${ic(v.i)}</span><div style="min-width:0"><small>Você está em · ${v.n}</small><b>${esc(v.l(x))}</b><div class="sub">${esc(extra||v.s(x))} · <b>${fmt(tot)}</b> registradas</div></div>
+  <div class="acts"><button class="btn sm" data-a="man">${ic('plus')}Lançar aqui</button><button class="btn pr sm" data-a="start">${ic('play')}Contar aqui</button></div></div>`;}
+ else ctxHtml=`<div class="ctx none"><span class="ci">${ic('clock')}</span><div><small>Sem contexto</small><b>Você não está dentro de um processo, cliente ou tarefa.</b><div class="sub">Ao iniciar, escolha o vínculo — ou abra um processo e use o ⏱ que ele já vem preenchido.</div></div></div>`;
+ const run=T.on?`<div class="run"><span class="ic" data-i="play" style="color:#16a34a"></span><div style="flex:1;min-width:0"><b class="tm" id="aT">${hms(T.s)}</b><div class="sub">${esc(T.ctx.a)} · ${esc(label(T.ctx.k,T.ctx.vid))}</div></div><button class="btn sm" data-a="pause">${T.paused?'Retomar':'Pausar'}</button><button class="btn sm" style="background:var(--neg);color:#fff;border-color:var(--neg)" data-a="stop">Parar e registrar</button></div>`:'';
+ const hoje=L.filter(e=>e.dia===0),fat=hoje.filter(e=>e.f).reduce((a,e)=>a+e.m,0),tot=sum(0);
+ $('#bodyA').innerHTML=ctxHtml+run+`
+ <div class="g4"><div class="mini"><small>Hoje</small><b>${fmt(tot)}</b></div><div class="mini"><small>Faturável hoje</small><b>${fmt(fat)}</b></div><div class="mini"><small>Meta do dia</small><b>${Math.round(tot/480*100)}%</b><small>de 8h</small></div><div class="mini"><small>A revisar</small><b style="color:var(--info)">${hoje.filter(e=>e.auto).length}</b></div></div>
+ <div class="sec-t">Lançamentos de hoje</div>
+ <div class="today">${hoje.map((e,i)=>`<div class="trow"><span class="src ${e.src==='t'?'t':''}">${ic(e.src==='t'?'clock':'hand')}</span><div style="min-width:0"><b>${e.a}</b><div class="ds">${esc(e.ds||'')}</div></div><div style="min-width:0">${chip(e.k,e.vid)}</div><span class="hrs">${hm(e.m)}</span><span>${e.auto?`<button class="bd auto" style="border:0;cursor:pointer" data-rv="${L.indexOf(e)}">Revisar</button>`:e.f?'<span class="bd fat">Faturável</span>':'<span class="bd nf">Não fat.</span>'}</span></div>`).join('')||'<div class="trow sub">Nada lançado hoje.</div>'}</div>
+ <div class="sec-t">Sugestões do sistema <span class="hint" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500">— coisas que você fez hoje e ainda não lançou</span></div>
+ <div class="today">
+  <div class="trow"><span class="src">${ic('talk')}</span><div><b>Ligação / mensagem ao cliente</b><div class="ds">Agenda: Alinhamento sobre proposta de acordo · 16:00</div></div><div>${chip('atd','a2')}</div><span class="hrs">0:30</span><span><button class="chip-t" data-sg="atd|a2|Ligação / mensagem ao cliente|30">Lançar</button></span></div>
+  <div class="trow"><span class="src">${ic('pub')}</span><div><b>Análise de publicação / intimação</b><div class="ds">Você abriu esta publicação às 09:12</div></div><div>${chip('pub','b1')}</div><span class="hrs">0:15</span><span><button class="chip-t" data-sg="pub|b1|Análise de publicação / intimação|15">Lançar</button></span></div>
+ </div>`;
+ hydr($('#bodyA'));}
+function openA(c){ctxA=c===undefined?CTX:c;renderA();$('#ovA').classList.add('on');$('#drA').classList.add('on');}
+const closeA=()=>{$('#ovA').classList.remove('on');$('#drA').classList.remove('on');};
+$('#hClock').onclick=()=>openA();$('#gt').onclick=e=>{if(!e.target.closest('button'))openA();};
+$('#xA').onclick=$('#ovA').onclick=closeA;
+$('#goTs').onclick=()=>{closeA();go('ts');};
+$('#aMan').onclick=()=>openB({mode:'h',...(ctxA||{})});$('#aStart').onclick=()=>openB({mode:'c',...(ctxA||{})});
+$('#bodyA').onclick=e=>{const b=e.target.closest('[data-a]');
+ if(b){const a=b.dataset.a;if(a==='man')openB({mode:'h',...ctxA});if(a==='start')openB({mode:'c',...ctxA});if(a==='pause')pauseT();if(a==='stop')askStop();return;}
+ const s=e.target.closest('[data-sg]');if(s){const[k,vid,a,m]=s.dataset.sg.split('|');L.push({dia:0,a,k,vid,r:'Jeziel Silva',m:+m,f:1,src:'m',ds:'Lançado a partir de sugestão'});s.closest('.trow').remove();renderA();toast('Sugestão lançada.');return;}
+ const r=e.target.closest('[data-rv]');if(r){const x=L[r.dataset.rv];delete x.auto;renderA();toast(`Confirmado: ${hm(x.m)} de ${x.a}.`);}};
+
+/* ============ DRAWER B — LANÇAR / INICIAR (sobre o A) ============ */
+let B={mode:'c',k:'proc',vid:null,atv:null};
+$('#vTipo').innerHTML=Object.entries(VT).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+function openB(o){if(o.mode==='c'&&T.on){toast('Já existe um cronômetro rodando. Pare-o antes de iniciar outro.','Parar agora',askStop);return;}
+ B={mode:o.mode||'c',k:o.k||'proc',vid:o.id||null,atv:null};
+ $('#vTipo').value=B.k;$('#vIn').value=B.vid?label(B.k,B.vid):'';$('#aIn').value='';$('#dsc').value='';$('#fat').checked=true;$('#vh').value='R$ 350,00';
+ setVT();setMode(B.mode);
+ $('#fB').textContent=o.id?'Vínculo preenchido pela tela em que você está.':'';
+ $('#ovB').classList.add('on');$('#drB').classList.add('on');setTimeout(()=>(B.vid?$('#aIn'):$('#vIn')).focus(),260);}
+const closeB=()=>{$('#ovB').classList.remove('on');$('#drB').classList.remove('on');};
+$('#xB').onclick=$('#cB').onclick=$('#backB').onclick=$('#ovB').onclick=closeB;
+function setVT(){const v=VT[B.k];$('#vIn').placeholder=v.ph;renderDer();$('#aHint').textContent=`Sugestões para ${v.n}. Não achou? Digite e cadastre.`;}
+function renderDer(){const v=VT[B.k],x=B.vid&&v.all().find(o=>o.id===B.vid);if(!x){$('#vDer').innerHTML=B.k==='int'?'<span class="hint">Tempo interno não entra em cobrança.</span>':'';return;}
+ const d=v.der(x);$('#vDer').innerHTML=(d.proc&&B.k!=='proc'?chip('proc',d.proc):'')+(d.cli?chip('cli',d.cli):'')+(B.k!=='int'?'<span class="hint" style="margin:0;align-self:center">preenchidos automaticamente</span>':'');}
+$('#vTipo').onchange=()=>{B.k=$('#vTipo').value;B.vid=null;$('#vIn').value='';setVT();$('#fat').checked=B.k!=='int';$('#vIn').focus();};
+function setMode(m){B.mode=m;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ const P2={c:`<div class="sum" style="background:#f0fdf4"><span class="ic" data-i="play" style="color:#16a34a"></span><div><b style="color:#166534">00:00:00</b><div class="hint" style="margin:0">Começa ao clicar em <b>Começar a contar</b>. Fica no topo de todas as telas; pode pausar. Ao parar, você revisa antes de salvar.</div></div></div>`,
+  i:`<div class="g3"><div><label class="l">Data</label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Início</label><input class="inp" type="time" id="hI" value="14:00"></div><div><label class="l">Fim</label><input class="inp" type="time" id="hF" value="15:30"></div></div><div class="calc" id="calc">Duração calculada: 1h 30 · sem conflito com outros lançamentos</div>`,
+  h:`<div class="g3"><div><label class="l">Data</label><input class="inp" type="date" value="2026-12-02"></div><div><label class="l">Duração</label><input class="inp" id="hD" placeholder="1:30" value="1:30"></div><div><label class="l">Atalhos</label><div style="display:flex;gap:6px;flex-wrap:wrap">${['0:15','0:30','1:00','2:00'].map(x=>`<button class="chip-t" data-q="${x}">${x}</button>`).join('')}</div></div></div><div class="hint" style="margin:0">Sem horário de início/fim — use quando o trabalho foi picado ao longo do dia.</div>`};
+ $('#mp').innerHTML=P2[m];hydr($('#mp'));
+ $('#tB').textContent=m==='c'?'Iniciar cronômetro':'Lançar tempo';$('#sB').textContent=m==='c'?'Começar a contar':'Salvar lançamento';}
+$('#modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m);};
+$('#mp').oninput=()=>{const i=$('#hI'),f=$('#hF');if(!i||!f)return;const[a,b]=i.value.split(':').map(Number),[c,d]=f.value.split(':').map(Number);const m=c*60+d-(a*60+b);
+ $('#calc').textContent=m>0?`Duração calculada: ${fmt(m)}${a<11?' · ⚠ conflita com "Leitura de autos / laudo" (09:00–09:55)':' · sem conflito com outros lançamentos'}`:'O fim precisa ser depois do início.';};
+$('#mp').onclick=e=>{const q=e.target.closest('[data-q]');if(q)$('#hD').value=q.dataset.q;};
+
+/* autocomplete genérico */
+function ac(inp,list,src,pick){let hl=-1,items=[];
+ const hi=(t,q)=>{if(!q)return esc(t);const i=norm(t).indexOf(norm(q));return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));};
+ const draw=()=>{const q=inp.value.trim();items=src(q);hl=items.findIndex(x=>!x.grp);
+  list.innerHTML=items.map((x,i)=>x.grp?`<div class="grp">${x.grp}</div>`:`<div data-ix="${i}" class="${i===hl?'hl':''}"><span>${hi(x.l,q)}</span>${x.s?`<small>${hi(x.s,q)}</small>`:''}</div>`).join('')||`<div class="grp">Nada encontrado</div>`;list.classList.add('on');};
+ inp.addEventListener('focus',draw);inp.addEventListener('input',draw);
+ inp.addEventListener('blur',()=>setTimeout(()=>list.classList.remove('on'),150));
+ inp.addEventListener('keydown',e=>{if(!list.classList.contains('on'))return;const mv=d=>{let j=hl;do{j+=d;}while(items[j]&&items[j].grp);if(items[j]){hl=j;$$('#'+list.id+' [data-ix]').forEach(n=>n.classList.toggle('hl',+n.dataset.ix===hl));}};
+  if(e.key==='ArrowDown'){e.preventDefault();mv(1);}if(e.key==='ArrowUp'){e.preventDefault();mv(-1);}
+  if(e.key==='Enter'&&items[hl]){e.preventDefault();pick(items[hl]);inp.value=items[hl].l;list.classList.remove('on');}});
+ list.addEventListener('mousedown',e=>{const d=e.target.closest('[data-ix]');if(d){const x=items[d.dataset.ix];pick(x);inp.value=x.l;list.classList.remove('on');}});}
+const match=(q,...f)=>!q||f.some(t=>norm(t||'').includes(norm(q)));
+ac($('#vIn'),$('#vAc'),q=>{const v=VT[B.k];return v.all().filter(x=>match(q,v.l(x),v.s(x))).slice(0,8).map(x=>({id:x.id,l:v.l(x),s:v.s(x)}));},x=>{B.vid=x.id;renderDer();$('#aIn').focus();});
+ac($('#aIn'),$('#aAc'),q=>{const on=ATV.filter(a=>a.on&&match(q,a.n,a.g));const sug=on.filter(a=>a.s.includes(B.k)),out=on.filter(a=>!a.s.includes(B.k));
+ const r=[];if(sug.length)r.push({grp:`Sugeridas para ${VT[B.k].n}`},...sug.map(a=>({id:a.id,l:a.n,s:`${a.g} · ${a.f?'faturável · R$ '+a.v+'/h':'não faturável'}`})));
+ if(out.length&&q)r.push({grp:'Outras'},...out.slice(0,6).map(a=>({id:a.id,l:a.n,s:a.g})));
+ if(q&&!on.some(a=>norm(a.n)===norm(q)))r.push({grp:'Nova'},{id:'new',l:q,s:'+ Cadastrar esta atividade'});return r;},
+ x=>{if(x.id==='new'){ATV.push({id:'at'+ATV.length,n:x.l,g:GR[0],f:1,v:350,s:[B.k],on:1});toast(`Atividade “${x.l}” cadastrada.`);x=ATV[ATV.length-1];}
+  else x=ATV.find(a=>a.id===x.id);B.atv=x.n;$('#fat').checked=!!x.f;$('#vh').value=x.f?`R$ ${x.v},00`:'—';});
+ac($('#rIn'),$('#rAc'),q=>USR.filter(u=>match(q,u)).map(u=>({id:u,l:u})),()=>{});
+
+$('#sB').onclick=()=>{if(!B.vid){toast('Escolha o item vinculado.');$('#vIn').focus();return;}
+ const a=B.atv||$('#aIn').value.trim();if(!a){toast('Escolha a atividade.');$('#aIn').focus();return;}
+ if(B.mode==='c'){startT({k:B.k,vid:B.vid,a});closeB();renderA();return;}
+ let m=90;if(B.mode==='h'){const[h,mm]=($('#hD').value||'1:00').split(':').map(Number);m=h*60+(mm||0);}else{const[a1,b1]=$('#hI').value.split(':').map(Number),[c1,d1]=$('#hF').value.split(':').map(Number);m=c1*60+d1-(a1*60+b1);}
+ L.unshift({dia:0,a,k:B.k,vid:B.vid,r:$('#rIn').value,m,f:$('#fat').checked?1:0,src:'m',ds:$('#dsc').value});closeB();renderA();refresh();toast('Lançamento salvo.');};
+const refresh=()=>{const on=$('#nav a.on');if(on&&['ts','home'].includes(on.dataset.p))go(on.dataset.p);};
+
+/* ============ CADASTRO DE ATIVIDADES ============ */
+$('#nGr').innerHTML=GR.map(g=>`<option>${g}</option>`).join('');
+function renderAt(){$('#atBody').innerHTML=GR.map(g=>{const it=ATV.filter(a=>a.g===g);return it.length?`<tr><td colspan="6" style="background:var(--s50);font-weight:800;font-size:12.5px;color:var(--s500)">${g.toUpperCase()}</td></tr>`+it.map(a=>`<tr><td><b>${esc(a.n)}</b></td><td class="sub">${g}</td><td>${a.f?'<span class="bd fat">Sim</span>':'<span class="bd nf">Não</span>'}</td><td class="r mono">${a.f?'R$ '+a.v:'—'}</td><td style="font-size:12px">${a.s.map(k=>VT[k].n.split(' ')[0]).join(', ')}</td><td><input type="checkbox" ${a.on?'checked':''} data-on="${a.id}" style="accent-color:var(--p);width:18px;height:18px"></td></tr>`).join(''):'';}).join('');}
+$('#gerAt').onclick=()=>{renderAt();$('#mdAt').classList.add('on');};
+$('#xAt').onclick=()=>$('#mdAt').classList.remove('on');
+$('#atBody').onchange=e=>{const a=ATV.find(x=>x.id===e.target.dataset.on);if(a)a.on=e.target.checked?1:0;};
+$('#addAt').onclick=()=>{const n=$('#nAt').value.trim();if(!n)return;ATV.push({id:'at'+ATV.length,n,g:$('#nGr').value,f:$('#nFat').checked?1:0,v:parseInt($('#nVh').value.replace(/\D/g,''))/100||0,s:[B.k],on:1});$('#nAt').value='';renderAt();toast('Atividade adicionada.');};
+
+/* ============ CRONÔMETRO GLOBAL ============ */
 const T={on:0,paused:0,s:0,ctx:null,int:null};
 const hms=s=>[s/3600|0,(s%3600)/60|0,s%60].map(n=>String(n).padStart(2,'0')).join(':');
-function tick(){if(!T.paused)T.s++;$('#gtT').textContent=hms(T.s);$('#sbT').textContent=hms(T.s).slice(0,5);if(T.s===20&&!T.idleShown){T.idleShown=1;$('#idle').classList.add('on');}}
-function startT(ctx){if(T.on){toast('Já existe um cronômetro rodando. Pare-o antes de iniciar outro.');return;}
-  Object.assign(T,{on:1,paused:0,s:0,ctx,idleShown:0});const v=vt(ctx.v);$('#gtL').textContent=`${ctx.tipo} · ${v.n}: ${ctx.vn}`;
-  $('#gt').classList.add('on');$('#gt').classList.remove('paused');$('#sbT').hidden=false;$('#sbN').hidden=true;T.int=setInterval(tick,1000);toast('Cronômetro iniciado. Ele fica visível no topo de todas as telas.');}
-$('#gtP').onclick=()=>{T.paused=!T.paused;$('#gt').classList.toggle('paused',T.paused);$('#gtP').innerHTML=ic(T.paused?'play':'pause');};
-$('#gtS').onclick=()=>{T.paused=1;$('#mdT').textContent=hms(T.s);const v=vt(T.ctx.v);$('#mdL').textContent=`${v.n}: ${T.ctx.vn}`;$('#mdTipo').value=T.ctx.tipo;$('#mdH').value=hms(Math.max(T.s,60)).slice(0,5).replace(/^0/,'');$('#md').classList.add('on');};
-function stopT(){clearInterval(T.int);T.on=0;$('#gt').classList.remove('on');$('#sbT').hidden=true;$('#sbN').hidden=false;$('#md').classList.remove('on');}
-$('#mdS').onclick=()=>{const c=T.ctx;L.unshift({d:'Hoje, 02/12',t:$('#mdTipo').value,ds:c.auto?'Contagem automática':'Cronômetro',v:c.v,vn:c.vn,r:'Jeziel Silva',h:$('#mdH').value||'0:01',f:1,src:'t'});stopT();renderList();showTab('l');toast('Tempo registrado no Timesheet.');};
+function tick(){if(!T.paused)T.s++;$('#gtT').textContent=hms(T.s);$('#sbT').textContent=hms(T.s).slice(0,5);const a=$('#aT');if(a)a.textContent=hms(T.s);}
+function startT(ctx){Object.assign(T,{on:1,paused:0,s:0,ctx});$('#gtL').textContent=`${ctx.a} · ${label(ctx.k,ctx.vid)}`;
+ $('#gt').classList.add('on');$('#gt').classList.remove('paused');$('#sbT').hidden=false;clearInterval(T.int);T.int=setInterval(tick,1000);toast('Cronômetro iniciado — visível no topo de todas as telas.');}
+function pauseT(){T.paused=!T.paused;$('#gt').classList.toggle('paused',T.paused);$('#gtP').innerHTML=ic(T.paused?'play':'pause');if($('#drA').classList.contains('on'))renderA();}
+function askStop(){T.paused=1;$('#mdT').textContent=hms(T.s);$('#mdL').textContent=`${VT[T.ctx.k].n}: ${label(T.ctx.k,T.ctx.vid)}`;$('#mdA').value=T.ctx.a;$('#mdH').value=hm(Math.max(1,Math.round(T.s/60)));$('#md').classList.add('on');}
+$('#gtP').onclick=pauseT;$('#gtS').onclick=askStop;
+function stopT(){clearInterval(T.int);T.on=0;$('#gt').classList.remove('on');$('#sbT').hidden=true;$('#md').classList.remove('on');if($('#drA').classList.contains('on'))renderA();}
+$('#mdS').onclick=()=>{const c=T.ctx,[h,m]=$('#mdH').value.split(':').map(Number);L.unshift({dia:0,a:$('#mdA').value,k:c.k,vid:c.vid,r:'Jeziel Silva',m:h*60+(m||0),f:$('#mdF').checked?1:0,src:'t',ds:'Cronômetro'});stopT();refresh();toast('Tempo registrado.');};
 $('#mdD').onclick=()=>{stopT();toast('Contagem descartada.');};
 $('#mdK').onclick=()=>{T.paused=0;$('#gt').classList.remove('paused');$('#md').classList.remove('on');};
-$('#idD').onclick=()=>{T.s=Math.max(0,T.s-15);$('#idle').classList.remove('on');toast('15 minutos ociosos descontados.');};
-$('#idK').onclick=()=>$('#idle').classList.remove('on');
-/* toast */
-let tt;function toast(msg,act,fn){$('#toastT').textContent=msg;const a=$('#toastA'),n=$('#toastN');a.hidden=n.hidden=!act;if(act){a.textContent=act;a.onclick=()=>{fn();$('#toast').classList.remove('on');};n.onclick=()=>$('#toast').classList.remove('on');}
-  $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),act?9000:3200);}
-/* demo: onde contar */
-const D=[
- {i:'gear',t:'Gerador de peças',p:'Ao abrir o editor de uma peça, sugere contar o tempo de elaboração. Para ao salvar/baixar a peça.',m:'Editor · Contestação — Ação de Cobrança',trig:'Sugestão automática',ctx:{v:'proc',vn:'0801234-56.2025 · Aline Carvalho',tipo:'Elaboração de Petição',auto:1},ask:1},
- {i:'proc',t:'Detalhe do processo',p:'Botão no cabeçalho do processo. Também mostra o total de horas gastas naquele processo.',m:'Processo 0801234-56 · <b>12h 40min</b> registradas',trig:'Botão',ctx:{v:'proc',vn:'0801234-56.2025 · Aline Carvalho',tipo:'Acompanhamento Processual'}},
- {i:'prazo',t:'Prazo / Expediente do dia',p:'Ao tratar um prazo (ex.: elaborar a contestação), conta o tempo até marcar como cumprido.',m:'Contestação · vence 05/12',trig:'Botão + ao concluir',ctx:{v:'prazo',vn:'Contestação · vence 05/12',tipo:'Elaboração de Petição'}},
- {i:'task',t:'Tarefas',p:'Ao mover a tarefa para “Em andamento”, sugere iniciar; ao concluir, sugere parar e registrar.',m:'Revisar contrato de locação · Em andamento',trig:'Sugestão automática',ctx:{v:'task',vn:'Revisar contrato de locação',tipo:'Análise de Documentos',auto:1},ask:1},
- {i:'pub',t:'Publicações / Intimações',p:'Tratar uma publicação (ler, analisar, criar prazo) pode contar como Acompanhamento Processual.',m:'Intimação · DJE 01/12',trig:'Botão',ctx:{v:'pub',vn:'Intimação · DJE 01/12',tipo:'Acompanhamento Processual'}},
- {i:'aud',t:'Agenda / Audiências',p:'Na hora da audiência ou reunião, um lembrete oferece contar; o evento já traz cliente e processo.',m:'Conciliação · 10/12 14h',trig:'Lembrete na hora',ctx:{v:'aud',vn:'Conciliação · 10/12 14h',tipo:'Audiência'},ask:1},
- {i:'users',t:'Cliente / Atendimento',p:'Na ficha do cliente: “Registrar atendimento” com cronômetro (ligações, reuniões, consultas).',m:'Bruno Lima · Atendimento',trig:'Botão',ctx:{v:'atend',vn:'Bruno Lima',tipo:'Atendimento ao Cliente'}},
- {i:'doc',t:'Meus documentos',p:'Ao abrir um documento para análise longa (PDF de processo), botão para contar Análise de Documentos.',m:'Processo_integral.pdf · 320 págs.',trig:'Botão',ctx:{v:'proc',vn:'5004321-11.2024 · Bruno Lima',tipo:'Análise de Documentos'}},
- {i:'money',t:'Financeiro (saída)',p:'Horas faturáveis viram base para cobrança por hora ou relatório de prestação de contas ao cliente.',m:'Aline Carvalho · 14h30 faturáveis no mês',trig:'Consome os dados',ctx:null}];
-$('#demo').innerHTML=D.map((x,n)=>`<div class="card dc"><h3>${ic(x.i)}${x.t}</h3><p>${x.p}</p><div class="mock">${x.m}${x.ctx?`<button class="chip-t" data-d="${n}">${ic('clock')}Contar tempo</button>`:''}</div><span><span class="trig">${x.trig}</span></span></div>`).join('');
-$('#demo').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const x=D[b.dataset.d];
-  if(x.ask)toast(`${x.t}: contar o tempo de “${x.ctx.tipo}”?`,'Começar',()=>startT(x.ctx));else startT(x.ctx);};
-/* abas e visualização */
-function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['l','d','r'].forEach(k=>$('#tab-'+k).hidden=k!==t);}
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.tab);};
-document.querySelector('.pv').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.pv button').forEach(x=>x.classList.toggle('on',x===b));document.body.classList.toggle('m',b.dataset.pv==='m');};
+
+let tt;function toast(msg,act,fn){$('#toastT').textContent=msg;const a=$('#toastA');a.hidden=!act;if(act){a.textContent=act;a.onclick=()=>{$('#toast').classList.remove('on');fn();};}
+ $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),act?7000:3000);}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#mdAt').classList.contains('on'))$('#mdAt').classList.remove('on');else if($('#drB').classList.contains('on'))closeB();else closeA();});
+hydr(document);go('proc','p1');
 </script>
-</body>
-</html>
+</body></html>
