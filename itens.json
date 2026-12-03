@@ -7,9 +7,8 @@
       "projeto": "elaw adv · Documentos",
       "titulo": "Guia de apresentação — Meus documentos (.pptx editável)",
       "data": "2026-12-03T15:00",
-      "arquivo": "templates/guia-meus-documentos.pdf",
-      "fixo": true,
-      "pptx": "templates/guia-meus-documentos.pptx"
+      "arquivo": "templates/guia-meus-documentos.pptx",
+      "fixo": true
     },
     {
       "id": "plano-timesheet",
