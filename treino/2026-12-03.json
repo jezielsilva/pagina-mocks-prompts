@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-03",
+ "dataExibicao": "quinta, 03/12",
+ "intro": "Quinta curta (~5 min, 3 perguntas). Mesmo conceito: TESTE DE MESA, agora com o caso em que o banco NÃO acha a conversa (null). Os treinos de 01/12 e 02/12 continuam no portal — pode responder todos juntos. + os 2 aquecimentos de 1 linha (Any e ??).",
+ "minutos": 5,
+ "feedbackAnterior": "",
+ "aula": "<p><b>Teste de mesa — 3º dia: quando o banco NÃO acha nada.</b></p>\n<ol>\n<li>Anote os <b>valores</b>: parâmetros + o que o banco devolveu. Se o <code>FirstOrDefaultAsync</code> não achou, <code>conversa = null</code>.</li>\n<li>Em cada <code>if</code>, troque as variáveis pelos valores: <b>entra?</b></li>\n<li>Entrou e tem <code>return</code> → <b>sai ali</b>. As linhas de baixo <b>nem rodam</b>.</li>\n</ol>\n<p><b>Por que a guard clause do null vem PRIMEIRO:</b> com <code>conversa = null</code>, a linha <code>if (!conversa.Aberta)</code> tentaria ler <code>.Aberta</code> de nada → <code>NullReferenceException</code> (erro 500 na tela). Como o <code>if (conversa == null)</code> vem antes e tem <code>return</code>, o método sai antes de chegar lá.</p>\n<table><tr><th>conversa</th><th>linha 6 entra?</th><th>linha 9 roda?</th></tr>\n<tr><td><code>null</code> (não achou)</td><td>sim → sai na 7</td><td>não (já saiu)</td></tr>\n<tr><td>achou</td><td>não</td><td>sim</td></tr></table>\n<p><b>No elawadv:</b> é o caso do link antigo de uma conversa que foi apagada. A tela manda um <code>conversaId</code> que não existe mais no Mongo.</p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Teste de mesa + guard clauses (leitura)",
+   "tipo": "Teste de mesa",
+   "enunciado": "Caso: o conversaId veio de um link antigo e a conversa NÃO existe mais no banco (o FirstOrDefaultAsync devolve null). texto = \"Bom dia\". Faça o teste de mesa e diga em qual linha o método SAI e com qual mensagem. A 1ª parte já está preenchida. Formato: linha 4: conversa = null | linha 6: entra? __ | linha 9: roda? __ | sai na linha __ com \"__\"",
+   "codigo": "1  // Envia uma mensagem no chat. Valida a conversa e o texto antes de salvar.\n2  public async Task<Resultado> EnviarMensagem(string conversaId, string texto)\n3  {\n4      var conversa = await _conversas.Find(c => c.Id == conversaId).FirstOrDefaultAsync();\n5  \n6      if (conversa == null)\n7          return Resultado.Falha(\"Conversa não encontrada\");\n8  \n9      if (!conversa.Aberta)\n10         return Resultado.Falha(\"Conversa encerrada\");\n11 \n12     if (string.IsNullOrWhiteSpace(texto))\n13         return Resultado.Falha(\"Mensagem vazia\");\n14 \n15     await SalvarMensagem(conversaId, texto);\n16     return Resultado.Ok(\"Mensagem enviada\");\n17 }",
+   "gabarito": "linha 4: conversa = null | linha 6: entra? sim | linha 9: roda? não (já saiu) | sai na linha 7 com \"Conversa não encontrada\"",
+   "explicacao": "Não achou → conversa = null. null == null → entra na linha 6 e o return da linha 7 sai com Falha(\"Conversa não encontrada\"). As linhas 9 em diante não rodam: nada é salvo e não há NullReferenceException em conversa.Aberta, justamente porque a guard clause do null vem primeiro. Aceitar 'sai na linha 6/7'. Erros típicos: dizer que a linha 9 roda (não viu o return) ou que dá erro (achou que o == null quebra)."
+  },
+  {
+   "id": "q2",
+   "tema": "Aquecimento: Any (não achou)",
+   "tipo": "Valor da variável",
+   "enunciado": "O cliente tem 3 processos e NENHUM está com prazo vencido (os três com Vencido = false). Qual o valor de temVencido? Formato: temVencido = __",
+   "codigo": "// processos: [ { Numero = \"001\", Vencido = false }, { Numero = \"002\", Vencido = false }, { Numero = \"003\", Vencido = false } ]\nvar temVencido = processos.Any(p => p.Vencido);",
+   "gabarito": "temVencido = false",
+   "explicacao": "Any responde 'existe algum?' e devolve SEMPRE bool (true/false). Nenhum dos 3 está vencido → não existe → false. Nunca null, nunca 'nada'. Aquecimento fixo: conta para os 2 acertos seguidos junto com 01/12 q3 e 02/12 q2."
+  },
+  {
+   "id": "q3",
+   "tema": "Aquecimento: ?? com texto só de espaços",
+   "tipo": "Valor da variável",
+   "enunciado": "O cliente tem Apelido = \"   \" (3 espaços, não null) e Nome = \"Mariana\". Qual o valor de titulo? Formato: titulo = \"__\"",
+   "codigo": "var titulo = cliente.Apelido ?? cliente.Nome;",
+   "gabarito": "titulo = \"   \" (os 3 espaços; aparece em branco)",
+   "explicacao": "?? só troca quando o lado esquerdo é null. \"   \" não é null → passa direto: titulo = \"   \" (o topo do chat fica em branco). Não dá erro e não vira \"Mariana\". Para trocar também vazio/espaços: string.IsNullOrWhiteSpace(cliente.Apelido) ? cliente.Nome : cliente.Apelido. Aquecimento fixo: conta para os 2 acertos seguidos junto com 01/12 q4 e 02/12 q3."
+  }
+ ]
+}

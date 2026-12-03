@@ -38,6 +38,16 @@
       "descricao": "Timesheet com drawer contextual \"Meu dia\", drawer de lançamento sobre ele, autocomplete, cadastro de atividades e páginas fictícias (processos, clientes, agenda, tarefas, publicações, atendimentos)."
     },
     {
+      "id": "treino-2026-12-03",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de quinta, 03/12 — 3 perguntas",
+      "data": "2026-12-03T09:25:00-03:00",
+      "arquivo": "treino/index.html?d=2026-12-03"
+    },
+    {
       "id": "treino-2026-12-02",
       "tipo": "artefato",
       "treino": true,
