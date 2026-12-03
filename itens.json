@@ -5,28 +5,9 @@
       "id": "guia-meus-documentos",
       "tipo": "artefato",
       "projeto": "elaw adv · Documentos",
-      "titulo": "Guia de apresentação — Meus documentos v2 (documentação do suporte)",
+      "titulo": "Guia de apresentação — Meus documentos (.pptx editável)",
       "data": "2026-12-03",
-      "arquivo": "docs/guia-meus-documentos.pdf",
-      "pptx": "docs/guia-meus-documentos.pptx",
-      "fixo": true
-    },
-    {
-      "id": "template-apresentacao",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Apresentações",
-      "titulo": "Template — Apresentação de projetos (.pptx, com logo)",
-      "data": "2026-12-03",
-      "arquivo": "templates/template-apresentacao-projetos.pptx",
-      "fixo": true
-    },
-    {
-      "id": "guia-suporte-documentos",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Documentos",
-      "titulo": "Guia de funcionalidades para o Suporte (.pptx)",
-      "data": "2026-12-03",
-      "arquivo": "guias/guia-documentos-suporte.pptx",
+      "arquivo": "templates/guia-meus-documentos.pptx",
       "fixo": true
     },
     {
