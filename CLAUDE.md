@@ -25,4 +25,4 @@
 - Instruções com comandos (PowerShell, passos de instalação, diagnóstico) vão para o PORTAL (página própria no portal), não só no chat; no chat, só um resumo curto e o nome do item.
 - Pendências: `pendencias/PENDENCIAS.txt` (item FIXO `"id":"pendencias"`); atualizar sempre que o usuário fechar/abrir pendências.
 - Mock do Gerador de peças: `artefatos/gerador-pecas-mock.html` (item FIXO `"id":"gerador-pecas-mock"`); nunca apagar na limpeza.
-- Guia de apresentação Meus documentos: `templates/guia-meus-documentos.pptx` (item FIXO `"id":"guia-meus-documentos"`, PowerPoint editável); nunca apagar na limpeza.
+- Guia de apresentação Meus documentos: `templates/guia-meus-documentos.pptx` (item FIXO `"id":"guia-meus-documentos-pptx"`, PowerPoint editável + PDF de prévia); nunca apagar na limpeza.
