@@ -2,6 +2,16 @@
   "atualizado": "2026-12-03",
   "itens": [
     {
+      "id": "guia-meus-documentos",
+      "tipo": "artefato",
+      "projeto": "elaw adv · Documentos",
+      "titulo": "Guia de apresentação — Meus documentos v2 (documentação do suporte)",
+      "data": "2026-12-03",
+      "arquivo": "docs/guia-meus-documentos.pdf",
+      "pptx": "docs/guia-meus-documentos.pptx",
+      "fixo": true
+    },
+    {
       "id": "template-apresentacao",
       "tipo": "artefato",
       "projeto": "elaw adv · Apresentações",
@@ -74,15 +84,6 @@
       "titulo": "Lote inicial — 59 modelos para importação (revisado com pesquisa: leis, súmulas e valores 2026)",
       "data": "2026-11-30T16:20",
       "arquivo": "modelos/LEIA-ME.md"
-    },
-    {
-      "id": "guia-meus-documentos",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Documentos",
-      "titulo": "Guia de apresentação — Meus documentos v2 (documentação do suporte)",
-      "data": "2026-11-17T11:10",
-      "arquivo": "docs/guia-meus-documentos.pdf",
-      "pptx": "docs/guia-meus-documentos.pptx"
     },
     {
       "id": "gerador-pecas-mock",
