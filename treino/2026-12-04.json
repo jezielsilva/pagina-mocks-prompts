@@ -1,7 +1,7 @@
 {
  "data": "2026-12-04",
  "dataExibicao": "sexta, 04/12",
- "intro": "Sexta bem curta (~5 min, 2 perguntas). Hoje é ESCREVER 1 linha: transformar um if com else em guard clause, invertendo a condição (<= vira >). + 1 aquecimento de Any. Os treinos de 01, 02 e 03/12 continuam no portal — pode responder todos juntos.",
+ "intro": "Sexta bem curta (~5 min, 2 perguntas). Hoje é ESCREVER 1 linha: transformar um if com else em guard clause, invertendo a condição (<= vira >). + 1 aquecimento de Any. Os treinos de 01, 02 e 03/12 continuam no portal — pode responder todos juntos. Novo: cada pergunta tem uma 💡 dica, e explicar com suas palavras também vale.",
  "minutos": 5,
  "feedbackAnterior": "",
  "aula": "<p><b>Guard clause = o else sobe para o topo, com a condição CONTRÁRIA e um <code>return</code>.</b></p>\n<p>Analogia: o porteiro do prédio. Em vez de \"se você está na lista, entre… senão, volte\", ele diz logo na porta: <b>\"não está na lista? volta daqui\"</b>. Quem passou já segue sem mais perguntas.</p>\n<p><b>Como inverter a condição (tabela de bolso):</b></p>\n<table><tr><th>condição do if</th><th>contrária</th></tr>\n<tr><td><code>a &lt;= b</code></td><td><code>a &gt; b</code> (não <code>&gt;=</code>!)</td></tr>\n<tr><td><code>a &lt; b</code></td><td><code>a &gt;= b</code></td></tr>\n<tr><td><code>conversa.Aberta</code></td><td><code>!conversa.Aberta</code></td></tr>\n<tr><td><code>x != null</code></td><td><code>x == null</code></td></tr></table>\n<p><b>Truque para não errar o <code>&gt;</code> × <code>&gt;=</code>:</b> teste o valor EXATAMENTE no limite. Se o limite é 10 e o original aceita <code>&lt;= 10</code>, então 10 passa. Na guard clause, 10 NÃO pode entrar no <code>if</code> de erro → tem que ser <code>&gt; 10</code> (com <code>&gt;= 10</code>, o 10 seria barrado por engano).</p>\n<p><b>Exemplo mínimo:</b></p>\n<pre>// Antes (com else)\nif (idade &gt;= 18)\n{\n    Liberar();\n}\nelse\n{\n    return Falha(\"Menor de idade\");\n}\n\n// Depois (guard clause)\nif (idade &lt; 18)\n    return Falha(\"Menor de idade\");\n\nLiberar();</pre>\n<p><b>Erro mais comum:</b> esquecer o <code>return</code> → o código continua e faz o que não devia.</p>",
@@ -10,19 +10,21 @@
    "id": "q1",
    "tema": "Guard clauses: inverter a condição (escrita)",
    "tipo": "Escrever 1 linha",
-   "enunciado": "Reescreva SÓ a guard clause que substitui o if/else abaixo: a condição invertida + o return com a mesma mensagem. O método aceita arquivo de até 25 MB (25 MB exatos PASSA). Formato: if (________) return Resultado.Falha(\"Arquivo maior que 25 MB\");",
+   "enunciado": "Reescreva SÓ a guard clause que substitui o if/else abaixo: a condição invertida + o return com a mesma mensagem. O método aceita arquivo de até 25 MB (25 MB exatos PASSA). Formato: if (________) return Resultado.Falha(\"Arquivo maior que 25 MB\"); (Se não lembrar como escreve, explique com suas palavras o que acontece — vale nota.)",
    "codigo": "// Upload de documento do cliente. Limite: 25 MB.\nprivate const long TamanhoMaximoBytes = 25 * 1024 * 1024;\n\npublic async Task<Resultado> EnviarDocumento(Documento documento)\n{\n    if (documento.TamanhoBytes <= TamanhoMaximoBytes)\n    {\n        await _documentos.InsertOneAsync(documento);\n        return Resultado.Ok(\"Documento enviado\");\n    }\n    else\n    {\n        return Resultado.Falha(\"Arquivo maior que 25 MB\");\n    }\n}",
    "gabarito": "if (documento.TamanhoBytes > TamanhoMaximoBytes) return Resultado.Falha(\"Arquivo maior que 25 MB\");",
-   "explicacao": "O contrário de <= é > (não >=). Teste no limite: um arquivo de exatamente 25 MB passava no original (<=); com > ele continua passando (25 MB > 25 MB é false → não entra no erro). Com >= ele seria barrado por engano. O return é obrigatório: sem ele o InsertOneAsync rodaria mesmo com arquivo grande. Depois da guard clause, o caminho feliz fica sem chaves: await _documentos.InsertOneAsync(documento); return Resultado.Ok(\"Documento enviado\");. Aceitar sem o 'documento.' se a ideia > TamanhoMaximoBytes + return estiver certa. Conta para o conceito 4 (guard clauses) — é o mesmo ponto que saiu >= em 26/11 q1."
+   "explicacao": "O contrário de <= é > (não >=). Teste no limite: um arquivo de exatamente 25 MB passava no original (<=); com > ele continua passando (25 MB > 25 MB é false → não entra no erro). Com >= ele seria barrado por engano. O return é obrigatório: sem ele o InsertOneAsync rodaria mesmo com arquivo grande. Depois da guard clause, o caminho feliz fica sem chaves: await _documentos.InsertOneAsync(documento); return Resultado.Ok(\"Documento enviado\");. Aceitar sem o 'documento.' se a ideia > TamanhoMaximoBytes + return estiver certa. Conta para o conceito 4 (guard clauses) — é o mesmo ponto que saiu >= em 26/11 q1. Explicar com as próprias palavras (sem o formato exato) também vale, se o conceito estiver certo (regra CONCEITO ANTES DA SINTAXE, 07/12).",
+   "dica": "Teste o valor no limite: 25 MB exatos passava no original (<=). Na guard clause ele NÃO pode cair no erro — então o contrário de <= é >. Depois vem o return."
   },
   {
    "id": "q2",
    "tema": "Aquecimento: Any (lista vazia)",
    "tipo": "Valor da variável",
-   "enunciado": "O cliente acabou de ser cadastrado e ainda NÃO tem nenhum documento (a lista está vazia). Qual o valor de temPendente? Formato: temPendente = __",
+   "enunciado": "O cliente acabou de ser cadastrado e ainda NÃO tem nenhum documento (a lista está vazia). Qual o valor de temPendente? Formato: temPendente = __ (Se não lembrar como escreve, explique com suas palavras o que acontece — vale nota.)",
    "codigo": "// documentos: [ ]   (lista vazia)\nvar temPendente = documentos.Any(d => d.Status == \"PENDENTE\");",
    "gabarito": "temPendente = false",
-   "explicacao": "Any responde 'existe algum?' e devolve SEMPRE bool. Lista vazia → não existe nenhum → false. Nunca null, nunca 'vazio'/'nada', e não dá erro. Aquecimento fixo: conta para os 2 acertos seguidos junto com 01/12 q3, 02/12 q2 e 03/12 q2."
+   "explicacao": "Any responde 'existe algum?' e devolve SEMPRE bool. Lista vazia → não existe nenhum → false. Nunca null, nunca 'vazio'/'nada', e não dá erro. Aquecimento fixo: conta para os 2 acertos seguidos junto com 01/12 q3, 02/12 q2 e 03/12 q2. Explicar com as próprias palavras (sem o formato exato) também vale, se o conceito estiver certo (regra CONCEITO ANTES DA SINTAXE, 07/12).",
+   "dica": "Any = 'existe algum pendente?'. Lista vazia não tem nenhum → false."
   }
  ]
 }
