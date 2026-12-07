@@ -1,16 +1,6 @@
 {
-  "atualizado": "2026-12-07T17:30:00-03:00",
+  "atualizado": "2026-12-07T18:30:00-03:00",
   "itens": [
-    {
-      "id": "trilha-2026-12-07-tarde",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Trilha",
-      "titulo": "Aula de segunda, 07/12 (tarde) — O caminho de um clique",
-      "data": "2026-12-07T17:30:00-03:00",
-      "arquivo": "trilha/index.html?d=2026-12-07-tarde"
-    },
     {
       "id": "trilha-grade",
       "tipo": "artefato",

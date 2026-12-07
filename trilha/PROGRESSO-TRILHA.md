@@ -22,7 +22,7 @@
 ## Andamento por módulo
 | Módulo | Status | Observação |
 |---|---|---|
-| 0 Base da web | em andamento | aula 1 em 07/12 (tarde) |
+| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) |
 | 1 Requisitos | — | |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |
@@ -45,6 +45,7 @@
 ## Histórico de aulas
 | Data | Aula | Acertos | Observações |
 |---|---|---|---|
-| 2026-12-07 (tarde) | M0 · 1 O caminho de um clique | (aguardando resposta) | Aula extra de ~15 min pedida por ele; 3 perguntas, sem revisão. |
+| 2026-12-07 (tarde) | M0 · 1 O caminho de um clique | ≈2,6/3 (q1 ✓ com porquê; q2 ⅔: front com regra desnecessária ✓, consulta pesada 'não mapeada' ✓, 'falta de tipagem' ✗ não é causa de lentidão; q3 ✓ servidor controla quem pede e se tem permissão) — corrigido no chat em 07/12 | Entendeu o caminho e o papel do back como 'controle'. Não citou rede/servidor como paradas próprias. Nível da aula: 2 (explica com as próprias palavras). |
 
 ## Pontos para reforçar (usar no feedback e na revisão)
+- 07/12 aula 1 (JÁ corrigida no chat; na aula 2 colocar no feedbackAnterior um resumo de 3 linhas): (1) parabéns — ordem tela → servidor → banco certa e 'o servidor controla quem pede e se pode' é exatamente o motivo; (2) 'consulta não mapeada' → o termo é ÍNDICE (Módulo 4); (3) tipagem (TypeScript/C#) não deixa nada lento: ela ajuda a achar erro antes de rodar — as paradas que faltaram foram a REDE (pedido/resposta grande) e o SERVIDOR; (4) bônus da q3: se a tela falasse com o banco, a senha do banco ficaria no navegador, visível para qualquer um. Revisão espaçada da aula 2: 'cite as 5 paradas do caminho de um clique'.
