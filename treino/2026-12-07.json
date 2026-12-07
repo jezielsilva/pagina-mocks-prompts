@@ -13,16 +13,18 @@
    "enunciado": "Na lista de conversas do chat aparece o nome do cliente. Diga o valor de 'exibicao' em cada caso. Formato (1º caso preenchido): A = \"Mariana Souza\" · B = ___ · C = ___",
    "codigo": "// cliente.Nome = \"Mariana Souza\"\nvar exibicao = cliente.Apelido ?? cliente.Nome;\n\n// A) cliente.Apelido = null\n// B) cliente.Apelido = \"\"\n// C) cliente.Apelido = \"Mari\"",
    "gabarito": "A = \"Mariana Souza\" · B = \"\" · C = \"Mari\"",
-   "explicacao": "?? só troca quando o da esquerda é null. A: Apelido null → usa Nome. B: \"\" não é null → fica \"\" (a tela mostra vazio; não dá erro). C: \"Mari\" não é null → fica \"Mari\". Ponto-chave: B (ele respondeu 'dá erro' em 30/11). Se acertar B dizendo 'não é null', conta 1 acerto para voltar Nulos ao nível 2."
+   "explicacao": "?? só troca quando o da esquerda é null. A: Apelido null → usa Nome. B: \"\" não é null → fica \"\" (a tela mostra vazio; não dá erro). C: \"Mari\" não é null → fica \"Mari\". Ponto-chave: B (ele respondeu 'dá erro' em 30/11). Se acertar B dizendo 'não é null', conta 1 acerto para voltar Nulos ao nível 2.",
+   "dica": "O ?? só olha uma coisa: o da esquerda é null? \"\" é um texto (vazio), não é null."
   },
   {
    "id": "q2",
    "tema": "Guard clauses: inverter bool (escrita)",
    "tipo": "Escrever 1 linha",
-   "enunciado": "Reescreva SÓ a guard clause que substitui o if/else abaixo: condição invertida + return com a mesma mensagem. Formato: if (________) return Resultado.Falha(\"Documento ainda não foi assinado\");",
+   "enunciado": "Reescreva SÓ a guard clause que substitui o if/else abaixo: condição invertida + return com a mesma mensagem. Formato: if (________) return Resultado.Falha(\"Documento ainda não foi assinado\"); (Se não lembrar como escreve, explique com suas palavras o que a linha faz — vale nota.)",
    "codigo": "public async Task<Resultado> LiberarDownload(Documento documento)\n{\n    if (documento.Assinado)\n    {\n        await _documentos.UpdateOneAsync(\n            d => d.Id == documento.Id,\n            Builders<Documento>.Update.Set(d => d.DownloadLiberado, true));\n        return Resultado.Ok(\"Download liberado\");\n    }\n    else\n    {\n        return Resultado.Falha(\"Documento ainda não foi assinado\");\n    }\n}",
    "gabarito": "if (!documento.Assinado) return Resultado.Falha(\"Documento ainda não foi assinado\");",
-   "explicacao": "O else (erro) sobe para o topo com a condição contrária: documento.Assinado vira !documento.Assinado (também vale documento.Assinado == false). O return é obrigatório: sem ele o UpdateOneAsync liberaria o download de documento não assinado. Depois disso o caminho feliz fica sem chaves (UpdateOneAsync + return Ok). Conta para o conceito 4 (guard clauses) junto com 04/12 q1."
+   "explicacao": "O else (erro) sobe para o topo com a condição contrária: documento.Assinado vira !documento.Assinado (também vale documento.Assinado == false). O return é obrigatório: sem ele o UpdateOneAsync liberaria o download de documento não assinado. Depois disso o caminho feliz fica sem chaves (UpdateOneAsync + return Ok). Conta para o conceito 4 (guard clauses) junto com 04/12 q1. Se ele EXPLICAR em vez de escrever ('se o documento não estiver assinado, retorna falha e para') = conceito certo (conta como acerto do conceito; anotar que a escrita ainda falta).",
+   "dica": "Pense no porteiro: na porta você barra quem NÃO está assinado. O 'não' em C# é o ! na frente. E depois da condição vem o return."
   }
  ]
 }

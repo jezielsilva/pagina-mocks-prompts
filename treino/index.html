@@ -35,9 +35,9 @@ function paint(){
  w.innerHTML=`<h1>Treino de ${esc(T.dataExibicao||d)}</h1><p class="sub">${esc(T.intro||'')} · ${T.perguntas.length} perguntas · ~${T.minutos||15} min</p>`
  +(T.feedbackAnterior?`<div class="card fb"><h2>Correção do treino anterior</h2>${T.feedbackAnterior}</div>`:'')
  +(T.aula?`<div class="card aula"><h2>Aula do dia</h2>${T.aula}</div>`:'')
- +T.perguntas.map((q,i)=>`<div class="card q"><span class="tag">${esc(q.tema)}</span><span class="tag">${esc(q.tipo)}</span><h3>${i+1}. ${esc(q.enunciado)}</h3>${q.codigo?`<pre>${esc(q.codigo)}</pre>`:''}
+ +T.perguntas.map((q,i)=>`<div class="card q"><span class="tag">${esc(q.tema)}</span><span class="tag">${esc(q.tipo)}</span><h3>${i+1}. ${esc(q.enunciado)}</h3>${q.codigo?`<pre>${esc(q.codigo)}</pre>`:''}${q.dica?`<details style="margin:8px 0"><summary style="cursor:pointer">💡 Dica (abra se travar)</summary><div style="margin-top:6px">${esc(q.dica)}</div></details>`:''}
   ${q.opcoes?`<div class="opts">${q.opcoes.map((o,k)=>`<label><input type="radio" name="${q.id}" value="${k}" ${A[q.id]===k?'checked':''}><span>${String.fromCharCode(65+k)}) ${esc(o)}</span></label>`).join('')}</div>`:''}
-  <textarea data-q="${q.id}" placeholder="${q.opcoes?'Explique por que escolheu (com suas palavras)':'Sua resposta'}">${esc(A[q.id+'_t']||'')}</textarea></div>`).join('');
+  <textarea data-q="${q.id}" placeholder="${q.opcoes?'Explique por que escolheu (com suas palavras)':'Sua resposta — se não lembrar a sintaxe, explique a ideia com suas palavras (vale nota)'}">${esc(A[q.id+'_t']||'')}</textarea></div>`).join('');
  document.getElementById('bar').hidden=false;prog();
 }
 document.addEventListener('change',e=>{if(e.target.type==='radio'){A[e.target.name]=+e.target.value;save()}});
