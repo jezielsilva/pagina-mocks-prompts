@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-07",
+ "dataExibicao": "segunda, 07/12 (tarde)",
+ "titulo": "O caminho de um clique",
+ "modulo": "Módulo 0 — Base da web · aula 1 de 9",
+ "intro": "Aula extra de ~15 min (pedido seu à tarde). Sem código: só entender a viagem de um clique.",
+ "minutos": 15,
+ "feedbackAnterior": "",
+ "aula": "<h3>O que é</h3>\n<p>Todo clique numa tela de sistema faz uma <b>viagem de ida e volta</b>: sai do seu navegador, vai até um computador servidor, que consulta o banco de dados, monta a resposta e manda de volta para a tela. Entender esse caminho é a base de tudo: requisitos, arquitetura, segurança e performance são decisões sobre <i>alguma parada</i> dessa viagem.</p>\n\n<h3>Analogia: o restaurante</h3>\n<table>\n<tr><th>Restaurante</th><th>Sistema</th><th>No seu dia a dia</th></tr>\n<tr><td>Você, na mesa</td><td><b>Navegador</b> (o <i>cliente</i>)</td><td>Chrome abrindo o sistema</td></tr>\n<tr><td>Cardápio</td><td><b>Tela</b> / front-end</td><td>Angular</td></tr>\n<tr><td>Pedido anotado pelo garçom</td><td><b>Requisição</b> (<i>request</i>, pedido HTTP)</td><td>\"me dá os documentos do cliente 42\"</td></tr>\n<tr><td>Cozinha</td><td><b>Servidor</b> / back-end</td><td>.NET: Controller → regra de negócio → Repository</td></tr>\n<tr><td>Despensa</td><td><b>Banco de dados</b></td><td>MongoDB</td></tr>\n<tr><td>Prato servido</td><td><b>Resposta</b> (<i>response</i>)</td><td>JSON com a lista de documentos</td></tr>\n</table>\n<p>O cliente <b>nunca entra na cozinha</b> nem mexe na despensa. Ele só pede pelo garçom. Isso vai ser importante na pergunta 3.</p>\n\n<h3>O caminho de verdade (exemplo: abrir os documentos de um cliente)</h3>\n<pre>1. Você clica em \"Documentos\" na ficha do cliente\n2. O Angular monta o pedido:   GET /api/clientes/42/documentos   (exemplo)\n3. O pedido viaja pela internet até o servidor\n4. O .NET recebe: Controller → confere quem é você e se pode ver (regra) → Repository\n5. O Repository pergunta ao Mongo: \"documentos do cliente 42\"\n6. O Mongo devolve os dados para o .NET\n7. O .NET monta a resposta: status 200 (deu certo) + JSON com a lista\n8. A resposta volta pela internet\n9. O Angular recebe o JSON e desenha a tabela na tela</pre>\n<p><b>Ida:</b> passos 1 a 5. <b>Volta:</b> passos 6 a 9. Cada passo leva um tempinho, e <b>qualquer um</b> deles pode quebrar ou ficar lento.</p>\n\n<h3>Por que isso importa para quem quer ser sênior</h3>\n<ul>\n<li><b>Debug:</b> \"está lento\" ou \"deu erro\" vira a pergunta certa: <i>em qual parada?</i> (aba Network do navegador = você vê a ida e a volta).</li>\n<li><b>Segurança:</b> tudo que está no navegador pode ser visto e alterado pelo usuário. Por isso a regra mora no back.</li>\n<li><b>Arquitetura:</b> decidir o que fica em cada parada (tela, servidor, banco) é exatamente o que um arquiteto faz.</li>\n</ul>\n\n<h3>Confusão mais comum</h3>\n<p>Achar que a tela \"pega\" os dados direto do banco. Não pega: a tela só <b>pede</b> ao servidor, e só o servidor fala com o banco.</p>\n\n<h3>Em uma frase</h3>\n<p><b>Clique → pedido → servidor → banco → resposta → tela: o front pede, o back decide e busca, o banco guarda.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "O caminho de um clique",
+   "tipo": "Escolha",
+   "enunciado": "Qual é a ordem certa da IDA de um clique em \"Salvar prazo\"?",
+   "opcoes": [
+    "Tela → banco → servidor",
+    "Tela → servidor → banco",
+    "Servidor → tela → banco",
+    "Tela → banco (direto, sem servidor)"
+   ],
+   "dica": "Lembre do restaurante: o cliente pede ao garçom, o garçom leva à cozinha, e só a cozinha vai à despensa.",
+   "gabarito": "B) Tela → servidor → banco",
+   "explicacao": "A tela (Angular) manda a requisição ao servidor (.NET), que aplica a regra e só então grava no banco (Mongo). A tela nunca fala direto com o banco. Aceitar explicação com as próprias palavras."
+  },
+  {
+   "id": "q2",
+   "tema": "Aplicar: onde está a demora?",
+   "tipo": "Caso do dia a dia",
+   "enunciado": "No timesheet, o usuário clica em \"Salvar lançamento\" e fica 8 segundos no \"carregando\". Cite 3 PARADAS do caminho onde essa demora pode estar e, em cada uma, um motivo possível. Formato: 1) servidor — a regra de negócio faz muitas consultas · 2) __ — __ · 3) __ — __",
+   "dica": "Percorra os 9 passos da aula: tela, viagem (internet), servidor, banco, volta. Qualquer um pode ser o lento.",
+   "gabarito": "Qualquer 3 entre: tela/front (monta muitos dados antes de enviar, ou espera outra chamada); internet/rede (conexão lenta, pedido ou resposta muito grande); servidor (regra pesada, muitas consultas, chamada a outro serviço); banco (consulta sem índice, coleção grande, trava por concorrência); volta (resposta enorme, tela demora para desenhar).",
+   "explicacao": "O objetivo é ele pensar em paradas diferentes, não decorar causas. 3 paradas distintas com motivo plausível = ✅. Se citar só 'servidor' e 'banco' = ⚠️ (esqueceu que a tela e a rede também contam). Ligar com: a aba Network do navegador mostra quanto tempo o pedido levou (se o tempo está quase todo no 'Waiting for server response', o problema está no servidor/banco)."
+  },
+  {
+   "id": "q3",
+   "tema": "Explique para um estagiário",
+   "tipo": "Com suas palavras (2–4 linhas)",
+   "enunciado": "Um estagiário pergunta: \"Por que a tela não busca os documentos direto no Mongo? Seria mais rápido, sem servidor no meio.\" Responda para ele com suas palavras.",
+   "dica": "O que o usuário consegue ver e mexer no navegador? E quem confere se ele PODE ver aquele documento?",
+   "gabarito": "Porque tudo que roda no navegador é visível e alterável pelo usuário: para a tela falar com o banco, a senha/conexão do banco teria que estar lá, e qualquer um poderia ler ou apagar tudo. Além disso, as regras (quem pode ver qual documento, validações) precisam ficar num lugar que o usuário não controla — o servidor. O servidor é o 'porteiro' entre a tela e os dados.",
+   "explicacao": "✅ se citar pelo menos 1 de: (a) segurança — credencial do banco ficaria exposta / usuário poderia alterar; (b) regra de negócio/permissão tem que ficar no back. Bônus: centralizar (várias telas e apps usam o mesmo servidor). É o mesmo princípio do 'front burro' que ele já usa."
+  }
+ ]
+}
