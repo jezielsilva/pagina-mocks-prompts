@@ -2,204 +2,398 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transferência</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Jeziel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--line:#e2e8f0;--txt:#0f172a;--sub:#64748b;--pri:#70398c;--pri-l:#f6f0fa;--ok:#2e7d5b}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--txt:#e6e8ee;--sub:#94a3b8;--pri:#b48ad0;--pri-l:#2a2034;--ok:#5fc89a}}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-header h1{font-size:16px;margin:0;flex:1}
-header small{color:var(--sub)}
-button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-button:hover,.btn:hover{border-color:var(--pri)}
-.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-main{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
-aside{border-right:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
-.tools{padding:12px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
-.tools input{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--txt);font:inherit}
-.tabs{display:flex;gap:6px}.tabs button{padding:4px 12px;font-size:13px}.tabs button.on{background:var(--pri-l);border-color:var(--pri);color:var(--pri)}
-ul{list-style:none;margin:0;padding:10px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:6px}
-li button.item{white-space:normal;width:100%;text-align:left;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 40px 10px 12px;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;font-weight:400;transition:border-color .15s,box-shadow .15s}
-li button.item:hover{border-color:var(--pri);box-shadow:0 2px 8px rgba(112,57,140,.12)}
-li button.item.on{background:var(--pri-l);border-color:var(--pri)}
-li button.item.novo{border-left:3px solid var(--pri)}
-.ic{grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;background:var(--bg)}
-.ic.prompt{background:var(--pri-l)}
-li b{min-width:0;overflow-wrap:anywhere;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
-.meta{min-width:0;font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.novo-tag{font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:1px 7px;background:var(--pri);color:#fff}
-.tag{font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;background:var(--bg);color:var(--sub)}
-.tag.prompt{background:var(--pri-l);color:var(--pri)}
-section{display:flex;flex-direction:column;min-height:0;min-width:0}
-.bar{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
-.bar h2{font-size:15px;margin:0;flex:1;min-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root{color-scheme:light dark;--bg:light-dark(#f3f1f7,#0f0e13);--card:light-dark(#ffffff,#18171e);--soft:light-dark(#f7f5fb,#201e28);--line:light-dark(#e7e3ef,#2b2835);--ink:light-dark(#1a1523,#ece9f3);--sub:light-dark(#6b6478,#a29cb0);--pri:light-dark(#70398c,#c39be0);--pri-l:light-dark(#f1e8f7,#2c2238);--on-pri:light-dark(#fff,#1a1523);--ok:#2e7d5b;
+--c-mock:light-dark(#7c4dff,#a98bff);--c-prompt:light-dark(#0ea5a4,#4fd1c5);--c-treino:light-dark(#f59e0b,#fbbf24);--c-trilha:light-dark(#ec4899,#f472b6);--c-fixo:light-dark(#3b82f6,#7aa7ff);--c-resposta:light-dark(#64748b,#94a3b8);--c-print:light-dark(#0284c7,#38bdf8);--navw:232px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:var(--navw) minmax(0,1fr) 340px;height:100%}
+nav{background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px;gap:4px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:0 8px 18px}
+.logo b{width:34px;height:34px;border-radius:11px;background:var(--pri);color:var(--on-pri);display:grid;place-items:center;font-size:15px}
+.nv{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:12px;padding:10px 12px;color:var(--sub);font-weight:600;text-align:left}
+.nv:hover{background:var(--soft);color:var(--ink)}
+.nv.on{background:var(--pri-l);color:var(--pri)}
+.nv .n{margin-left:auto;font-size:11px;font-weight:700;font-style:normal;background:var(--soft);color:var(--sub);border-radius:999px;padding:1px 8px}
+.nv.on .n{background:var(--pri);color:var(--on-pri)}
+.nv-sep{font-size:12px;color:var(--sub);padding:14px 12px 4px}
+.navfoot{margin-top:auto;background:var(--soft);border-radius:16px;padding:14px;text-align:left;border:0}
+.navfoot p{margin:0 0 6px;font-size:12px;color:var(--sub)}
+.navfoot strong{display:block;font-size:13px}
+main{overflow:auto;padding:22px 26px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:0;flex:1 1 220px}
+.top small{display:block;font-size:12px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:6px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;flex:0 1 280px;color:var(--sub)}
+.search input{border:0;background:none;outline:0;font:inherit;font-size:16px;color:var(--ink);padding:10px 0;width:100%}
+.ico-btn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:42px;height:42px;display:grid;place-items:center;color:var(--sub);text-decoration:none;flex:none}
+.ico-btn:hover{color:var(--ink)}
+.ico-btn.on{color:var(--pri);border-color:var(--pri)}
+.widgets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.w{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.w h3{margin:0 0 2px;font-size:14px;font-weight:700}
+.w .s{color:var(--sub);font-size:13px;margin:0}
+.w .big{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:10px 0 6px}
+.w.hero{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.w.hero .s{color:color-mix(in srgb,var(--on-pri) 78%,transparent)}
+.w.hero button{margin-top:6px;border:0;background:var(--on-pri);color:var(--pri);font-weight:700;border-radius:12px;padding:9px 14px}
+.segs{display:grid;grid-template-columns:repeat(19,1fr);gap:3px;margin:14px 0 8px}
+.segs i{height:10px;border-radius:3px;background:var(--soft)}
+.segs i.d{background:var(--c-trilha)}.segs i.now{background:color-mix(in srgb,var(--c-trilha) 45%,transparent)}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.bar{display:grid;grid-template-columns:128px 1fr auto;gap:10px;align-items:center;font-size:12px}
+.bar b{font-weight:600}.bar em{font-style:normal;color:var(--sub)}
+.bar span{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar span i{display:block;height:100%;border-radius:99px;background:var(--c-treino)}
+.sec{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.sec h2{font-size:18px;margin:0;flex:1}
+.sec button{border:0;background:none;color:var(--pri);font-weight:700;font-size:13px}
+.folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:26px}
+.fd{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
+.fd:hover{transform:translateY(-2px);border-color:var(--fc)}
+.fi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc) 16%,transparent);color:var(--fc);flex:none;overflow:hidden}
+.fi img{width:100%;height:100%;object-fit:cover}
+.fd .fi svg.i{width:22px;height:22px}
+.fd strong{font-size:15px}
+.fd small{color:var(--sub);font-size:12px;display:flex;justify-content:space-between;gap:6px}
+.fd .pb{height:5px;border-radius:9px;background:var(--soft);overflow:hidden}.fd .pb i{display:block;height:100%;background:var(--fc)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;color:var(--sub)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,2.4fr) 1fr 1fr 110px;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row.head{cursor:default;color:var(--sub);font-size:12px;font-weight:600;background:var(--soft)}
+.row:not(.head):hover{background:var(--soft)}
+.row.sel{background:var(--pri-l)}
+.nm{display:flex;align-items:center;gap:12px}
+.nm .fi{width:38px;height:38px;border-radius:12px}
+.nm b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3;overflow-wrap:anywhere}
+.tags{display:flex;gap:4px;flex-wrap:wrap}
+.tg{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--fc) 14%,transparent);color:var(--fc);white-space:nowrap}
+.tg svg.i{width:12px;height:12px}
+.tg.pend{background:color-mix(in srgb,var(--c-treino) 18%,transparent);color:light-dark(#9a5b00,#fbbf24)}
+.tg.novo{background:var(--pri);color:var(--on-pri)}
+.tg.star{background:light-dark(#fef3c7,#3a2e0c);color:light-dark(#92400e,#fbbf24)}
+.cell-sub{color:var(--sub);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid-v{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:10px}
+.gc:hover{border-color:var(--fc)}
+.gc.sel{border-color:var(--pri);background:var(--pri-l)}
+.gc b{font-weight:600;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.thumb{height:110px;border-radius:14px;background:color-mix(in srgb,var(--fc) 12%,var(--soft));display:grid;place-items:center;color:var(--fc);overflow:hidden}
+.thumb svg.i{width:34px;height:34px}.thumb img{width:100%;height:100%;object-fit:cover}
+aside{background:var(--card);border-left:1px solid var(--line);overflow:auto;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+aside .ph{display:flex;align-items:center;justify-content:space-between}
+aside .ph h3{margin:0;font-size:15px}
+.pv{height:190px;border-radius:18px;background:color-mix(in srgb,var(--fc) 12%,var(--soft));display:grid;place-items:center;color:var(--fc);position:relative;overflow:hidden;flex:none}
+.pv>img{width:100%;height:100%;object-fit:contain}
+.pv .mini{position:absolute;left:50%;top:12px;width:1366px;height:768px;transform-origin:top center;border:0;border-radius:24px;background:#fff;pointer-events:none;box-shadow:0 0 0 4px var(--line)}
+.pv .qs{display:flex;flex-direction:column;gap:8px;width:72%}
+.pv .qs i{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:10px;padding:8px 10px;font-style:normal;font-size:12px;font-weight:600;color:var(--ink)}
+.pv .qs i::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--fc);flex:none}
+.pv .doc{width:58%;height:78%;border-radius:12px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:7px}
+.pv .doc i{display:block;height:7px;border-radius:4px;background:var(--soft)}.pv .doc i:first-child{width:50%;background:var(--fc)}
+aside h4{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px;margin:0}
+.kv dt{color:var(--sub)}.kv dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--pri)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.acts .btn.pri{grid-column:1/-1}
+.btn.del{color:#d14343}.btn.del:hover{border-color:#d14343}
+.note{font-size:12px;color:var(--sub);margin:0}
+.x{display:none}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+/* Visualizador (abre o item inteiro) */
+#viewer{position:fixed;top:0;bottom:0;right:0;left:var(--navw);background:var(--bg);display:flex;flex-direction:column;z-index:30}
+.vbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vbar h2{font-size:15px;margin:0;flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .btn{min-height:38px;padding:6px 12px;font-size:13px}
+.vacts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.devs{display:inline-flex;gap:4px;background:var(--soft);border-radius:12px;padding:4px}
+.devs button{border:0;background:none;border-radius:9px;padding:6px 10px;font-weight:600;font-size:12px;color:var(--sub)}
+.devs button.on{background:var(--card);color:var(--ink)}
 .view{flex:1;min-height:0;overflow:auto}
-iframe{width:100%;height:100%;border:0;background:#fff;display:block}
-pre{margin:0;padding:20px;white-space:pre-wrap;word-wrap:break-word;font:13px/1.55 ui-monospace,Consolas,monospace}
-.empty{padding:40px;color:var(--sub);text-align:center}
-.toast{position:fixed;bottom:16px;right:16px;background:var(--ok);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s}
-.toast.on{opacity:1}
-#back{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal.on{display:flex}
-.box{background:var(--card);border-radius:14px;width:min(640px,100%);max-height:92vh;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
-.box h3{margin:0;font-size:16px}
-.box textarea,.box input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
-.box textarea{min-height:110px;resize:vertical}
-.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--sub);cursor:pointer}
-.drop.over{border-color:var(--pri);color:var(--pri)}
-.thumbs{display:flex;flex-wrap:wrap;gap:8px}
-.thumbs div{position:relative}.thumbs img{width:110px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.thumbs button{position:absolute;top:2px;right:2px;padding:0 7px;font-size:12px}
-.row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.resp{padding:20px;display:flex;flex-direction:column;gap:12px}.resp img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
-.hint{font-size:12px;color:var(--sub)}
-li{position:relative}
-.del{position:absolute;top:10px;right:8px;padding:2px 8px;font-size:13px;opacity:0;border-color:transparent;background:transparent}
-li:hover .del,.del:focus{opacity:1}.del:hover{border-color:#dc2626;color:#dc2626}
-@media (hover:none){.del{opacity:.7}}
-/* Lista recolhível (desktop) */
-main{transition:grid-template-columns .2s}
-main.wide{grid-template-columns:0 1fr}main.wide aside{visibility:hidden;border:0}
-/* Barra do item sempre visível */
-.bar{position:sticky;top:0;z-index:5}
-/* Prompt legível */
-pre{max-width:960px;margin:0 auto;overflow-wrap:anywhere}
-/* Palco do mock com tamanho de dispositivo */
-.stage{height:100%;overflow:hidden;position:relative;background:var(--bg)}
-.stage.fill iframe{width:100%;height:100%}
+.stage{height:100%;overflow:hidden;position:relative}
+.stage.fill .frame{position:absolute;inset:0}.stage.fill iframe{width:100%;height:100%}
 .stage:not(.fill) .frame{position:absolute;left:50%;top:12px;transform-origin:top center;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.18);background:#fff}
-.stage:not(.fill) iframe{width:100%;height:100%}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{border:0;border-radius:0;padding:5px 12px;font-size:13px}
-.seg button.on{background:var(--pri-l);color:var(--pri)}
-/* Prints */
-.ic img{width:34px;height:34px;object-fit:cover;border-radius:10px;display:block}
-.tag.princ{background:#fef3c7;color:#92400e}
-.tag.print{background:#e0f2fe;color:#0369a1}
+iframe{width:100%;height:100%;border:0;background:#fff;display:block}
+pre.txt{margin:0 auto;max-width:960px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,monospace}
+.resp{padding:20px;display:flex;flex-direction:column;gap:12px;max-width:960px;margin:0 auto}.resp img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
 .shot{padding:16px;display:flex;justify-content:center}.shot img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.howto{padding:24px;max-width:640px;margin:0 auto;color:var(--sub);line-height:1.6}.howto b{color:var(--txt)}
-.tabs{flex-wrap:wrap}
-@media (max-width:760px){
-  main{grid-template-columns:1fr}main.wide{grid-template-columns:1fr}aside.hide{display:none}section.hide{display:none}#back{display:inline-flex}
-  header{flex-wrap:wrap;gap:8px;padding:10px 12px}header h1{flex:1 1 auto}#upd,#tgl{display:none}
-  header .btn,header button{padding:5px 10px;font-size:13px}
-  .bar{padding:8px 12px}.bar h2{min-width:0;flex:1 1 100%;order:2;white-space:normal}#back{order:1}#acts{order:3;display:flex;gap:6px;flex-wrap:wrap}
-  pre{padding:14px;font-size:12.5px}
-}
+.toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:16px;background:var(--ok);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:1180px){:root{--navw:76px}.app{grid-template-columns:76px minmax(0,1fr) 320px}nav{padding:18px 10px;align-items:center}.nv span,.nv .n,.nv-sep,.logo span,.navfoot{display:none}.nv{justify-content:center;padding:12px}.logo{padding:0 0 14px}}
+@media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}aside{position:fixed;inset:0 0 0 auto;width:min(380px,100%);z-index:20;box-shadow:-10px 0 30px rgba(0,0,0,.15);transform:translateX(100%);transition:transform .2s}aside.open{transform:none}.x{display:grid}.widgets{grid-template-columns:1fr 1fr}.widgets .w:first-child{grid-column:1/-1}}
+@media(max-width:600px){:root{--navw:0px}.app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}nav{order:2;flex-direction:row;border-right:0;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around;overflow-x:auto}.logo{display:none}.nv{padding:10px}main{padding:16px max(16px,env(safe-area-inset-left,0px)) 24px}.top h1{font-size:26px;flex:1 1 100%}.search{flex:1 1 0}.widgets{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,1fr) auto}.row .c2,.row .c3{display:none}aside{width:100%;inset:auto 0 0 0;height:88%;border-radius:22px 22px 0 0;transform:translateY(100%)}#viewer{padding-bottom:env(safe-area-inset-bottom,0px)}.vbar h2{flex:1 1 100%;order:2;white-space:normal}.vbar .back{order:1}.vacts{order:3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><button id="tgl" title="Mostrar/ocultar lista" aria-label="Mostrar ou ocultar lista">☰</button><h1>Transferência</h1><small id="upd"></small><a id="novo" class="btn pri" href="https://github.com/jezielsilva/pagina-mocks-prompts/issues/new?title=Resposta%3A%20&body=Descreva%20o%20problema%20e%20cole%20os%20prints%20aqui%20(Ctrl%2BV)." target="_blank" rel="noopener">＋ Nova resposta</a><button id="reload" title="Recarregar lista">↻ Atualizar</button></header>
-<main>
-  <aside id="side">
-    <div class="tools">
-      <input id="q" type="search" placeholder="Buscar…" aria-label="Buscar">
-      <div class="tabs" role="tablist"><button data-f="" class="on">Todos</button><button data-f="prompt">Prompts</button><button data-f="artefato">Artefatos</button><button data-f="resposta">Respostas</button><button data-f="print">Prints</button></div>
-    </div>
-    <ul id="list"></ul>
-  </aside>
-  <section id="main" class="hide">
-    <div class="bar"><button id="back">← Voltar</button><h2 id="ttl">Selecione um item</h2><span id="acts"></span></div>
-    <div class="view" id="view"><div class="empty">Escolha um prompt ou artefato na lista.</div></div>
-  </section>
-</main>
-<div class="toast" id="toast">Copiado!</div>
+<div class="app">
+  <nav id="nav"></nav>
+  <main id="main"><div class="empty">Carregando…</div></main>
+  <aside id="side"></aside>
+</div>
+<div id="viewer" hidden>
+  <div class="vbar"><button class="btn back" id="vback">← Voltar</button><h2 id="vttl"></h2><span class="vacts" id="vacts"></span></div>
+  <div class="view" id="vview"></div>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// Fonte única: itens.json (gerado/atualizado pelo Claude a cada envio). Arquivos em /prompts e /artefatos.
+// Fonte única: itens.json (o Claude atualiza a cada envio) + Issues abertas (respostas) + imagens de prints/.
+{
 const $=s=>document.querySelector(s);
-let ITENS=[],F='',SEL=null;
-// Estado só deste navegador: itens já abertos (tira o NOVO) e itens ocultados pelo 🗑
+const REPO='jezielsilva/pagina-mocks-prompts',API='https://api.github.com/repos/'+REPO;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
+const I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',resp:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',mock:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',prompt:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',treino:'<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/>',trilha:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',fixo:'<path d="M9 4h6l-1 6 3 3H7l3-3z"/><path d="M12 13v8"/>',resposta:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',print:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',down:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',star:'<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',reload:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',plus:'<path d="M12 5v14M5 12h14"/>',copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/>'};
+const ic=k=>`<svg class="i" viewBox="0 0 24 24">${I[k]}</svg>`;
+const CAT={mock:{n:'Mocks',c:'--c-mock'},prompt:{n:'Prompts',c:'--c-prompt'},treino:{n:'Treino de código',c:'--c-treino'},trilha:{n:'Trilha dev completo',c:'--c-trilha'},fixo:{n:'Fixos',c:'--c-fixo'},resposta:{n:'Respostas',c:'--c-resposta'},print:{n:'Prints',c:'--c-print'}};
+const TITLES={home:'',resp:'Para responder',mock:'Mocks',prompt:'Prompts',treino:'Treino de código',trilha:'Trilha dev completo',fixo:'Fixos',resposta:'Respostas (Issues)',print:'Prints'};
+const isTxt=a=>/\.(md|txt)$/i.test((a||'').split('?')[0]);
+const isHtml=a=>/\.html?(\?|$)/i.test(a||'');
+// Categoria de cada item (o itens.json não muda de formato)
+function cat(i){
+ if(i.tipo==='resposta'||i.tipo==='print')return i.tipo;
+ if(/^trilha-/.test(i.id)||/Trilha/.test(i.projeto||''))return 'trilha';
+ if(/^treino-/.test(i.id)||(i.treino&&/Treino/.test(i.projeto||'')))return 'treino';
+ if(i.tipo==='prompt')return i.fixo?'fixo':'prompt';
+ if(i.tipo==='artefato'&&(isHtml(i.arquivo)||i.asset)&&!i.formulario)return 'mock';
+ return 'fixo';
+}
+const pend=i=>!!(i.formulario||(i.treino&&/\?d=/.test(i.arquivo||'')));
+const inCat=(i,k)=>k==='resp'?i.pend:k==='fixo'?(i.cat==='fixo'||(i.fixo&&!i.pend&&i.cat!=='trilha'&&i.cat!=='treino')):i.cat===k;
+let ITENS=[],ISSUES={},ATU='',TRILHA=null,NIVEIS=[];
 let VISTOS=ls('vistos')||{},OCULT=ls('ocultos')||[];
-const novo=i=>VISTOS[i.id]!==i.data;
-const TIPO={prompt:['📝','Prompt'],artefato:['🖼','Artefato'],resposta:['💬','Resposta'],print:['📷','Print']};
-const fmt=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});};
+const S={v:'home',sel:null,chip:'todos',q:'',mode:ls('modo')||'list'};
+const novo=i=>i.tipo!=='print'&&VISTOS[i.id]!==i.data;
+const dt=s=>new Date(/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s+'T12:00:00':s);
+const fmtD=s=>{const d=dt(s);return isNaN(d)?'':d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}).replace('.','')};
+const fmtDT=s=>{const d=dt(s);return isNaN(d)?'':/^\d{4}-\d{2}-\d{2}$/.test(s||'')?d.toLocaleDateString('pt-BR'):d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})};
+const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1600)};
+const vis=()=>ITENS.filter(i=>!OCULT.includes(i.id));
+
 async function load(){
-  try{const r=await fetch('itens.json?t='+Date.now());const j=await r.json();ITENS=[...j.itens,...await loadRespostas(),...await loadPrints()].sort((a,b)=>b.data.localeCompare(a.data));$('#upd').textContent='Atualizado '+fmt(j.atualizado);}
-  catch(e){$('#list').innerHTML='<li class="empty">Não foi possível ler itens.json (abra pelo GitHub Pages).</li>';return;}
-  paint();const h=decodeURIComponent(location.hash.slice(1));open(ITENS.find(i=>i.id===h)||null,false);
+ try{const j=await (await fetch('itens.json?t='+Date.now())).json();ATU=j.atualizado;
+  const [r,p]=await Promise.all([loadRespostas(),loadPrints()]);
+  ITENS=[...j.itens,...r,...p].map(i=>({...i,cat:cat(i),pend:pend(i)})).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ }catch(e){$('#main').innerHTML='<div class="empty">Não foi possível ler itens.json (abra pelo GitHub Pages).</div>';return}
+ if(!S.sel&&ITENS[0])S.sel=(ITENS.find(i=>i.pend)||ITENS[0]).id;
+ render();
+ const h=decodeURIComponent(location.hash.slice(1)),it=ITENS.find(i=>i.id===h);
+ if(it){S.sel=it.id;S.v=it.pend?'resp':it.cat;render();openViewer(it,false)}
+ loadExtras();
 }
-function paint(){
-  const q=$('#q').value.toLowerCase();
-  const l=ITENS.filter(i=>!OCULT.includes(i.id)&&(!F||i.tipo===F)&&(!q||(i.titulo+' '+(i.projeto||'')).toLowerCase().includes(q)));
-  $('#list').innerHTML=l.length?l.map(i=>`<li><button data-id="${i.id}" class="item ${SEL&&SEL.id===i.id?'on':''} ${novo(i)?'novo':''}"><span class="ic ${i.tipo}">${i.tipo==='print'?`<img src="${i.arquivo}" alt="" loading="lazy">`:TIPO[i.tipo][0]}</span><b>${i.titulo}</b><span class="meta">${novo(i)?'<span class="novo-tag">NOVO</span>':''}<span class="tag ${i.tipo}">${TIPO[i.tipo][1]}</span>${i.principal?'<span class="tag princ">★ Principal</span>':''}${[i.projeto,fmt(i.data)].filter(Boolean).join(' · ')}</span></button>${i.tipo==='resposta'||i.principal||i.fixo?'':`<button class="del" data-del="${i.id}" title="Excluir" aria-label="Excluir ${i.titulo}">🗑</button>`}</li>`).join(''):(F==='print'?'<li class="empty">Nenhum print. Suba imagens na pasta <b>prints/</b> do repositório.</li>':'<li class="empty">Nada encontrado.</li>');
-}
-async function open(i,push=true){
-  SEL=i;if(i){VISTOS[i.id]=i.data;ls('vistos',VISTOS);}paint();if(!i)return;
-  if(push)history.replaceState(null,'','#'+encodeURIComponent(i.id));
-  $('#side').classList.add('hide');$('#main').classList.remove('hide');
-  $('#ttl').textContent=i.titulo;
-  if(i.tipo==='resposta')return openResposta(i);
-  if(i.tipo==='print'){$('#acts').innerHTML=`<a class="btn" href="${i.arquivo}" target="_blank" rel="noopener">Abrir em nova aba</a>`;$('#view').innerHTML=`<div class="shot"><img src="${i.arquivo}" alt="${i.titulo}"></div>`;return;}
-  if(i.tipo==='artefato'){
-    $('#acts').innerHTML=`<span class="seg" role="group" aria-label="Tamanho da tela">${Object.keys(DEV).map(k=>`<button data-dev="${k}" class="${k===DV?'on':''}">${DEV[k].n}</button>`).join('')}</span> ${i.principal||i.asset||i.formulario||i.treino?'':`<a class="btn" href="${principalUrl(i)}" target="_blank" rel="noopener" title="Abre um pedido no GitHub; o Claude aplica e remove os outros mocks">★ Tornar principal</a>`} <a class="btn" href="${i.arquivo}" target="_blank" rel="noopener">Nova aba</a> <a class="btn pri" href="${i.arquivo}" download>Baixar</a>${i.pptx?` <a class="btn pri" href="${i.pptx}" download>Baixar .pptx</a>`:''}`;
-    $('#view').innerHTML=`<div class="stage" id="stage"><div class="frame" id="frame"><iframe src="${i.arquivo}" title="${i.titulo}"></iframe></div></div>`;
-    fit();
-  }else{
-    $('#acts').innerHTML='<button class="btn pri" id="cp">Copiar prompt</button>';
-    $('#view').innerHTML='<pre id="txt">Carregando…</pre>';
-    const t=await (await fetch(i.arquivo+'?t='+Date.now())).text();$('#txt').textContent=t;
-    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
-      $('#toast').classList.add('on');setTimeout(()=>$('#toast').classList.remove('on'),1400);};
-  }
-}
-$('#list').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();excluir(d.dataset.del);return;}const b=e.target.closest('[data-id]');if(b)open(ITENS.find(i=>i.id===b.dataset.id));};
-$('.tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));paint();};
-$('#q').oninput=paint;
-// ===== Mock em tamanho de dispositivo: a moldura tem o tamanho real e é reduzida para caber, sem vazar =====
-// Tornar principal: abre uma Issue pré-preenchida (sem token). O Claude lê, marca este mock como principal e apaga os outros.
-const principalUrl=i=>'https://github.com/jezielsilva/pagina-mocks-prompts/issues/new?title='+encodeURIComponent('Tornar principal: '+i.id)+'&body='+encodeURIComponent('Tornar o mock "'+i.titulo+'" ('+i.arquivo+') o principal e excluir os outros mocks.');
-const DEV={fill:{n:'Ajustar'},pc:{n:'PC',w:1366,h:768},tab:{n:'Tablet',w:820,h:1180},cel:{n:'Celular',w:390,h:844}};
-let DV=ls('dev')||'fill';
-function fit(){
-  const st=$('#stage'),fr=$('#frame');if(!st||!fr)return;
-  st.classList.toggle('fill',DV==='fill');
-  if(DV==='fill'){fr.style.cssText='';return;}
-  const d=DEV[DV],aw=st.clientWidth-24,ah=st.clientHeight-24,k=Math.min(1,aw/d.w,ah/d.h);
-  fr.style.cssText=`width:${d.w}px;height:${d.h}px;transform:translateX(-50%) scale(${k})`;
-}
-new ResizeObserver(fit).observe(document.body);
-$('#acts').onclick=e=>{const b=e.target.closest('[data-dev]');if(!b)return;DV=b.dataset.dev;ls('dev',DV);document.querySelectorAll('[data-dev]').forEach(x=>x.classList.toggle('on',x===b));fit();};
-// ===== Lista recolhível =====
-if(ls('wide'))document.querySelector('main').classList.add('wide');
-$('#tgl').onclick=()=>{const m=document.querySelector('main');m.classList.toggle('wide');ls('wide',m.classList.contains('wide'));setTimeout(fit,220);};
-// ===== Prints = imagens da pasta prints/ do repositório (API pública, sem token) =====
-async function loadPrints(){
-  try{const r=await fetch('https://api.github.com/repos/jezielsilva/pagina-mocks-prompts/contents/prints?t='+Date.now());if(!r.ok)return [];
-    return (await r.json()).filter(f=>/\.(png|jpe?g|gif|webp)$/i.test(f.name)).map(f=>{const m=f.name.match(/(\d{4})[-_]?(\d{2})[-_]?(\d{2})/);return {id:'p-'+f.sha,tipo:'print',titulo:f.name,projeto:'prints/',data:m?`${m[1]}-${m[2]}-${m[3]}T12:00:00`:'',arquivo:'prints/'+encodeURIComponent(f.name)};});
-  }catch(e){return [];}
-}$('#reload').onclick=load;
-$('#back').onclick=()=>{$('#side').classList.remove('hide');$('#main').classList.add('hide');};
-
-// ===== Respostas = Issues do repositório (sem token: o usuário abre a Issue logado no GitHub e cola os prints) =====
-const REPO_API='https://api.github.com/repos/jezielsilva/pagina-mocks-prompts/issues';
-let ISSUES={};
 async function loadRespostas(){
-  try{const r=await fetch(REPO_API+'?state=open&per_page=50');if(!r.ok)return [];const d=(await r.json()).filter(x=>!x.pull_request);
-    d.forEach(x=>ISSUES['r-'+x.number]=x);
-    return d.map(x=>({id:'r-'+x.number,tipo:'resposta',titulo:`#${x.number} ${x.title}`,projeto:x.state==='open'?'aberta':'resolvida',data:x.created_at}));
-  }catch(e){return [];}
+ try{const r=await fetch(API+'/issues?state=open&per_page=50');if(!r.ok)return [];
+  return (await r.json()).filter(x=>!x.pull_request).map(x=>{ISSUES['r-'+x.number]=x;return {id:'r-'+x.number,tipo:'resposta',titulo:`#${x.number} ${x.title}`,projeto:'Issue aberta',data:x.created_at}});
+ }catch(e){return []}
 }
-async function openResposta(i){
-  const x=ISSUES[i.id];
-  $('#acts').innerHTML=`<a class="btn" href="${x.html_url}" target="_blank" rel="noopener">Abrir no GitHub</a>`;
-  const r=await fetch(x.url,{headers:{Accept:'application/vnd.github.html+json'}});const j=await r.json().catch(()=>({}));
-  $('#view').innerHTML=`<div class="resp">${j.body_html||'<i>Sem texto.</i>'}</div>`;
+async function loadPrints(){
+ try{const r=await fetch(API+'/contents/prints?t='+Date.now());if(!r.ok)return [];
+  return (await r.json()).filter(f=>/\.(png|jpe?g|gif|webp)$/i.test(f.name)).map(f=>{const m=f.name.match(/(\d{4})[-_]?(\d{2})[-_]?(\d{2})/);return {id:'p-'+f.sha,tipo:'print',titulo:f.name,projeto:'prints/',data:m?`${m[1]}-${m[2]}-${m[3]}T12:00:00`:'',arquivo:'prints/'+encodeURIComponent(f.name)}});
+ }catch(e){return []}
+}
+// Progresso da trilha e níveis do treino, lidos dos próprios arquivos de progresso
+async function loadExtras(){
+ try{
+  const [g,p]=await Promise.all(['trilha/GRADE.md','trilha/PROGRESSO-TRILHA.md'].map(u=>fetch(u+'?t='+Date.now()).then(r=>r.ok?r.text():'')));
+  const mods=[];let cur=null;
+  g.split('\n').forEach(l=>{const m=l.match(/^## Módulo (\d+) — (.+)/);if(m){cur={n:+m[1],nome:m[2].trim(),aulas:[]};mods.push(cur)}else if(cur){const a=l.match(/^\d+\.\s+(.+)/);if(a)cur.aulas.push(a[1].trim())}});
+  const pos=p.match(/Módulo (\d+), aula (\d+)/);
+  if(mods.length)TRILHA={mods,m:pos?+pos[1]:0,a:pos?+pos[2]:1};
+ }catch(e){}
+ try{
+  const t=await (await fetch('perfil/PROGRESSO-TREINO.md?t='+Date.now())).text();
+  const sec=t.split('## Níveis por tema')[1]?.split('\n## ')[0]||'';
+  NIVEIS=sec.split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(c=>c.length>3&&/^\d$/.test(c[2])).map(c=>[c[1].split(/[\/(]/)[0].trim(),+c[2]]);
+ }catch(e){}
+ if(S.v==='home')main();nav();
 }
 
-// ===== Excluir: oculta neste navegador (sem token). Os arquivos do repositório o Claude limpa quando pedido no chat =====
-const toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('on');setTimeout(()=>{x.classList.remove('on');x.textContent='Copiado!';},2000);};
-function excluir(id){
-  const it=ITENS.find(i=>i.id===id);if(!it||!confirm(`Excluir "${it.titulo}" da lista?`))return;
-  OCULT.push(id);ls('ocultos',OCULT);
-  if(SEL&&SEL.id===id){SEL=null;$('#view').innerHTML='<div class="empty">Item excluído.</div>';$('#ttl').textContent='';$('#acts').innerHTML='';}
-  paint();toast('Excluído');
+function nav(){
+ const L=vis(),cnt=k=>L.filter(i=>inCat(i,k)).length;
+ const it=(k,l,n)=>`<button class="nv ${S.v===k?'on':''}" data-v="${k}" title="${l}">${ic(k==='home'||k==='resp'?k:k)}<span>${l}</span>${n?`<em class="n">${n}</em>`:''}</button>`;
+ const prox=TRILHA&&TRILHA.mods[TRILHA.m];
+ $('#nav').innerHTML=`<div class="logo"><b>J</b><span>Portal Jeziel</span></div>`
+ +it('home','Início')+it('resp','Para responder',cnt('resp'))
+ +`<div class="nv-sep">Trabalho</div>`+it('mock','Mocks',cnt('mock'))+it('prompt','Prompts',cnt('prompt'))+it('resposta','Respostas',cnt('resposta'))+it('print','Prints',cnt('print'))
+ +`<div class="nv-sep">Estudo</div>`+it('treino','Treino de código',cnt('treino'))+it('trilha','Trilha dev completo',cnt('trilha'))
+ +`<div class="nv-sep">Sempre aqui</div>`+it('fixo','Fixos')
+ +(prox?`<button class="navfoot" data-v="trilha"><p>Trilha · seg a sex às 22h</p><strong>Módulo ${TRILHA.m} · ${esc(prox.aulas[TRILHA.a-1]||prox.nome)}</strong></button>`:'');
 }
+
+function tags(i){
+ const t=[];
+ if(novo(i))t.push('<span class="tg novo">Novo</span>');
+ if(i.pend)t.push('<span class="tg pend">Pendente</span>');
+ if(i.principal)t.push(`<span class="tg star">${ic('star')} Principal</span>`);
+ else if(i.fixo&&!i.pend)t.push('<span class="tg" style="--fc:var(--c-fixo)">Fixo</span>');
+ if(!t.length)t.push(`<span class="tg" style="--fc:var(${CAT[i.cat].c})">${CAT[i.cat].n.split(' ')[0]}</span>`);
+ return `<span class="tags">${t.join('')}</span>`;
+}
+const fi=i=>i.tipo==='print'?`<img src="${esc(i.arquivo)}" alt="" loading="lazy">`:ic(i.cat);
+function rows(list){
+ if(!list.length)return `<div class="empty">${S.v==='print'?'Nenhum print. Suba imagens na pasta prints/ do repositório.':S.v==='resp'?'Nada para responder agora.':'Nada por aqui com esse filtro.'}</div>`;
+ if(S.mode==='grid')return `<div class="grid-v">${list.map(i=>`<div class="gc ${S.sel===i.id?'sel':''}" data-id="${esc(i.id)}" style="--fc:var(${CAT[i.cat].c})"><div class="thumb">${fi(i)}</div><b>${esc(i.titulo)}</b>${tags(i)}</div>`).join('')}</div>`;
+ return `<div class="tbl"><div class="row head"><span>Nome</span><span class="c2">Projeto</span><span class="c3">Status</span><span>Data</span></div>`
+ +list.map(i=>`<div class="row ${S.sel===i.id?'sel':''}" data-id="${esc(i.id)}" style="--fc:var(${CAT[i.cat].c})"><div class="nm"><span class="fi">${fi(i)}</span><b>${esc(i.titulo)}</b></div><span class="cell-sub c2">${esc(i.projeto||'')}</span><span class="c3">${tags(i)}</span><span class="cell-sub">${fmtD(i.data)}</span></div>`).join('')+`</div>`;
+}
+function filtered(){
+ let l=vis();if(S.v!=='home')l=l.filter(i=>inCat(i,S.v));
+ if(S.chip==='pend')l=l.filter(i=>i.pend);
+ if(S.chip==='feitos')l=l.filter(i=>!i.pend);
+ if(S.chip.startsWith('p:'))l=l.filter(i=>(i.projeto||'')===S.chip.slice(2));
+ if(S.q){const q=S.q.toLowerCase();l=l.filter(i=>(i.titulo+' '+(i.projeto||'')).toLowerCase().includes(q))}
+ return l;
+}
+function greet(){const h=new Date().getHours();return h<12?'Bom dia, Jeziel':h<18?'Boa tarde, Jeziel':'Boa noite, Jeziel'}
+
+function main(){
+ const L=vis(),busca=!!S.q;
+ let h=`<div class="top"><h1>${S.v==='home'?greet():TITLES[S.v]}<small>${ATU?'Atualizado em '+esc(fmtDT(ATU)||ATU):''}</small></h1><label class="search">${ic('search')}<input id="q" type="search" placeholder="Buscar no portal" value="${esc(S.q)}" aria-label="Buscar"></label><button class="ico-btn ${S.mode==='list'?'on':''}" data-m="list" aria-label="Lista" title="Lista">${ic('list')}</button><button class="ico-btn ${S.mode==='grid'?'on':''}" data-m="grid" aria-label="Grade" title="Grade">${ic('grid')}</button><button class="ico-btn" id="reload" aria-label="Atualizar" title="Atualizar">${ic('reload')}</button><a class="ico-btn" href="https://github.com/${REPO}/issues/new?title=Resposta%3A%20&body=Descreva%20o%20problema%20e%20cole%20os%20prints%20aqui%20(Ctrl%2BV)." target="_blank" rel="noopener" aria-label="Nova resposta" title="Nova resposta (Issue)">${ic('plus')}</a></div>`;
+ if(S.v==='home'&&!busca){
+  const P=L.filter(i=>i.pend),nt=P.filter(i=>i.cat==='treino').length,na=P.filter(i=>i.cat==='trilha').length,nf=P.length-nt-na;
+  const det=[nt&&`${nt} ${nt===1?'treino':'treinos'} de código`,na&&`${na} ${na===1?'aula':'aulas'} da trilha`,nf&&`${nf} ${nf===1?'formulário':'formulários'}`].filter(Boolean).join(' · ')||'Tudo respondido';
+  let tw='<div class="w" style="--fc:var(--c-trilha)"><h3>Trilha dev completo</h3><p class="s">Carregando…</p></div>';
+  if(TRILHA){const m=TRILHA.mods[TRILHA.m]||TRILHA.mods[0],nx=[];let mi=TRILHA.m,ai=TRILHA.a-1;const ds=['Próxima','Depois','Em seguida'];
+   while(nx.length<3&&TRILHA.mods[mi]){if(TRILHA.mods[mi].aulas[ai]){nx.push(TRILHA.mods[mi].aulas[ai]);ai++}else{mi++;ai=0}}
+   tw=`<div class="w" style="--fc:var(--c-trilha)"><h3>Trilha dev completo</h3><p class="s">Módulo ${TRILHA.m} de ${TRILHA.mods.length-1} · ${esc(m.nome)}</p><div class="segs">${TRILHA.mods.map((_,k)=>`<i class="${k<TRILHA.m?'d':k===TRILHA.m?'now':''}"></i>`).join('')}</div><p class="s">Aula ${TRILHA.a} de ${m.aulas.length} · seg a sex às 22h</p><div class="bars">${nx.map((t,k)=>`<div class="bar" style="grid-template-columns:72px 1fr"><em>${ds[k]}</em><b>${esc(t)}</b></div>`).join('')}</div></div>`}
+  const tn=NIVEIS.length?`<div class="bars">${NIVEIS.slice(0,5).map(([n,v])=>`<div class="bar"><b>${esc(n)}</b><span><i style="width:${v/3*100}%"></i></span><em>${v}/3</em></div>`).join('')}</div>`:'<p class="s">Carregando…</p>';
+  h+=`<div class="widgets">
+   <div class="w hero"><h3>Para responder</h3><p class="s">${det}</p><div class="big">${P.length} ${P.length===1?'item':'itens'}</div>${P.length?'<button data-v="resp">Responder agora</button>':''}</div>
+   ${tw}
+   <div class="w"><h3>Treino de código</h3><p class="s">Nível por tema (0 a 3)</p>${tn}</div>
+  </div>
+  <div class="sec"><h2>Pastas</h2></div>
+  <div class="folders">${['mock','prompt','treino','trilha','fixo'].map(k=>{const c=CAT[k],n=L.filter(i=>inCat(i,k)).length,p=L.filter(i=>inCat(i,k)&&i.pend).length;return `<button class="fd" data-v="${k}" style="--fc:var(${c.c})"><span class="fi">${ic(k)}</span><strong>${c.n}</strong><div class="pb"><i style="width:${Math.min(100,n/Math.max(1,L.length)*250)}%"></i></div><small><span>${n} ${n===1?'item':'itens'}</span><span>${p?p+(p===1?' pendente':' pendentes'):''}</span></small></button>`}).join('')}</div>
+  <div class="sec"><h2>Recentes</h2>${P.length?'<button data-v="resp">Ver pendentes</button>':''}</div>`;
+  h+=rows(filtered().slice(0,8));
+ }else{
+  if(S.v!=='home'){
+   const base=L.filter(i=>inCat(i,S.v)),projs=[...new Set(base.map(i=>i.projeto).filter(Boolean))];
+   const ch=[['todos','Todos'],...(base.some(i=>i.pend)&&S.v!=='resp'?[['pend','Pendentes'],['feitos','Respondidos e prontos']]:[]),...(projs.length>1?projs.map(p=>['p:'+p,p]):[])];
+   if(ch.length>1)h+=`<div class="chips">${ch.map(([k,l])=>`<button class="chip ${S.chip===k?'on':''}" data-c="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
+  }
+  h+=rows(filtered());
+ }
+ $('#main').innerHTML=h;
+}
+
+function side(){
+ const i=ITENS.find(x=>x.id===S.sel),a=$('#side');
+ if(!i){a.innerHTML='<div class="empty">Selecione um item para ver a prévia.</div>';return}
+ const c=CAT[i.cat],nq=+((i.titulo.match(/(\d+) perguntas?/)||[])[1]||3);
+ let pic;
+ if(i.tipo==='print')pic=`<img src="${esc(i.arquivo)}" alt="">`;
+ else if(i.cat==='mock'&&isHtml(i.arquivo))pic=`<iframe class="mini" src="${esc(i.arquivo)}" title="Prévia" loading="lazy" tabindex="-1"></iframe>`;
+ else if(i.pend)pic=`<div class="qs">${Array.from({length:Math.min(nq,3)},(_,k)=>`<i>Pergunta ${k+1}</i>`).join('')}</div>`;
+ else if(i.cat==='prompt'||isTxt(i.arquivo))pic='<div class="doc"><i></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i></div>';
+ else pic=`<span style="transform:scale(2.6)">${ic(i.cat)}</span>`;
+ const acts=[];
+ if(i.tipo==='resposta'){acts.push(`<button class="btn pri" data-open>${ic('open')} Ler resposta</button>`,`<a class="btn" href="${esc(ISSUES[i.id].html_url)}" target="_blank" rel="noopener">Abrir no GitHub</a>`)}
+ else{
+  acts.push(`<button class="btn pri" data-open>${ic('open')} ${i.pend?'Responder':'Abrir'}</button>`);
+  if(i.tipo==='prompt'||isTxt(i.arquivo))acts.push(`<button class="btn" data-copy>${ic('copy')} Copiar</button>`);
+  if(!i.pend)acts.push(`<a class="btn" href="${esc(i.arquivo)}" download>${ic('down')} Baixar</a>`);
+  if(i.pptx)acts.push(`<a class="btn" href="${esc(i.pptx)}" download>${ic('down')} .pptx</a>`);
+  if(i.cat==='mock'&&!i.principal&&!i.asset&&!i.fixo)acts.push(`<a class="btn" href="${principalUrl(i)}" target="_blank" rel="noopener" title="Abre um pedido no GitHub; o Claude aplica e remove os outros mocks">${ic('star')} Principal</a>`);
+  if(!i.principal&&!i.fixo)acts.push(`<button class="btn del" data-del>${ic('trash')} Excluir</button>`);
+ }
+ a.innerHTML=`<div class="ph"><h3>Prévia</h3><button class="ico-btn x" id="cl" aria-label="Fechar">${ic('close')}</button></div>
+ <div class="pv" id="pv" style="--fc:var(${c.c})">${pic}</div>
+ <h4>${esc(i.titulo)}</h4>
+ <dl class="kv"><dt>Pasta</dt><dd>${c.n}</dd>${i.projeto?`<dt>Projeto</dt><dd>${esc(i.projeto)}</dd>`:''}${i.data?`<dt>Atualizado</dt><dd>${esc(fmtDT(i.data))}</dd>`:''}<dt>Status</dt><dd>${tags(i)}</dd></dl>
+ <div class="acts">${acts.join('')}</div>
+ ${i.principal||i.fixo?`<p class="note">Item ${i.principal?'principal':'fixo'}: só sai por pedido no chat.</p>`:''}`;
+ fitMini();
+}
+function fitMini(){const pv=$('#pv'),m=pv&&pv.querySelector('.mini');if(!m)return;const k=Math.min((pv.clientWidth-24)/1366,(pv.clientHeight-24)/768);m.style.transform=`translateX(-50%) scale(${k})`}
+
+// ===== Visualizador: item inteiro (mock em tamanho de dispositivo, prompt em texto, resposta, print) =====
+const principalUrl=i=>`https://github.com/${REPO}/issues/new?title=`+encodeURIComponent('Tornar principal: '+i.id)+'&body='+encodeURIComponent('Tornar o mock "'+i.titulo+'" ('+i.arquivo+') o principal e excluir os outros mocks.');
+const DEV={fill:{n:'Ajustar'},pc:{n:'PC',w:1366,h:768},tab:{n:'Tablet',w:820,h:1180},cel:{n:'Celular',w:390,h:844}};
+let DV=ls('dev')||'fill',TXT='';
+async function openViewer(i,push=true){
+ VISTOS[i.id]=i.data;ls('vistos',VISTOS);
+ if(push)history.replaceState(null,'','#'+encodeURIComponent(i.id));
+ $('#viewer').hidden=false;$('#vttl').textContent=i.titulo;$('#side').classList.remove('open');
+ const V=$('#vview'),A=$('#vacts');
+ if(i.tipo==='resposta'){
+  const x=ISSUES[i.id];A.innerHTML=`<a class="btn" href="${esc(x.html_url)}" target="_blank" rel="noopener">Abrir no GitHub</a>`;V.innerHTML='<div class="empty">Carregando…</div>';
+  const j=await fetch(x.url,{headers:{Accept:'application/vnd.github.html+json'}}).then(r=>r.json()).catch(()=>({}));
+  V.innerHTML=`<div class="resp">${j.body_html||'<i>Sem texto.</i>'}</div>`;
+ }else if(i.tipo==='print'){
+  A.innerHTML=`<a class="btn" href="${esc(i.arquivo)}" target="_blank" rel="noopener">Nova aba</a>`;V.innerHTML=`<div class="shot"><img src="${esc(i.arquivo)}" alt="${esc(i.titulo)}"></div>`;
+ }else if(i.tipo==='prompt'||isTxt(i.arquivo)){
+  A.innerHTML=`<button class="btn pri" data-copy>${ic('copy')} Copiar</button><a class="btn" href="${esc(i.arquivo)}" download>Baixar</a>`;V.innerHTML='<pre class="txt">Carregando…</pre>';
+  TXT=await fetch(i.arquivo+'?t='+Date.now()).then(r=>r.text()).catch(()=>'Não foi possível abrir o arquivo.');V.querySelector('pre').textContent=TXT;
+ }else{
+  const dev=isHtml(i.arquivo)&&!i.pend;
+  A.innerHTML=(dev?`<span class="devs" role="group" aria-label="Tamanho da tela">${Object.keys(DEV).map(k=>`<button data-dev="${k}" class="${k===DV?'on':''}">${DEV[k].n}</button>`).join('')}</span>`:'')
+   +(i.cat==='mock'&&!i.principal&&!i.asset&&!i.fixo?`<a class="btn" href="${principalUrl(i)}" target="_blank" rel="noopener">★ Tornar principal</a>`:'')
+   +`<a class="btn" href="${esc(i.arquivo)}" target="_blank" rel="noopener">Nova aba</a>`+(i.pend?'':`<a class="btn pri" href="${esc(i.arquivo)}" download>Baixar</a>`)+(i.pptx?`<a class="btn pri" href="${esc(i.pptx)}" download>.pptx</a>`:'');
+  V.innerHTML=`<div class="stage ${dev?'':'fill'}" id="stage"><div class="frame" id="frame"><iframe src="${esc(i.arquivo)}" title="${esc(i.titulo)}"></iframe></div></div>`;
+  if(dev)fit();
+ }
+ nav();main();
+}
+function closeViewer(){$('#viewer').hidden=true;$('#vview').innerHTML='';history.replaceState(null,'',location.pathname+location.search)}
+function fit(){
+ const st=$('#stage'),fr=$('#frame');if(!st||!fr)return;
+ st.classList.toggle('fill',DV==='fill');
+ if(DV==='fill'){fr.style.cssText='';return}
+ const d=DEV[DV],k=Math.min(1,(st.clientWidth-24)/d.w,(st.clientHeight-24)/d.h);
+ fr.style.cssText=`width:${d.w}px;height:${d.h}px;transform:translateX(-50%) scale(${k})`;
+}
+const ro=new ResizeObserver(()=>{fit();fitMini()});ro.observe(document.body);
+
+async function copiar(i){
+ let t=TXT;if(!$('#viewer').hidden&&t){}else t=await fetch(i.arquivo+'?t='+Date.now()).then(r=>r.text()).catch(()=>'');
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ toast('Copiado!');
+}
+// Excluir: oculta neste navegador (sem token). Os arquivos do repositório o Claude limpa quando pedido no chat.
+function excluir(i){
+ if(!confirm(`Excluir "${i.titulo}" da lista?`))return;
+ OCULT.push(i.id);ls('ocultos',OCULT);S.sel=null;render();$('#side').classList.remove('open');toast('Excluído');
+}
+function render(){nav();main();side()}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-v],[data-id],[data-c],[data-m],[data-dev],[data-open],[data-copy],[data-del],#cl,#vback,#reload');if(!t)return;
+ const cur=ITENS.find(x=>x.id===S.sel);
+ if(t.id==='cl')$('#side').classList.remove('open');
+ else if(t.id==='vback')closeViewer();
+ else if(t.id==='reload'){load();toast('Atualizado')}
+ else if(t.dataset.v){closeViewer();S.v=t.dataset.v;S.chip='todos';S.q='';render();$('#main').scrollTop=0}
+ else if(t.dataset.id){S.sel=t.dataset.id;main();side();$('#side').classList.add('open')}
+ else if(t.dataset.c){S.chip=t.dataset.c;main()}
+ else if(t.dataset.m){S.mode=t.dataset.m;ls('modo',S.mode);main()}
+ else if(t.dataset.dev){DV=t.dataset.dev;ls('dev',DV);document.querySelectorAll('[data-dev]').forEach(x=>x.classList.toggle('on',x===t));fit()}
+ else if(t.hasAttribute('data-open')&&cur)openViewer(cur);
+ else if(t.hasAttribute('data-copy')&&cur)copiar(cur);
+ else if(t.hasAttribute('data-del')&&cur)excluir(cur);
+});
+document.addEventListener('dblclick',e=>{const t=e.target.closest('[data-id]');if(t){const i=ITENS.find(x=>x.id===t.dataset.id);if(i)openViewer(i)}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;main();const q=$('#q');q.focus();try{q.setSelectionRange(p,p)}catch(x){}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#viewer').hidden)closeViewer()});
+window.addEventListener('hashchange',()=>{const it=ITENS.find(i=>i.id===decodeURIComponent(location.hash.slice(1)));if(it){S.sel=it.id;side();openViewer(it,false)}});
 load();
+}
 </script>
 </body>
 </html>
