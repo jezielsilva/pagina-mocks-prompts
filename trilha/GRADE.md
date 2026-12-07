@@ -1,7 +1,7 @@
 # Trilha de Engenharia de Software — grade (aprovada em 07/12/2026)
 
 Objetivo: saber construir uma aplicação de ponta a ponta — pensada, arquitetada e embasada — não só codificar.
-Rotina: seg–sex às 22h (aula de ~30 min no portal). Ordem: do módulo 0 ao 18, sem pular.
+Rotina: seg–sex às 11h (aula de ~30 min no portal). Ordem: do módulo 0 ao 18, sem pular.
 Cada aula = 1 conceito. Exemplos sempre do dia a dia (escritório de advocacia: clientes, documentos, chat, prazos, timesheet).
 
 ## Módulo 0 — Base da web

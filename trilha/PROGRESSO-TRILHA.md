@@ -1,11 +1,11 @@
 # Progresso da trilha — Jeziel
 
-> Atualizado pela rotina noturna (seg–sex, 22h). Grade: trilha/GRADE.md. Início: 07/12/2026.
+> Atualizado pela rotina da trilha (seg–sex, 11h; até 07/12 era 22h). Grade: trilha/GRADE.md. Início: 07/12/2026.
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
 - Próxima aula: Módulo 0, aula 2 ("Cliente × servidor; front × back; o que é uma API").
-- 07/12 (tarde): a aula 1 foi feita fora do horário, a pedido dele (~15 min, sem revisão), com id `2026-12-07-tarde` (arquivo trilha/2026-12-07-tarde.json; Issue "Trilha 2026-12-07-tarde — respostas"). A rotina das 22h de 07/12 corrige essa Issue se já tiver chegado e gera a aula 2 normalmente em trilha/2026-12-07.json; a revisão espaçada da aula 2 é sobre a aula 1.
+- 07/12 (tarde): a aula 1 foi feita fora do horário, a pedido dele (~15 min, sem revisão), com id `2026-12-07-tarde` (arquivo trilha/2026-12-07-tarde.json; Issue "Trilha 2026-12-07-tarde — respostas"). A rotina de 08/12 às 11h corrige essa Issue se já tiver chegado e gera a aula 2 normalmente em trilha/2026-12-08.json (a das 22h de 07/12 foi cancelada a pedido dele); a revisão espaçada da aula 2 é sobre a aula 1.
 
 ## FORMATO DA AULA (obrigatório para a rotina)
 - ~30 min: AULA (~15 min) + 3 PERGUNTAS em degrau (~12 min) + 1 REVISÃO espaçada (~3 min).

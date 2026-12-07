@@ -233,7 +233,7 @@ function nav(){
  +`<div class="nv-sep">Trabalho</div>`+it('mock','Mocks',cnt('mock'))+it('prompt','Prompts',cnt('prompt'))+it('resposta','Respostas',cnt('resposta'))+it('print','Prints',cnt('print'))
  +`<div class="nv-sep">Estudo</div>`+it('treino','Treino de código',cnt('treino'))+it('trilha','Trilha dev completo',cnt('trilha'))
  +`<div class="nv-sep">Sempre aqui</div>`+it('fixo','Fixos')
- +(prox?`<button class="navfoot" data-v="trilha"><p>Trilha · seg a sex às 22h</p><strong>Módulo ${TRILHA.m} · ${esc(prox.aulas[TRILHA.a-1]||prox.nome)}</strong></button>`:'');
+ +(prox?`<button class="navfoot" data-v="trilha"><p>Trilha · seg a sex às 11h</p><strong>Módulo ${TRILHA.m} · ${esc(prox.aulas[TRILHA.a-1]||prox.nome)}</strong></button>`:'');
 }
 
 function tags(i){
@@ -271,7 +271,7 @@ function main(){
   let tw='<div class="w" style="--fc:var(--c-trilha)"><h3>Trilha dev completo</h3><p class="s">Carregando…</p></div>';
   if(TRILHA){const m=TRILHA.mods[TRILHA.m]||TRILHA.mods[0],nx=[];let mi=TRILHA.m,ai=TRILHA.a-1;const ds=['Próxima','Depois','Em seguida'];
    while(nx.length<3&&TRILHA.mods[mi]){if(TRILHA.mods[mi].aulas[ai]){nx.push(TRILHA.mods[mi].aulas[ai]);ai++}else{mi++;ai=0}}
-   tw=`<div class="w" style="--fc:var(--c-trilha)"><h3>Trilha dev completo</h3><p class="s">Módulo ${TRILHA.m} de ${TRILHA.mods.length-1} · ${esc(m.nome)}</p><div class="segs">${TRILHA.mods.map((_,k)=>`<i class="${k<TRILHA.m?'d':k===TRILHA.m?'now':''}"></i>`).join('')}</div><p class="s">Aula ${TRILHA.a} de ${m.aulas.length} · seg a sex às 22h</p><div class="bars">${nx.map((t,k)=>`<div class="bar" style="grid-template-columns:72px 1fr"><em>${ds[k]}</em><b>${esc(t)}</b></div>`).join('')}</div></div>`}
+   tw=`<div class="w" style="--fc:var(--c-trilha)"><h3>Trilha dev completo</h3><p class="s">Módulo ${TRILHA.m} de ${TRILHA.mods.length-1} · ${esc(m.nome)}</p><div class="segs">${TRILHA.mods.map((_,k)=>`<i class="${k<TRILHA.m?'d':k===TRILHA.m?'now':''}"></i>`).join('')}</div><p class="s">Aula ${TRILHA.a} de ${m.aulas.length} · seg a sex às 11h</p><div class="bars">${nx.map((t,k)=>`<div class="bar" style="grid-template-columns:72px 1fr"><em>${ds[k]}</em><b>${esc(t)}</b></div>`).join('')}</div></div>`}
   const tn=NIVEIS.length?`<div class="bars">${NIVEIS.slice(0,5).map(([n,v])=>`<div class="bar"><b>${esc(n)}</b><span><i style="width:${v/3*100}%"></i></span><em>${v}/3</em></div>`).join('')}</div>`:'<p class="s">Carregando…</p>';
   h+=`<div class="widgets">
    <div class="w hero"><h3>Para responder</h3><p class="s">${det}</p><div class="big">${P.length} ${P.length===1?'item':'itens'}</div>${P.length?'<button data-v="resp">Responder agora</button>':''}</div>
