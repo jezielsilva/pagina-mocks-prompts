@@ -1,0 +1,48 @@
+# Progresso da trilha — Jeziel
+
+> Atualizado pela rotina noturna (seg–sex, 22h). Grade: trilha/GRADE.md. Início: 07/12/2026.
+> Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
+
+## Posição atual
+- Próxima aula: Módulo 0, aula 1 ("O caminho de um clique").
+
+## FORMATO DA AULA (obrigatório para a rotina)
+- ~30 min: AULA (~15 min) + 3 PERGUNTAS em degrau (~12 min) + 1 REVISÃO espaçada (~3 min).
+- 1 conceito por noite (a aula da vez na GRADE). Sem código, ou com o mínimo; foco em entender e decidir.
+- Aula: o que é · por que existe (o problema que resolve) · analogia do dia a dia · exemplo no contexto dele (escritório de advocacia: clientes, documentos, chat, prazos, timesheet) · erro/confusão mais comum · "em uma frase". Linguagem simples, objetiva, didática (mesmo estilo do treino de código). Termos técnicos sempre com a tradução em português na 1ª vez.
+- Perguntas: q1 reconhecer (escolha com opções), q2 aplicar num caso concreto do dia a dia dele, q3 "explique para um estagiário" (3 linhas com as próprias palavras) ou decidir/justificar uma escolha. Cada pergunta com UMA tarefa, campo "dica" (1–2 frases) e formato de resposta com exemplo preenchido.
+- Revisão espaçada: 1 pergunta curta de uma aula de 1 a 3 semanas atrás (só depois da 5ª aula; antes disso, da aula anterior).
+- Sextas: a q2/q3 vira ESTUDO DE CASO juntando as aulas da semana.
+- Fim de módulo (aula "Estudo de caso + entrega"): pedir um mini-documento (até 1 página, texto livre) e corrigir como um arquiteto revisaria.
+- Conceito antes da forma: explicação certa com as próprias palavras = acerto. Nunca penalizar vocabulário técnico faltando; mostrar o termo certo no feedback.
+- Avançar: 1 aula nova por noite. Se ele errar o conceito central da aula anterior, a próxima noite começa com 5 min de reforço dela (no feedback) e repete o conceito na revisão; só repete a aula inteira se errar 2 noites seguidas.
+- Sem resposta: não penalizar; seguir para a próxima aula normalmente (a anterior fica no portal até ser respondida); se acumular 3 aulas sem resposta, a noite seguinte é uma REVISÃO leve (~15 min) das 3, sem conteúdo novo.
+
+## Andamento por módulo
+| Módulo | Status | Observação |
+|---|---|---|
+| 0 Base da web | a iniciar | |
+| 1 Requisitos | — | |
+| 2 Processo e ágil | — | |
+| 3 Modelagem do domínio | — | |
+| 4 Banco de dados | — | |
+| 5 Design de software | — | |
+| 6 Arquitetura | — | |
+| 7 Distribuídos e resiliência | — | |
+| 8 Segurança de aplicações | — | |
+| 9 LGPD e privacidade | — | |
+| 10 Qualidade | — | |
+| 11 Entrega e operação | — | |
+| 12 Performance e custo | — | |
+| 13 Legado e refatoração | — | |
+| 14 UX e acessibilidade | — | |
+| 15 IA aplicada | — | |
+| 16 Habilidades de sênior | — | |
+| 17 Projeto de sistemas | — | |
+| 18 Hacking ético (+ redes) | — | |
+
+## Histórico de aulas
+| Data | Aula | Acertos | Observações |
+|---|---|---|---|
+
+## Pontos para reforçar (usar no feedback e na revisão)

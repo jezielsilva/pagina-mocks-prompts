@@ -2,6 +2,15 @@
   "atualizado": "2026-12-07",
   "itens": [
     {
+      "id": "trilha-grade",
+      "tipo": "artefato",
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Trilha de Engenharia de Software — grade (19 módulos)",
+      "data": "2026-12-07T19:00:00-03:00",
+      "arquivo": "trilha/GRADE.md"
+    },
+    {
       "id": "treino-2026-12-07",
       "tipo": "artefato",
       "treino": true,
