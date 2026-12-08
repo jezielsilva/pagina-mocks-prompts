@@ -1,0 +1,54 @@
+{
+ "data": "2026-12-08",
+ "dataExibicao": "terça, 08/12",
+ "titulo": "Cliente × servidor, front × back e o que é uma API",
+ "modulo": "Módulo 0 — Base da web · aula 2 de 9",
+ "intro": "Quem faz o quê na viagem do clique, e o 'contrato' entre a tela e o servidor. Sem código.",
+ "minutos": 30,
+ "feedbackAnterior": "<p><b>Aula 1 — O caminho de um clique</b> (já corrigida no chat, nota ≈2,6/3). Resumo em 3 linhas:</p>\n<ul>\n<li>✅ <b>Parabéns:</b> a ordem tela → servidor → banco estava certa, e \"o servidor controla quem pede e se pode\" é <i>exatamente</i> o motivo de a tela não falar direto com o banco. Bônus: se a tela falasse com o banco, a senha do banco ficaria no navegador, visível para qualquer um (F12).</li>\n<li>⚠️ <b>\"Consulta não mapeada\"</b>: a ideia está certa; o nome técnico é <b>índice</b> (<i>index</i>, um \"sumário\" que o banco usa para achar rápido). Vamos ver a fundo no Módulo 4.</li>\n<li>❌ <b>Tipagem não deixa nada lento</b>: TypeScript/C# ajudam a achar erro <i>antes</i> de rodar. As paradas que faltaram na lista de suspeitos foram a <b>rede</b> (pedido/resposta grande demais) e o <b>servidor</b> (processamento pesado). A revisão de hoje (pergunta 4) é sobre isso.</li>\n</ul>",
+ "aula": "<h3>O que é</h3>\n<p>Ontem você viu a <b>viagem</b> de um clique. Hoje a pergunta é: <b>quem faz o quê</b> nessa viagem, e <b>qual é o \"contrato\"</b> entre eles. São três ideias que andam juntas:</p>\n<ul>\n<li><b>Cliente × servidor</b> (<i>client × server</i>): é sobre <b>papel</b>, não sobre máquina. <b>Cliente</b> é quem <b>pede</b>; <b>servidor</b> é quem <b>atende</b>. O navegador é cliente do seu .NET; e o seu .NET vira <i>cliente</i> do MongoDB quando faz uma consulta, ou de um serviço de e-mail quando manda uma notificação.</li>\n<li><b>Front × back</b> (<i>front-end × back-end</i>, \"frente\" e \"fundo\"): é sobre <b>onde o código roda e de quem é a responsabilidade</b>. Front roda no computador do usuário (Angular no navegador) e cuida de <b>mostrar e coletar</b>. Back roda no servidor da empresa (.NET) e cuida de <b>decidir e guardar</b>.</li>\n<li><b>API</b> (<i>Application Programming Interface</i>, \"interface de programação de aplicação\"): é o <b>contrato</b> que o back oferece: \"estes são os pedidos que eu aceito, neste formato, e é isto que eu devolvo\". Quem consome a API não precisa saber como o back funciona por dentro.</li>\n</ul>\n\n<h3>Por que existe (o problema que resolve)</h3>\n<p>Antigamente muito sistema era um programa só, instalado em cada computador, falando direto com o banco. Problemas: atualizar exigia reinstalar em todo mundo; a senha do banco ficava em cada máquina; e não dava para ter um app de celular reaproveitando a mesma regra. Separar em <b>cliente/servidor</b> com uma <b>API no meio</b> resolve isso:</p>\n<ul>\n<li><b>Segurança:</b> a regra e o banco ficam num lugar que você controla (o servidor). O navegador do usuário é \"território inimigo\": qualquer um aperta F12 e muda o que quiser.</li>\n<li><b>Reuso:</b> a mesma API atende a tela web, um app de celular, uma integração com outro sistema.</li>\n<li><b>Evolução independente:</b> dá para trocar o Angular por outra tecnologia sem mexer no back, desde que o <b>contrato</b> (a API) continue igual.</li>\n</ul>\n\n<h3>Analogia: o balcão do cartório</h3>\n<table>\n<tr><th>Cartório</th><th>Sistema</th></tr>\n<tr><td>Você, no balcão</td><td><b>Cliente</b> (navegador / Angular)</td></tr>\n<tr><td>A <b>lista de serviços</b> pendurada no balcão: \"Reconhecer firma — traga RG e o documento — sai em 10 min\"</td><td><b>API</b>: o que dá para pedir, o que precisa mandar, o que volta</td></tr>\n<tr><td>O formulário que você preenche</td><td>O <b>pedido</b> (<i>request</i>) no formato combinado (JSON)</td></tr>\n<tr><td>Os funcionários lá dentro, os livros, o arquivo</td><td><b>Servidor</b> (.NET) e <b>banco</b> (Mongo)</td></tr>\n<tr><td>A regra \"só reconhece firma se a assinatura bater com a ficha\"</td><td><b>Regra de negócio</b>: mora lá dentro (no back)</td></tr>\n</table>\n<p>Você não entra no arquivo do cartório nem decide se a firma é válida. Você só usa o balcão, do jeito que a lista manda. E se o cartório trocar todos os funcionários, você nem percebe — a lista de serviços (o contrato) continua igual.</p>\n\n<h3>Exemplo no seu dia a dia: lançar horas no timesheet</h3>\n<pre>FRONT (Angular, no navegador)          | BACK (.NET, no servidor)\n---------------------------------------|----------------------------------------\nMostra o formulário de lançamento      | Confere quem é o usuário (está logado?)\nValida o básico p/ ajudar o usuário:   | Confere se ele pode lançar nesse cliente/caso\n  \"campo obrigatório\", \"formato hora\"  | Aplica a REGRA: não pode passar de 24h no dia,\nEnvia o pedido:                        |   não pode lançar em mês já fechado\n  POST /api/lancamentos   (exemplo)    | Grava no banco\n  { \"caso\": \"...\", \"horas\": 2.5 }      | Devolve: 201 (criado) + o lançamento salvo\nMostra \"Lançamento salvo\" ou o erro    |</pre>\n<p>A linha do meio é a <b>API</b>: o endereço (<code>POST /api/lancamentos</code>), o formato do pedido e o formato da resposta. Repare que a validação \"campo obrigatório\" aparece no front <b>só por conforto</b> (o usuário vê o erro na hora), mas a <b>regra de verdade</b> está no back — e o back <b>valida de novo</b>, porque o front pode ser burlado.</p>\n\n<h3>Erro/confusão mais comum</h3>\n<ul>\n<li><b>Achar que \"servidor\" é uma máquina e \"cliente\" é uma pessoa.</b> São papéis: o mesmo programa pode ser servidor para a tela e cliente para o banco.</li>\n<li><b>Colocar regra de negócio no front</b> (\"o botão Excluir só aparece para sócio, então está protegido\"). Esconder botão é <b>UX</b>; proteger é o back recusar o pedido. Qualquer um pode chamar a API direto, sem a tela.</li>\n<li><b>Achar que API é só \"o endpoint\"</b>. API é o contrato inteiro: endereços, formatos, erros possíveis, quem pode chamar.</li>\n</ul>\n\n<h3>Em uma frase</h3>\n<p><b>O front mostra e pede, o back decide e guarda, e a API é o contrato do balcão entre os dois — por isso a regra mora no back, onde ninguém de fora consegue mexer.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Cliente × servidor",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Quando o back-end .NET do sistema consulta o MongoDB para buscar os prazos de um caso, qual é o papel do .NET NESSE momento? Formato: letra + 1 frase. Ex.: 'X — porque quem atende é ...'.",
+   "opcoes": [
+    "Servidor, porque ele roda numa máquina de servidor",
+    "Cliente, porque nesse momento é ele quem está pedindo algo ao banco",
+    "Front-end, porque ele monta os dados que vão para a tela",
+    "Nenhum: cliente/servidor só existe entre navegador e back"
+   ],
+   "dica": "Lembre: cliente e servidor são PAPÉIS (quem pede × quem atende), não tipos de máquina.",
+   "gabarito": "B",
+   "explicacao": "Cliente é quem pede, servidor é quem atende. Para o navegador o .NET é servidor; mas quando ele consulta o Mongo, é ele quem pede — então é cliente do banco. A opção A confunde papel com máquina."
+  },
+  {
+   "id": "q2",
+   "tema": "Front × back",
+   "tipo": "Aplicar",
+   "enunciado": "Requisito novo: 'Documento com status ASSINADO não pode ser editado nem excluído.' Diga o que fica no FRONT e o que fica no BACK para atender isso, e por quê (1 frase de porquê). Formato: 'FRONT: ... | BACK: ... | Porquê: ...'. Ex. (outro caso): 'FRONT: mostra máscara de CPF | BACK: valida o CPF e recusa se inválido | Porquê: a tela pode ser burlada.'",
+   "dica": "Pense: o que é só conforto/visual para o usuário, e o que precisa ser garantido mesmo que alguém chame a API sem usar a tela?",
+   "gabarito": "FRONT: esconder/desabilitar os botões Editar e Excluir quando o status é ASSINADO e mostrar um aviso (só UX, informação que vem do back). BACK: no serviço de edição e de exclusão, conferir o status e recusar o pedido (ex.: 409/422 com mensagem) se estiver ASSINADO. Porquê: o front pode ser burlado (F12, Postman, chamada direta à API); só o back garante a regra.",
+   "explicacao": "Acerto = regra (a recusa) no back + front só visual. Bônus se citar que o back também deve recusar na exclusão e que o front deve receber do back a informação de 'pode editar' em vez de calcular sozinho."
+  },
+  {
+   "id": "q3",
+   "tema": "API",
+   "tipo": "Explique para um estagiário",
+   "enunciado": "Um estagiário pergunta: 'Se o Angular e o .NET são do mesmo time, por que precisa de API? Não dava pra tela ler o banco direto?' Responda em até 3 linhas, com suas palavras, citando pelo menos 2 motivos. Formato: 'Motivo 1: ... Motivo 2: ...'. Ex. (outro tema): 'Motivo 1: o cofre fica no banco, não na casa do cliente. Motivo 2: ...'",
+   "dica": "Use a analogia do balcão do cartório. Pense em segurança, reuso (outros 'clientes') e trocar uma parte sem quebrar a outra.",
+   "gabarito": "Motivos válidos (2 bastam): (1) segurança — a senha do banco e a regra ficariam no navegador, que qualquer um manipula; com a API o back decide quem pode o quê; (2) reuso — a mesma API serve tela web, app, integrações; (3) evolução independente — dá para mudar o front ou o banco sem quebrar o outro lado, se o contrato continuar igual; (4) controle centralizado de regra/log/auditoria.",
+   "explicacao": "Conceito central: API = contrato + porteiro. Aceitar explicação com as próprias palavras; mostrar no feedback os termos 'contrato' e 'desacoplamento' (separar as partes para uma mudar sem quebrar a outra)."
+  },
+  {
+   "id": "q4",
+   "tema": "Revisão",
+   "tipo": "Revisão espaçada (aula 1)",
+   "enunciado": "Cite as 5 paradas do caminho de um clique e, para UMA delas, diga uma causa possível de lentidão. Formato: '1) ... 2) ... 3) ... 4) ... 5) ... | Lentidão em X: ...'. Ex. de causa: 'Lentidão no banco: consulta sem índice.'",
+   "dica": "Ida e volta: começa na tela e termina na tela. Ontem faltaram duas paradas na lista de suspeitos.",
+   "gabarito": "1) Navegador/tela (front) → 2) Rede (internet, ida) → 3) Servidor (back) → 4) Banco → 5) volta pela rede até a tela. Causas: tela — renderizar lista enorme; rede — resposta grande demais / muitos pedidos; servidor — processamento pesado ou chamadas em série; banco — consulta sem índice.",
+   "explicacao": "Aceitar nomes equivalentes (front, internet, back/API, banco, resposta). O importante é incluir REDE e SERVIDOR como paradas próprias, que faltaram na aula 1."
+  }
+ ]
+}
