@@ -1,0 +1,46 @@
+{
+  "data": "2026-12-09",
+  "dataExibicao": "quarta, 09/12",
+  "intro": "Quarta (~10 min, 3 perguntas). Conceito do dia: ler o nome do bool em voz alta para decidir se a guard clause precisa de ! ou não. O que muda em relação a ontem: código novo (prazos e chat) e o Any aparece com uma lista que TEM itens, mas nenhum atende. Se travar, abra a dica de cada pergunta — explicar com suas palavras vale.",
+  "minutos": 10,
+  "feedbackAnterior": "<p><b>Correção de 08/12 (resumo):</b></p>\n<ul>\n<li>✅ <b>Any = bool — entendido!</b> Na q1 você disse \"Any sempre retorna bool → false\" e na q2 \"nunca vai ser null porque Any retorna bool\". É exatamente o porquê. Lista vazia = <code>false</code>.</li>\n<li>⚠️ <b>q2 (timesheet):</b> como o valor é <code>false</code>, a conta <code>false == null</code> nunca é verdade → a guard clause <b>não barra</b> e o dia fecha sem lançamento. A linha certa é <code>if (!temLancamentoHoje) return Resultado.Falha(\"Nenhum lançamento hoje\");</code></li>\n<li>❌ <b>q3 (arquivar pasta):</b> você escreveu <code>temDocumentoSemAssinatura == false</code>. Leia o nome em voz alta: \"<i>tem documento sem assinatura?</i>\" — se <b>SIM</b>, barra. Então é só <code>if (temDocumentoSemAssinatura)</code>, sem <code>!</code> e sem <code>== false</code>. Com <code>== false</code> a pasta toda assinada seria barrada e a com pendência seria arquivada (o contrário do pedido).</li>\n<li>💡 <b>Regra prática:</b> o <code>!</code> só entra quando o nome é a pergunta do <b>caminho feliz</b> (<code>temLancamento</code>, <code>estaAssinado</code>). É a aula de hoje.</li>\n</ul>",
+  "aula": "<p><b>Aula do dia: leia o nome do bool em voz alta antes de pôr <code>!</code>.</b></p>\n<p>O que muda em relação a ontem: ontem o foco era o <b>tipo</b> do Any (true/false). Hoje o foco é a <b>guard clause com bool</b>: quando precisa de <code>!</code> e quando não precisa. Código novo, em prazos e no chat.</p>\n<p>Todo bool tem nome de <b>pergunta</b>. E só existem 2 tipos de pergunta:</p>\n<table><tr><th>tipo de nome</th><th>exemplos</th><th>quando barra?</th><th>guard clause</th></tr>\n<tr><td>pergunta do <b>ERRO</b></td><td><code>temDocumentoSemAssinatura</code>, <code>prazoEstaVencido</code>, <code>mensagemEstaVazia</code></td><td>quando a resposta é SIM</td><td><code>if (prazoEstaVencido) return ...</code></td></tr>\n<tr><td>pergunta do <b>CAMINHO FELIZ</b></td><td><code>temLancamentoHoje</code>, <code>estaAssinado</code>, <code>conversaEstaAberta</code></td><td>quando a resposta é NÃO</td><td><code>if (!conversaEstaAberta) return ...</code></td></tr></table>\n<p><b>Analogia:</b> o porteiro do prédio. Se a pergunta dele é \"<i>está SEM crachá?</i>\" → barra quem responde <b>sim</b>. Se a pergunta é \"<i>TEM crachá?</i>\" → barra quem responde <b>não</b>. A regra é a mesma (sem crachá não entra); o que muda é como a pergunta foi escrita.</p>\n<p><b>Exemplo mínimo:</b></p>\n<pre>bool temCracha = visitante.Cracha != null;   // pergunta do caminho feliz\nbool estaSemCracha = visitante.Cracha == null; // pergunta do erro\n\nif (!temCracha)        // lê-se: \"se NÃO tem crachá\"  → barra\n    return Resultado.Falha(\"Sem crachá\");\n\nif (estaSemCracha)     // lê-se: \"se está sem crachá\" → barra\n    return Resultado.Falha(\"Sem crachá\");</pre>\n<p>As duas linhas fazem a <b>mesma coisa</b>. Repare que nenhuma usa <code>== true</code> ou <code>== false</code>: o nome já é a pergunta, então basta ler.</p>\n<p><b>O passo a passo (3 segundos):</b> (1) leia o nome em voz alta como pergunta; (2) pergunte-se: \"a resposta que me faz barrar é SIM ou NÃO?\"; (3) SIM → sem <code>!</code>; NÃO → com <code>!</code>.</p>\n<p><b>Erro mais comum:</b> colocar <code>!</code> (ou <code>== false</code>) por reflexo, só porque \"guard clause costuma ter !\". Foi o que aconteceu ontem na q3: o nome já era a pergunta do erro, e o <code>== false</code> inverteu a regra inteira.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "LINQ básico: Any = bool (2º dia)",
+      "tipo": "escolha",
+      "enunciado": "Na tela de prazos, o sistema verifica se o processo tem algum prazo vencendo hoje. O processo tem 2 prazos cadastrados: um vence em 15/12 e outro em 20/12 (nenhum é hoje, 09/12). Qual o valor de 'temPrazoVencendoHoje'? Escolha UMA opção e diga o porquê em 1 frase. Formato: Letra = __ · porquê: ______",
+      "codigo": "// processo.Prazos: [ { DataFinal = 15/12 }, { DataFinal = 20/12 } ]\nDateTime hoje = DateTime.Today; // 09/12\nbool temPrazoVencendoHoje = processo.Prazos.Any(p => p.DataFinal.Date == hoje);",
+      "opcoes": [
+        "true",
+        "false",
+        "[] (lista vazia)",
+        "null"
+      ],
+      "dica": "Diferente de ontem, a lista NÃO está vazia: tem 2 prazos. Mas algum deles é hoje? Lembre que a resposta é sempre sim ou não.",
+      "gabarito": "B) false — Any devolve bool; existem prazos, mas nenhum atende à condição (nenhum é hoje) → 'não tem' = false.",
+      "explicacao": "2º dia do Any = bool em contexto novo (prazos) e caso novo (lista com itens, nenhum atende). Any responde 'existe algum que atende?'; nenhum atende → false. [] seria o Where; null seria o FirstOrDefault. B com porquê ligado a bool / 'nenhum é hoje' = 2º acerto seguido → Any = bool FECHADO (LINQ básico sobe para 2)."
+    },
+    {
+      "id": "q2",
+      "tema": "Guard clause com bool: precisa de ! ou não?",
+      "tipo": "Classificar",
+      "enunciado": "No chat, antes de enviar uma mensagem, o método tem 4 guard clauses. Cada uma deve BARRAR o envio quando há problema. Para cada variável, diga se a guard clause precisa de ! ou NÃO precisa. O 1º caso já está preenchido. Formato: 1) conversaEstaAberta → precisa de ! (barra quando a resposta é NÃO) · 2) temAnexoAcimaDoLimite → ____ · 3) usuarioEhParticipante → ____ · 4) mensagemEstaVazia → ____",
+      "codigo": "bool conversaEstaAberta    = conversa.Status == \"ABERTA\";\nbool temAnexoAcimaDoLimite = mensagem.Anexos.Any(a => a.TamanhoBytes > TamanhoMaximoBytes);\nbool usuarioEhParticipante = conversa.Participantes.Any(p => p.UsuarioId == usuarioId);\nbool mensagemEstaVazia     = string.IsNullOrWhiteSpace(mensagem.Texto);\n\n// if (__ conversaEstaAberta)    return Resultado.Falha(\"Conversa encerrada\");\n// if (__ temAnexoAcimaDoLimite) return Resultado.Falha(\"Anexo maior que 25 MB\");\n// if (__ usuarioEhParticipante) return Resultado.Falha(\"Você não participa desta conversa\");\n// if (__ mensagemEstaVazia)     return Resultado.Falha(\"Mensagem vazia\");",
+      "dica": "Leia cada nome como pergunta ('tem anexo acima do limite?') e pergunte-se: barro quando a resposta é SIM ou quando é NÃO? SIM → sem !; NÃO → com !.",
+      "gabarito": "1) conversaEstaAberta → precisa de ! · 2) temAnexoAcimaDoLimite → NÃO precisa (barra no SIM) · 3) usuarioEhParticipante → precisa de ! (barra no NÃO) · 4) mensagemEstaVazia → NÃO precisa (barra no SIM).",
+      "explicacao": "2 e 4 são perguntas do ERRO → if (variavel). 3 é pergunta do CAMINHO FELIZ → if (!usuarioEhParticipante). Testa o reflexo de ontem (q3: == false numa pergunta do erro). Acerto do conceito = 2, 3 e 4 certos; explicar com 'barra quando é sim/não' também vale. Nenhum caso usa == true/false."
+    },
+    {
+      "id": "q3",
+      "tema": "Any + guard clause (escrita curta)",
+      "tipo": "Completar a lacuna",
+      "enunciado": "Um prazo só pode ser marcado como cumprido se tiver pelo menos 1 documento protocolado. Complete SÓ a condição da guard clause (1 lacuna). Formato: if (________) — (Se não lembrar como escreve, explique com suas palavras o que a condição pergunta e quando ela barra — vale nota.)",
+      "codigo": "public async Task<Resultado> MarcarPrazoCumprido(Prazo prazo)\n{\n    bool temDocumentoProtocolado = prazo.Documentos.Any(d => d.Protocolado);\n\n    if (________)\n        return Resultado.Falha(\"Protocole ao menos 1 documento antes de cumprir o prazo\");\n\n    await _prazos.UpdateOneAsync(\n        p => p.Id == prazo.Id,\n        Builders<Prazo>.Update.Set(p => p.Cumprido, true));\n    return Resultado.Ok(\"Prazo cumprido\");\n}",
+      "dica": "Leia em voz alta: 'tem documento protocolado?'. Você barra quando a resposta é SIM ou NÃO? Use o passo a passo da aula.",
+      "gabarito": "if (!temDocumentoProtocolado)",
+      "explicacao": "Agora o nome é a pergunta do CAMINHO FELIZ ('tem protocolado?') e a gente barra quando é NÃO → precisa de !. É o oposto de ontem (q3 sem !), de propósito: ele tem que decidir pelo nome, não pelo reflexo. Explicação certa ('se NÃO tiver nenhum protocolado, retorna falha') = acerto do conceito; escrita registrada à parte. == false funciona, mas não é o estilo combinado (mostrar a forma com ! no feedback)."
+    }
+  ]
+}

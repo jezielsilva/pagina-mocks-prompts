@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-08T15:00:00-03:00",
+  "atualizado": "2026-12-09T09:30:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -71,6 +71,16 @@
       "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
       "data": "2026-11-30T15:32:00-03:00",
       "arquivo": "perfil/PERFIL-DE-CODIGO.md"
+    },
+    {
+      "id": "treino-2026-12-09",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de quarta, 09/12 — 3 perguntas",
+      "data": "2026-12-09T09:30:00-03:00",
+      "arquivo": "treino/index.html?d=2026-12-09"
     }
   ]
 }
