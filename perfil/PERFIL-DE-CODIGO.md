@@ -72,7 +72,7 @@
       .Sum(p => p.Valor);
   ```
 - Um operador por linha quando encadear.
-- `Any` (TS: `some`): guardar em variável com nome de pergunta (`temProcuracao`, `existeConversa`), sem comentário sobre o retorno — liberado em 08/12/2026: explicou sozinho que Any devolve bool (lista vazia = false, nunca null).
+- `Any` (TS: `some`): guardar em variável com nome de pergunta (`temProcuracao`, `existeConversa`), sem comentário sobre o retorno — liberado em 08/12/2026 e confirmado em 09/12/2026 (2 seguidos): explicou sozinho que Any devolve bool (lista vazia ou nenhum que atende = false, nunca null).
 - Guard clause com variável bool (08/12/2026): usar a variável direto quando o nome já é a pergunta do ERRO (`if (temDocumentoSemAssinatura) return ...`); `!` só quando o nome é a pergunta do caminho feliz (`if (!temLancamentoHoje) return ...`), com comentário de 1 linha `// barra quando NÃO tem ...`; nunca `== true` / `== false` com bool.
 - Avançado (`GroupBy`, `SelectMany`, `ToDictionary`, `Aggregate`, `Join`, consultas aninhadas): permitido quando for mais rápido/eficiente, COM explicação (regra 0).
 - Evitar encadeamentos longos (> 4 operações): quebrar em variáveis intermediárias com nome.
@@ -141,6 +141,8 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 
 | Data | Recurso | Antes | Agora | Evidência |
 |---|---|---|---|---|
+| 09/12/2026 | `Any` / `some` | Liberado sem explicação (1º acerto) | Mantém — FECHADO (2 seguidos) | 09/12 q1: 'não tem nenhum prazo vencendo hoje, ou seja false' (lista com itens, nenhum atende) |
+| 09/12/2026 | Guard clause com variável bool | `!` com comentário de 1 linha | Mantém (sem mudança) | 09/12 q3 escreveu `!temDocumentoProtocolado` ✓; q2 tirou o ! de `usuarioEhParticipante` ✗ |
 | 08/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false, nunca null) | Liberado sem explicação (só nome de pergunta) | 08/12 q1 'Any sempre retorna bool → false' e q2 'nunca vai ser null porque Any retorna bool' |
 | 08/12/2026 | Guard clause com variável bool | Escreve sozinho (`bool`→`!bool`) | Variável direto quando já é a pergunta do erro; `!` com comentário de 1 linha; nunca `== false` | 08/12 q3: escreveu `temDocumentoSemAssinatura == false` (inverteu sem precisar → barraria a pasta toda assinada) |
 | 07/12/2026 | `??` com `""`/espaços | Voltou 1 degrau (comentário dizia que `""` passa) | Domina de novo: comentário de 1 linha normal | 03/12 q3 `"   "` ✓ e 07/12 q1 `""` ✓ (2 seguidos) |
