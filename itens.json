@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T09:30:00-03:00",
+  "atualizado": "2026-12-09T10:55:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -81,6 +81,16 @@
       "titulo": "Treino de quarta, 09/12 — 3 perguntas",
       "data": "2026-12-09T09:30:00-03:00",
       "arquivo": "treino/index.html?d=2026-12-09"
+    },
+    {
+      "id": "trilha-2026-12-09",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aula de quarta, 09/12 — HTTP: os métodos GET, POST, PUT, PATCH e DELETE",
+      "data": "2026-12-09T10:55:00-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-09"
     }
   ]
 }

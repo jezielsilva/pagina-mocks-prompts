@@ -4,8 +4,9 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próxima aula: Módulo 0, aula 3 ("HTTP: métodos (GET, POST, PUT, PATCH, DELETE) e o que cada um significa").
-- 08/12: aula 2 respondida e corrigida no chat (Issue #65). Conceito central NÃO fechou (q1: cliente/servidor como MÁQUINA, não como PAPEL) → aula 3 começa com 5 min de reforço (no feedbackAnterior) e a revisão espaçada da aula 3 é: 'quando o .NET consulta o Mongo, ele é cliente ou servidor? por quê?' (outro exemplo: o .NET chamando a API de assinatura digital).
+- Próxima aula: Módulo 0, aula 4 ("Status HTTP (2xx, 3xx, 4xx, 5xx) e quando usar cada um").
+- 09/12: aula 3 (Métodos HTTP) publicada, aguardando resposta. Já trouxe no feedbackAnterior o reforço de 5 min da aula 2 (papel cliente × servidor) e a q4 repete o conceito (.NET chamando a API de assinatura digital). Ao corrigir: se a q4 errar de novo o papel cliente/servidor (2ª noite seguida), repetir a aula 2 inteira antes da aula 4.
+- Revisão espaçada sugerida para a aula 4: GET é 'seguro' e POST não é idempotente (ex.: duplo clique em 'Lançar horas').
 
 ## FORMATO DA AULA (obrigatório para a rotina)
 - ~30 min: AULA (~15 min) + 3 PERGUNTAS em degrau (~12 min) + 1 REVISÃO espaçada (~3 min).
@@ -22,7 +23,7 @@
 ## Andamento por módulo
 | Módulo | Status | Observação |
 |---|---|---|
-| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) |
+| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 publicada (09/12) |
 | 1 Requisitos | — | |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |
@@ -49,5 +50,5 @@
 | 2026-12-08 | M0 · 2 Cliente × servidor, front × back, API | ≈2,4/4 (q1 ✗ A: 'servidor porque roda numa máquina de servidor' — papel × máquina; q2 ½: front visual pela flag ✓, back 'verificar o status' sem dizer RECUSAR e sem porquê; q3 ✓ senha exposta + API controla quem acessa; q4 ≈✓ 5 paradas com servidor e requisição/resposta (rede implícita), lentidão no servidor ✓ — 'não usar LINQ' não é causa) — corrigido no chat em 08/12 | Entendeu API = porteiro e front só visual. Falta: papel cliente/servidor muda conforme quem PEDE; no back a regra é RECUSAR (não só consultar). Nível da aula: 1–2. |
 
 ## Pontos para reforçar (usar no feedback e na revisão)
-- 08/12 aula 2 (usar no feedbackAnterior da aula 3, resumido): (1) parabéns — q3 perfeita: senha do banco no navegador + a API decide quem pode acessar; e o front 'só visual pela flag' na q2 está certo; (2) q1: cliente e servidor são PAPÉIS, não máquinas — cliente é quem PEDE, servidor é quem ATENDE. Para o navegador o .NET é servidor; quando o .NET pede dados ao Mongo, ele é CLIENTE do banco (resposta B). Analogia: o advogado atende o cliente (servidor), mas liga para o cartório pedindo uma certidão (aí ele é o cliente); (3) q2: o back não só 'verifica o status' — ele RECUSA editar/excluir se estiver ASSINADO (devolve erro com mensagem). Porquê: a tela pode ser burlada (F12, Postman); (4) q4: 'requisição' e 'resposta' passam pela REDE — conte a rede como parada própria; LINQ não é lento nem rápido por si: lentidão no servidor é processamento pesado ou muitas chamadas em série.
+- 08/12 aula 2 (ENTREGUE no feedbackAnterior da aula 3 em 09/12; conferir na q4 da aula 3 se o papel cliente/servidor fechou): (1) parabéns — q3 perfeita: senha do banco no navegador + a API decide quem pode acessar; e o front 'só visual pela flag' na q2 está certo; (2) q1: cliente e servidor são PAPÉIS, não máquinas — cliente é quem PEDE, servidor é quem ATENDE. Para o navegador o .NET é servidor; quando o .NET pede dados ao Mongo, ele é CLIENTE do banco (resposta B). Analogia: o advogado atende o cliente (servidor), mas liga para o cartório pedindo uma certidão (aí ele é o cliente); (3) q2: o back não só 'verifica o status' — ele RECUSA editar/excluir se estiver ASSINADO (devolve erro com mensagem). Porquê: a tela pode ser burlada (F12, Postman); (4) q4: 'requisição' e 'resposta' passam pela REDE — conte a rede como parada própria; LINQ não é lento nem rápido por si: lentidão no servidor é processamento pesado ou muitas chamadas em série.
 - 07/12 aula 1 (feedback entregue na aula 2; conferir na q4 da aula 2 se citou REDE e SERVIDOR): (1) parabéns — ordem tela → servidor → banco certa e 'o servidor controla quem pede e se pode' é exatamente o motivo; (2) 'consulta não mapeada' → o termo é ÍNDICE (Módulo 4); (3) tipagem (TypeScript/C#) não deixa nada lento: ela ajuda a achar erro antes de rodar — as paradas que faltaram foram a REDE (pedido/resposta grande) e o SERVIDOR; (4) bônus da q3: se a tela falasse com o banco, a senha do banco ficaria no navegador, visível para qualquer um. Revisão espaçada da aula 2: 'cite as 5 paradas do caminho de um clique'.
