@@ -73,7 +73,7 @@
   ```
 - Um operador por linha quando encadear.
 - `Any` (TS: `some`): guardar em variável com nome de pergunta (`temProcuracao`, `existeConversa`), sem comentário sobre o retorno — liberado em 08/12/2026 e confirmado em 09/12/2026 (2 seguidos): explicou sozinho que Any devolve bool (lista vazia ou nenhum que atende = false, nunca null).
-- Guard clause com variável bool (08/12/2026): usar a variável direto quando o nome já é a pergunta do ERRO (`if (temDocumentoSemAssinatura) return ...`); `!` só quando o nome é a pergunta do caminho feliz (`if (!temLancamentoHoje) return ...`), com comentário de 1 linha `// barra quando NÃO tem ...`; nunca `== true` / `== false` com bool.
+- Guard clause com variável bool (08/12/2026): usar a variável direto quando o nome já é a pergunta do ERRO (`if (temDocumentoSemAssinatura) return ...`); `!` só quando o nome é a pergunta do caminho feliz (`if (!temLancamentoHoje) return ...`), sem comentário — liberado em 10/12/2026: decidiu o `!` pelo nome sozinho 2 dias seguidos; nunca `== true` / `== false` com bool.
 - Avançado (`GroupBy`, `SelectMany`, `ToDictionary`, `Aggregate`, `Join`, consultas aninhadas): permitido quando for mais rápido/eficiente, COM explicação (regra 0).
 - Evitar encadeamentos longos (> 4 operações): quebrar em variáveis intermediárias com nome.
 
@@ -127,7 +127,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 - Retorno antecipado: 1º if = null do objeto; todo if de erro com return (log só com chaves { log; return }); comentário de 1 linha acima das validações; nunca else depois de return; if de uma linha sem chaves; ternário só simples; switch clássico; var.
 - Nulos: ?. e ?? liberados em cadeia curta (até 2 ?. + ?? no fim) com comentário de 1 linha; se "" também precisar virar padrão, string.IsNullOrWhiteSpace(x) ? "padrão" : x com comentário de 1 linha; em TS nunca usar || para valor padrão.
 - Busca de 1 item: FirstOrDefault/FirstOrDefaultAsync (TS: find) + guard clause no objeto, sem comentário extra; First/FirstAsync só com comentário de 1 linha (lança exceção).
-- LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta (sem comentário sobre o retorno). Guard clause com bool: variável direto se o nome já é a pergunta do erro (if (temDocumentoSemAssinatura) return ...); ! só quando o nome é do caminho feliz, com comentário de 1 linha (// barra quando NÃO tem ...); nunca == true / == false. Avançado só com comentário explicando.
+- LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta (sem comentário sobre o retorno). Guard clause com bool: variável direto se o nome já é a pergunta do erro (if (temDocumentoSemAssinatura) return ...); ! só quando o nome é do caminho feliz (if (!clienteEstaAtivo) return ...), sem comentário; nunca == true / == false. Avançado só com comentário explicando.
 - Back: seguir Controller → Business → Repository; sem genéricos/extension methods novos; Model→DTO manual; erro de negócio com objeto de resultado; Mongo com $set só dos campos alterados.
 - Front: subscribe simples atribuindo em variáveis + takeUntilDestroyed(this.destroyRef) com inject(DestroyRef) (comentário de 1 linha: por que a fonte não termina sozinha e que o pipe encerra a assinatura ao fechar a tela); RxJS além de map/filter/tap só com explicação; template só exibe e condições simples.
 - Valores fixos direto no código (constante só se repetir ou for regra configurável).
@@ -141,6 +141,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 
 | Data | Recurso | Antes | Agora | Evidência |
 |---|---|---|---|---|
+| 10/12/2026 | Guard clause com variável bool (`!` pelo nome) | `!` com comentário de 1 linha | Liberado sem explicação | 09/12 q3 `!temDocumentoProtocolado` ✓; 10/12 q1 explicou false → entra → barra, q2 achou o `!` faltando em `ehAdvogadoResponsavel`, q3 `!clienteTemProcuracao` × `prazoEstaVencido` sem ! (2 dias seguidos bons) |
 | 09/12/2026 | `Any` / `some` | Liberado sem explicação (1º acerto) | Mantém — FECHADO (2 seguidos) | 09/12 q1: 'não tem nenhum prazo vencendo hoje, ou seja false' (lista com itens, nenhum atende) |
 | 09/12/2026 | Guard clause com variável bool | `!` com comentário de 1 linha | Mantém (sem mudança) | 09/12 q3 escreveu `!temDocumentoProtocolado` ✓; q2 tirou o ! de `usuarioEhParticipante` ✗ |
 | 08/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false, nunca null) | Liberado sem explicação (só nome de pergunta) | 08/12 q1 'Any sempre retorna bool → false' e q2 'nunca vai ser null porque Any retorna bool' |
