@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-09T12:41:00-03:00",
+  "atualizado": "2026-12-10T08:50:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -71,6 +71,26 @@
       "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
       "data": "2026-11-30T15:32:00-03:00",
       "arquivo": "perfil/PERFIL-DE-CODIGO.md"
+    },
+    {
+      "id": "treino-2026-12-10",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de quinta, 10/12 — 3 perguntas",
+      "data": "2026-12-10T08:50:00-03:00",
+      "arquivo": "treino/index.html?d=2026-12-10"
+    },
+    {
+      "id": "trilha-2026-12-10",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aula de quinta, 10/12 — Status HTTP: 2xx, 3xx, 4xx, 5xx e quando usar cada um",
+      "data": "2026-12-10T08:50:00-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-10"
     }
   ]
 }

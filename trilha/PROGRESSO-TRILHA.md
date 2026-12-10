@@ -4,7 +4,8 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próxima aula: Módulo 0, aula 4 ("Status HTTP (2xx, 3xx, 4xx, 5xx) e quando usar cada um").
+- Próxima aula: Módulo 0, aula 5 ("Headers, corpo, JSON").
+- 10/12: aula 4 (Status HTTP) JÁ PUBLICADA a pedido do Jeziel às 08:50 (não gerar outra hoje); aguardando resposta. feedbackAnterior com o reforço da aula 3 (GET seguro) e a q4 é a revisão espaçada disso (link de e-mail com GET apagando rascunhos). Ao corrigir: se a q4 errar o porquê do GET de novo, a aula 5 começa com reforço.
 - 09/12 (correção, tarde): aula 3 respondida e corrigida (Issue #67, ≈3/4). Papel cliente × servidor FECHOU (q4: .NET = cliente da empresa de assinatura 'porque estou esperando resposta de alguém') → não repetir a aula 2. Ponto aberto da aula 3: POR QUE GET não pode mudar dados (respondeu 'clareza/convenção'; o motivo é que navegador, cache e robôs chamam GET sozinhos) → reforço de 5 min no feedbackAnterior da aula 4 + revisão espaçada sobre isso.
 - Revisão espaçada sugerida para a aula 4: GET é 'seguro' (navegador/robôs chamam sozinho — por isso não pode apagar) e POST não é idempotente (ex.: duplo clique em 'Lançar horas').
 
@@ -23,7 +24,7 @@
 ## Andamento por módulo
 | Módulo | Status | Observação |
 |---|---|---|
-| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) |
+| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 publicada (10/12) |
 | 1 Requisitos | — | |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |
