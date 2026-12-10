@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T09:05:00-03:00",
+  "atualizado": "2026-12-10T10:55:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -71,6 +71,16 @@
       "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
       "data": "2026-11-30T15:32:00-03:00",
       "arquivo": "perfil/PERFIL-DE-CODIGO.md"
+    },
+    {
+      "id": "trilha-2026-12-10",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aula de quinta, 10/12 — Headers, corpo e JSON: o envelope do pedido",
+      "data": "2026-12-10T10:55:00-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-10"
     }
   ]
 }

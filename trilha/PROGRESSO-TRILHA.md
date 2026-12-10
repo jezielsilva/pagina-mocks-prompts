@@ -4,7 +4,8 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próxima aula: Módulo 0, aula 5 ("Headers, corpo, JSON").
+- Próxima aula: Módulo 0, aula 6 ("Stateless: cookies, sessão e token").
+- 10/12 (11h): aula 5 publicada ("Headers, corpo e JSON", arquivo trilha/2026-12-10.json — mesma data da aula 4, já corrigida). feedbackAnterior com o reforço da aula 4 (401×403, 201, 409, GET seguro via prévia de link do Teams/WhatsApp). q4 = GET seguro pela 3ª vez (prévia do Teams); se errar de novo, tratar no chat. Aula 6 pode abrir ligando com a q1 da aula 5 (HTTP não lembra: cada pedido leva o token).
 - 10/12 (correção, manhã): aula 4 respondida e corrigida (Issue #69, ≈2,5/4). Faixas 2xx/4xx/5xx ok e 403 certo na q1, mas aplicou 403 na sessão expirada (é 401) → 401 × 403 a reforçar. q3 deu motivo válido (log/mapeamento) sem o status certo (409). GET 'seguro' errado pela 2ª vez (09/12 q3 e 10/12 q4: 'endpoint errado'/'executa quantas vezes for chamado') → a aula 5 começa com reforço de 5 min com abordagem NOVA e concreta (prévia de link do WhatsApp/Teams/Outlook abre a URL sozinha; robô do antivírus) e a revisão espaçada repete; não repetir a aula 3 inteira (o conceito central — escolher o método — está certo).
 - 09/12 (correção, tarde): aula 3 respondida e corrigida (Issue #67, ≈3/4). Papel cliente × servidor FECHOU (q4: .NET = cliente da empresa de assinatura 'porque estou esperando resposta de alguém') → não repetir a aula 2. Ponto aberto da aula 3: POR QUE GET não pode mudar dados (respondeu 'clareza/convenção'; o motivo é que navegador, cache e robôs chamam GET sozinhos) → reforço de 5 min no feedbackAnterior da aula 4 + revisão espaçada sobre isso.
 - Revisão espaçada sugerida para a aula 4: GET é 'seguro' (navegador/robôs chamam sozinho — por isso não pode apagar) e POST não é idempotente (ex.: duplo clique em 'Lançar horas').
@@ -24,7 +25,7 @@
 ## Andamento por módulo
 | Módulo | Status | Observação |
 |---|---|---|
-| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 ≈2,5/4 (10/12; 401×403 e GET seguro a reforçar) |
+| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 ≈2,5/4 (10/12; 401×403 e GET seguro a reforçar) · aula 5 publicada 10/12 (aguardando resposta) |
 | 1 Requisitos | — | |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |
