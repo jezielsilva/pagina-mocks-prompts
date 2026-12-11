@@ -1,0 +1,40 @@
+{
+  "data": "2026-12-11",
+  "dataExibicao": "sexta, 11/12",
+  "intro": "Sexta (~10 min, 3 perguntas). Tema NOVO: switchMap, 1º dia — só o CONCEITO (\"cancela a busca anterior\"), nada de escrever pipe inteiro. Código de 3 contextos diferentes: busca de clientes, pastas de documentos e chat. Explicar com suas palavras vale em todas. Se travar, abra a dica.",
+  "minutos": 10,
+  "feedbackAnterior": "<p><b>Correção de 10/12 (resumo):</b></p>\n<ul>\n<li>✅ <b>3/3 — '! pelo nome' FECHADO!</b> Você achou sozinho que <code>if (ehAdvogadoResponsavel)</code> barra justamente o responsável, e acertou <code>!</code> em <code>clienteTemProcuracao</code> e nada em <code>prazoEstaVencido</code>.</li>\n<li>⚠️ <b>q1:</b> sua explicação estava certa. Os valores eram <code>clienteEstaAtivo = false</code> · <code>!clienteEstaAtivo = true</code> · barra = sim: é o mesmo raciocínio escrito em 3 casas.</li>\n<li>🔓 <b>Perfil de código:</b> o <code>!</code> em guard clause não precisa mais de comentário no código que a IA gera para você.</li>\n<li>🆕 Hoje começa tema novo: <b>switchMap</b>.</li>\n</ul>",
+  "aula": "<p><b>Aula do dia: switchMap = \"cancela a busca anterior\"</b></p>\n<p>Hoje é só o <b>conceito</b>. Nada para decorar: a ideia é você bater o olho num <code>switchMap</code> que a IA escreveu e saber o que ele faz.</p>\n<p><b>Analogia:</b> você liga para a pizzaria e pede calabresa. Um minuto depois liga de novo: \"troca para portuguesa\". A pizzaria <b>cancela</b> a calabresa e só faz a portuguesa. Sem esse cancelamento, chegariam as duas — e a que chegasse por último ficaria na mesa, mesmo sendo a errada.</p>\n<p><b>Onde isso aparece no elawadv:</b> a busca de clientes por nome. Cada letra digitada dispara uma chamada à API. Se a busca de \"Ma\" for lenta e a de \"Mar\" for rápida, a resposta de \"Ma\" pode chegar <b>depois</b> e sobrescrever a tela.</p>\n<p><b>Sem switchMap (subscribe dentro de subscribe):</b></p>\n<pre>this.termo$.subscribe(termo => {\n  this.clienteService.buscar(termo)            // nenhuma busca é cancelada\n    .subscribe(lista => this.clientes = lista); // a ÚLTIMA A CHEGAR ganha\n});</pre>\n<p><b>Com switchMap:</b></p>\n<pre>this.termo$.pipe(\n  switchMap(termo => this.clienteService.buscar(termo)), // termo novo → cancela a busca anterior\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(lista => this.clientes = lista);             // só chega a do ÚLTIMO termo</pre>\n<table><tr><th></th><th>subscribe dentro de subscribe</th><th>switchMap</th></tr>\n<tr><td>busca anterior</td><td>continua rodando</td><td>é cancelada</td></tr>\n<tr><td>quem fica na tela</td><td>a resposta que <b>chegou</b> por último</td><td>a resposta do termo <b>pedido</b> por último</td></tr>\n<tr><td>risco</td><td>lista trocada (\"Mar\" na busca, resultado de \"Ma\")</td><td>nenhum</td></tr>\n</table>\n<p><b>map × switchMap (o par que confunde):</b></p>\n<ul>\n<li><code>map</code> = <b>muda o valor</b> que já chegou (ex.: nome → nome em maiúsculas). Não chama nada.</li>\n<li><code>switchMap</code> = <b>faz outra chamada</b> (HTTP, Mongo via API) com o valor que chegou, e troca para ela.</li>\n</ul>\n<p><b>Erro mais comum:</b> achar que a resposta que aparece na tela é a do último pedido. Sem switchMap, é a da última resposta que <b>chegou</b> — e a ordem de chegada depende de quem é mais rápido.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "switchMap: leitura com ordem de chegada",
+      "tipo": "Leitura (valores)",
+      "enunciado": "Na busca de clientes (código abaixo, COM switchMap), a Ana digita \"Ma\" e logo depois \"Mar\". A busca de \"Mar\" responde em 200 ms; a de \"Ma\" é lenta e responderia em 900 ms. Qual lista fica na tela no final? Responda só com a lista e o porquê em poucas palavras. Exemplo de formato: Lista final: [Fulano] · porquê: ______.",
+      "codigo": "// resposta de \"Ma\"  (900 ms): [Marcos, Mariana, Mateus, Maíra]\n// resposta de \"Mar\" (200 ms): [Marcos, Mariana]\n\nthis.termo$.pipe(\n  switchMap(termo => this.clienteService.buscar(termo)),\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(lista => this.clientes = lista);",
+      "dica": "Quando \"Mar\" chega no switchMap, o que acontece com a busca de \"Ma\" que ainda estava rodando?",
+      "gabarito": "Lista final: [Marcos, Mariana] (a de \"Mar\"). Porquê: quando o termo \"Mar\" chegou, o switchMap cancelou a busca de \"Ma\"; a resposta lenta de 900 ms nunca chega na tela.",
+      "explicacao": "Conceito central: switchMap cancela a chamada anterior quando chega valor novo. Dizer 'cancelou a de Ma' ou 'só vale a última pesquisa' = acerto do conceito."
+    },
+    {
+      "id": "q2",
+      "tema": "switchMap: achar o bug (resultado trocado)",
+      "tipo": "Achar o bug",
+      "enunciado": "Tela de Documentos: ao clicar numa pasta, a lista carrega os documentos dela. O código abaixo NÃO usa switchMap. O usuário clica em \"Contratos\" e logo em \"Procurações\". A API responde \"Procurações\" em 300 ms e \"Contratos\" em 1200 ms. O título da tela mostra \"Procurações\". Qual lista de documentos fica na tela no final? Formato: lista final: documentos de ______ · porquê: ______ (explicar com suas palavras vale).",
+      "codigo": "this.pastaSelecionada$.subscribe(pasta => {\n  this.tituloPasta = pasta.nome;\n  this.documentoService.listarPorPasta(pasta.id)\n    .subscribe(documentos => this.documentos = documentos);\n});",
+      "dica": "Nenhuma das duas chamadas é cancelada. Desenhe a linha do tempo: o que chega em 300 ms e o que chega em 1200 ms? A última a chegar sobrescreve this.documentos.",
+      "gabarito": "Lista final: documentos de Contratos (com o título 'Procurações' — bug de resultado trocado). Porquê: sem switchMap a chamada de Contratos não foi cancelada; ela chega por último (1200 ms) e sobrescreve a lista. Correção: pastaSelecionada$.pipe(switchMap(pasta => this.documentoService.listarPorPasta(pasta.id)), takeUntilDestroyed(this.destroyRef)).subscribe(...).",
+      "explicacao": "Mostra o bug real que o switchMap evita: quem fica na tela é a última resposta que CHEGOU, não a do último clique. Explicar 'a de Contratos chega depois e sobrescreve' = acerto; citar switchMap como correção é bônus."
+    },
+    {
+      "id": "q3",
+      "tema": "map × switchMap: escolher com porquê",
+      "tipo": "Escolha com porquê",
+      "enunciado": "Para cada caso, escolha map ou switchMap e dê o porquê em 3 palavras: 'muda o valor' ou 'faz outra chamada'. Exemplo já preenchido: (exemplo) transformar a lista de prazos em quantidade de prazos → map · muda o valor. Formato: A → ____ · ____ | B → ____ · ____",
+      "codigo": "// A) Chat: cada vez que o usuário seleciona uma conversa,\n//    buscar as mensagens dela na API\nthis.conversaSelecionada$.pipe(\n  ____(conversa => this.chatService.listarMensagens(conversa.id))\n)\n\n// B) Clientes: mostrar o nome do cliente selecionado em maiúsculas no topo\nthis.clienteSelecionado$.pipe(\n  ____(cliente => cliente.nome.toUpperCase())\n)",
+      "dica": "Olhe o que vem depois da seta: é um valor pronto (texto) ou uma chamada a um serviço que vai na API?",
+      "gabarito": "A → switchMap · faz outra chamada (listarMensagens vai na API; trocar de conversa cancela a busca da anterior). B → map · muda o valor (toUpperCase só transforma o texto que já chegou).",
+      "explicacao": "Regra prática: depois da seta tem chamada de serviço/HTTP → switchMap; tem só transformação do valor → map. Em A, map deixaria um Observable dentro do Observable (as mensagens nunca chegariam como lista) e não cancelaria a conversa anterior."
+    }
+  ]
+}

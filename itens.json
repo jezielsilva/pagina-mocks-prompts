@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-10T10:55:00-03:00",
+  "atualizado": "2026-12-11T09:25:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -81,6 +81,16 @@
       "titulo": "Aula de quinta, 10/12 — Headers, corpo e JSON: o envelope do pedido",
       "data": "2026-12-10T10:55:00-03:00",
       "arquivo": "trilha/index.html?d=2026-12-10"
+    },
+    {
+      "id": "treino-2026-12-11",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de sexta, 11/12 — 3 perguntas",
+      "data": "2026-12-11T09:25:00-03:00",
+      "arquivo": "treino/index.html?d=2026-12-11"
     }
   ]
 }
