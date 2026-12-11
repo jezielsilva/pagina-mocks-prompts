@@ -1,0 +1,54 @@
+{
+ "data": "2026-12-11",
+ "dataExibicao": "sexta, 11/12",
+ "titulo": "Stateless: cookies, sessão e token — como o sistema lembra de você",
+ "modulo": "Módulo 0 — Base da web · aula 6 de 9",
+ "intro": "O HTTP esquece tudo entre um pedido e outro. Hoje: como o sistema sabe que é você em cada clique (cookie, sessão e token) e por que isso decide como a aplicação escala. Sexta: as perguntas 2 e 3 são estudo de caso juntando a semana. Sem código.",
+ "minutos": 30,
+ "feedbackAnterior": "<p><b>Aula 5 — Headers, corpo e JSON</b>: ainda sem resposta (sem problema, não conta contra você). Ela continua no portal; responda quando puder — a q1 dela ('onde vai o token?') é a porta de entrada da aula de hoje.</p>",
+ "aula": "<h3>O que é</h3>\n<p>HTTP é <b>stateless</b> (<i>sem estado</i>): o servidor <b>não lembra</b> de nenhum pedido anterior. Cada pedido chega como se fosse de um desconhecido. Você fez login há 10 segundos? Para o HTTP, isso não existe no pedido seguinte.</p>\n<p>Então como o sistema sabe que é você em cada clique? <b>Cada pedido precisa se identificar sozinho.</b> Para isso existem três peças:</p>\n<table>\n<tr><th>Peça</th><th>O que é</th><th>Pergunta que responde</th></tr>\n<tr><td><b>Cookie</b></td><td>Um texto pequeno que o servidor pede para o navegador guardar. O navegador <b>reenvia sozinho</b> em todo pedido para aquele site.</td><td><i>Como</i> a identificação viaja (automático)</td></tr>\n<tr><td><b>Sessão</b> (<i>session</i>)</td><td>O servidor guarda uma \"ficha\" (quem é, perfil) e entrega só um <b>número</b> (ID de sessão), geralmente num cookie.</td><td><i>Onde</i> mora a informação: no servidor</td></tr>\n<tr><td><b>Token</b> (ex.: JWT)</td><td>Um \"crachá\" que <b>carrega</b> quem é você, com uma <b>assinatura</b> do servidor. O servidor não guarda nada: só confere a assinatura.</td><td><i>Onde</i> mora a informação: no próprio crachá</td></tr>\n</table>\n<h3>Por que existe</h3>\n<p>Não guardar memória deixa o servidor simples e fácil de multiplicar: qualquer servidor atende qualquer pedido, e reiniciar não \"quebra conversas\". O preço é: <b>cada pedido tem que trazer a prova de quem é</b>. Foi isso que você viu ontem — o token vai no header <code>Authorization</code> de <b>todo</b> pedido.</p>\n<h3>Analogia</h3>\n<ul>\n<li><b>Sessão = ticket de estacionamento.</b> O ticket só tem um número. A ficha (placa, hora de entrada) está no computador do estacionamento. Se o computador perder a ficha, seu ticket vira papel inútil.</li>\n<li><b>Token = crachá com foto e carimbo do fórum.</b> Está tudo escrito no crachá; qualquer segurança, em qualquer portaria, confere o <b>carimbo</b> (assinatura) e deixa passar — sem ligar para ninguém. Se alguém rasurar o nome, o carimbo não bate.</li>\n<li><b>Cookie = a carteira</b> onde o navegador guarda o ticket ou o crachá e <b>mostra sozinho</b> em toda portaria daquele prédio.</li>\n</ul>\n<h3>No seu dia a dia (Angular + .NET)</h3>\n<pre>1. Login (POST) → o .NET confere senha e devolve um TOKEN (válido por, ex., 1h)\n2. O Angular guarda o token e um interceptor põe em todo pedido:\n   Authorization: Bearer eyJ...\n3. A cada pedido, o .NET confere a assinatura e a validade → sabe quem é\n4. Token venceu → 401 → a tela manda para o login\n   (ou renova sozinha com um \"refresh token\", o token de renovação)</pre>\n<p>Com <b>sessão em memória</b> o fluxo muda: o servidor guarda a ficha. Se houver <b>3 servidores</b> e o pedido cair num que não tem a ficha → \"deslogou do nada\". Solução: guardar as fichas num lugar <b>compartilhado</b> (ex.: Redis — um banco em memória — ou o próprio banco).</p>\n<table>\n<tr><th></th><th>Sessão</th><th>Token (JWT)</th></tr>\n<tr><td>Quem guarda \"quem é você\"</td><td>Servidor</td><td>O próprio token</td></tr>\n<tr><td>Vários servidores</td><td>Precisa de armazenamento compartilhado</td><td>Funciona direto (todos conferem a assinatura)</td></tr>\n<tr><td>Deslogar alguém agora (demitido)</td><td>Fácil: apaga a ficha</td><td>Difícil: o crachá vale até vencer → por isso vence rápido</td></tr>\n</table>\n<h3>Erros comuns</h3>\n<ul>\n<li><b>Achar que JWT é segredo.</b> O conteúdo do JWT só está <b>codificado</b> (Base64), não <b>criptografado</b>: qualquer um cola em jwt.io e lê. A assinatura impede <b>alterar</b>, não impede <b>ler</b>. Nunca ponha CPF, senha ou dado de cliente no token.</li>\n<li><b>Confundir cookie com sessão.</b> Cookie é o <i>bolso</i> (como viaja); sessão × token é <i>onde mora a informação</i>. Um token pode viajar num cookie.</li>\n<li><b>Token que nunca vence.</b> Se vazar, vale para sempre. (Riscos de cookie e de localStorage — CSRF e XSS — ficam para o Módulo 8, Segurança.)</li>\n</ul>\n<h3>Em uma frase</h3>\n<p><b>O HTTP esquece tudo entre um pedido e outro; por isso cada pedido leva uma prova de quem é — um número de sessão (a ficha fica no servidor) ou um token assinado (a ficha vai junto).</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Stateless: sessão e token",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual frase descreve corretamente a diferença entre SESSÃO e TOKEN? Formato: letra + 1 frase com suas palavras. Ex.: 'X — porque ...'.",
+   "opcoes": [
+    "Na sessão, o navegador guarda nome e perfil do usuário; no token, quem guarda é o servidor.",
+    "Na sessão, o servidor guarda a ficha e o navegador leva só um número; no token, o próprio token carrega quem é, assinado, e o servidor só confere a assinatura.",
+    "Sessão e token são a mesma coisa com nomes diferentes: os dois ficam no banco.",
+    "O token é criptografado, então pode levar CPF e senha com segurança; a sessão não."
+   ],
+   "dica": "Pense no ticket de estacionamento (só um número) × crachá com carimbo (tudo escrito nele). Quem guarda a 'ficha' em cada caso?",
+   "gabarito": "B",
+   "explicacao": "Sessão: ficha no servidor, cliente leva só o ID (normalmente em cookie). Token: a informação vai no token, assinado; servidor não guarda estado. A inverte. C errada (token não fica no banco). D: JWT é só codificado (Base64), qualquer um lê — nunca pôr dado sensível."
+  },
+  {
+   "id": "q2",
+   "tema": "Estudo de caso da semana (aulas 3 a 6)",
+   "tipo": "Estudo de caso (sexta)",
+   "enunciado": "A advogada abre a tela 'Prazos da semana', vai almoçar com a tela aberta e volta 2h depois. O token vale 1h. Ela clica em 'Concluir' no prazo 31. Diga: (1) método e endereço do pedido; (2) onde vai a identificação dela; (3) o status que o back devolve e por quê; (4) o que a tela deve fazer. Formato: '1) ... · 2) ... · 3) ... · 4) ...'. Ex. (outro caso, excluir rascunho 8 com sessão válida mas sem permissão): '1) DELETE /api/rascunhos/8 · 2) header Authorization: Bearer ... · 3) 403 — sabe quem é, mas não pode · 4) mostrar a mensagem \"Você não tem permissão\"'.",
+   "dica": "Junte a semana: aula 3 (qual método muda um campo/faz uma ação), aula 5 (qual header leva o crachá), aula 4 (401 ou 403?), aula 6 (o crachá venceu: o servidor ainda sabe quem ela é?).",
+   "gabarito": "1) PATCH /api/prazos/31 (status concluído) — ou POST /api/prazos/31/concluir se concluir tem regra (avisar sócio, registrar data); os dois aceitos · 2) header Authorization: Bearer <token> (o interceptor do Angular põe em todo pedido) · 3) 401 — o token venceu, então o servidor não consegue mais saber quem ela é (não é 403: 403 é quando sabe quem é e não pode) · 4) mandar para o login (ou renovar sozinha com refresh token) e, de preferência, refazer o pedido depois / guardar o que ela estava fazendo, sem 'erro genérico'.",
+   "explicacao": "Acerto: método que muda (PATCH/POST, não GET) + Authorization + 401 com o porquê (venceu = não sabe quem é) + ir para login/renovar. Meio ponto: 403 com motivo 'não tem permissão'. Liga com a aula 4 (401×403 errado em 10/12 — confere se fechou)."
+  },
+  {
+   "id": "q3",
+   "tema": "Estudo de caso da semana (stateless)",
+   "tipo": "Explique para um estagiário",
+   "enunciado": "O sistema guarda a SESSÃO na memória do servidor. Para aguentar mais acesso, o time subiu 3 servidores atrás de um balanceador (o 'distribuidor' que manda cada pedido para um servidor). Agora os usuários reclamam: 'troco de tela e o sistema me desloga do nada'. Explique em até 3 linhas por que acontece e cite 1 solução. Formato: 'Acontece porque: ... | Solução: ...'. Ex. (outro caso): 'Acontece porque: o servidor reiniciou no deploy e a memória foi apagada | Solução: não guardar a ficha só na memória'.",
+   "dica": "Cada pedido pode cair num servidor diferente. A 'ficha' de quem fez login está em qual deles? E o que os outros dois sabem sobre esse usuário?",
+   "gabarito": "Acontece porque: o login criou a ficha na memória do servidor 1; o pedido seguinte cai no servidor 2, que não tem essa ficha → não sabe quem é → 401 → desloga. | Solução (qualquer uma): guardar as sessões num lugar compartilhado (Redis/banco); ou trocar para token assinado (stateless, qualquer servidor confere); ou 'sticky session' (balanceador prende o usuário sempre no mesmo servidor — paliativo, perde a sessão se o servidor cair).",
+   "explicacao": "Acerto = ficha só num servidor + o outro não conhece + 1 solução válida. Bônus: citar que sticky session é paliativo. Liga com escalabilidade (Módulo 6/7)."
+  },
+  {
+   "id": "q4",
+   "tema": "Revisão — aula 3 (POST não é idempotente)",
+   "tipo": "Revisão espaçada",
+   "enunciado": "No timesheet, um duplo clique em 'Lançar horas' (POST) criou 2 lançamentos iguais. Já um duplo clique em 'Salvar descrição' (PUT, substitui a descrição inteira) não causou problema. Por quê? Formato: 'POST: ... | PUT: ...'.",
+   "dica": "Chamar 2 vezes o PUT com o mesmo texto deixa o registro diferente de chamar 1 vez? E o POST, o que ele faz a cada chamada?",
+   "gabarito": "POST: cada chamada CRIA algo novo, então repetir cria de novo (não é idempotente). | PUT: substitui pelo mesmo valor — repetir 1 ou 10 vezes dá o mesmo resultado (idempotente). Proteção do POST: desabilitar o botão enquanto envia e/ou chave de idempotência no back.",
+   "explicacao": "Termo: idempotente = repetir a chamada não muda o resultado além da 1ª. Acerto = dizer que POST cria a cada chamada e PUT só sobrescreve igual, mesmo sem o termo."
+  }
+ ]
+}
