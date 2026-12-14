@@ -1,13 +1,13 @@
 {
-  "atualizado": "2026-12-11T10:55:00-03:00",
+  "atualizado": "2026-12-14T08:55:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
       "tipo": "artefato",
       "fixo": true,
       "projeto": "Jeziel · Trilha",
-      "titulo": "Trilha de Engenharia de Software — grade (19 módulos)",
-      "data": "2026-12-07T19:00:00-03:00",
+      "titulo": "Trilha de Engenharia de Software — grade compacta (3 meses, 2 aulas por dia, 117 aulas)",
+      "data": "2026-12-14T08:55:00-03:00",
       "arquivo": "trilha/GRADE.md"
     },
     {

@@ -1,27 +1,30 @@
 # Progresso da trilha — Jeziel
 
-> Atualizado pela rotina da trilha (seg–sex, 11h; até 07/12 era 22h). Grade: trilha/GRADE.md. Início: 07/12/2026.
+> Atualizado pela rotina da trilha (seg–sex, 11h). Grade: trilha/GRADE.md. Início: 07/12/2026.
+> A partir de 14/12/2026: plano de 3 MESES, 2 AULAS POR DIA (~1h), grade compacta de 117 aulas (fim previsto ~10/03/2027; limite 12/03). Hacking ético virou trilha própria depois.
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próxima aula: Módulo 0, aula 7 ("DNS, domínio e HTTPS").
+- Próximas aulas (14/12, 1º dia do formato de 2 aulas): Módulo 0, aulas 7 ("DNS, domínio e HTTPS") e 8 ("Onde o código roda: processo, memória, thread"). Numeração do Módulo 0 continua a da grade antiga (7, 8, 9); do Módulo 1 em diante vale a numeração da GRADE compacta.
+- 14/12: usuário aprovou o plano de 3 meses com 2 aulas/dia (grade compacta). Aulas 5 (10/12) e 6 (11/12) ainda sem resposta = 2 dias acumulados.
 - 11/12 (11h, sexta): aula 6 publicada ("Stateless: cookies, sessão e token", trilha/2026-12-11.json). Aula 5 (10/12) ainda não respondida (1 acumulada). q2/q3 = estudo de caso da semana (aulas 3–6): q2 confere 401×403 (token vencido = 401); q4 = revisão de idempotência (POST × PUT, duplo clique). Aula 7 pode ligar HTTPS com 'token no header viaja cifrado'.
 - 10/12 (11h): aula 5 publicada ("Headers, corpo e JSON", arquivo trilha/2026-12-10.json — mesma data da aula 4, já corrigida). feedbackAnterior com o reforço da aula 4 (401×403, 201, 409, GET seguro via prévia de link do Teams/WhatsApp). q4 = GET seguro pela 3ª vez (prévia do Teams); se errar de novo, tratar no chat. Aula 6 pode abrir ligando com a q1 da aula 5 (HTTP não lembra: cada pedido leva o token).
 - 10/12 (correção, manhã): aula 4 respondida e corrigida (Issue #69, ≈2,5/4). Faixas 2xx/4xx/5xx ok e 403 certo na q1, mas aplicou 403 na sessão expirada (é 401) → 401 × 403 a reforçar. q3 deu motivo válido (log/mapeamento) sem o status certo (409). GET 'seguro' errado pela 2ª vez (09/12 q3 e 10/12 q4: 'endpoint errado'/'executa quantas vezes for chamado') → a aula 5 começa com reforço de 5 min com abordagem NOVA e concreta (prévia de link do WhatsApp/Teams/Outlook abre a URL sozinha; robô do antivírus) e a revisão espaçada repete; não repetir a aula 3 inteira (o conceito central — escolher o método — está certo).
 - 09/12 (correção, tarde): aula 3 respondida e corrigida (Issue #67, ≈3/4). Papel cliente × servidor FECHOU (q4: .NET = cliente da empresa de assinatura 'porque estou esperando resposta de alguém') → não repetir a aula 2. Ponto aberto da aula 3: POR QUE GET não pode mudar dados (respondeu 'clareza/convenção'; o motivo é que navegador, cache e robôs chamam GET sozinhos) → reforço de 5 min no feedbackAnterior da aula 4 + revisão espaçada sobre isso.
 - Revisão espaçada sugerida para a aula 4: GET é 'seguro' (navegador/robôs chamam sozinho — por isso não pode apagar) e POST não é idempotente (ex.: duplo clique em 'Lançar horas').
 
-## FORMATO DA AULA (obrigatório para a rotina)
-- ~30 min: AULA (~15 min) + 3 PERGUNTAS em degrau (~12 min) + 1 REVISÃO espaçada (~3 min).
-- 1 conceito por noite (a aula da vez na GRADE). Sem código, ou com o mínimo; foco em entender e decidir.
-- Aula: o que é · por que existe (o problema que resolve) · analogia do dia a dia · exemplo no contexto dele (escritório de advocacia: clientes, documentos, chat, prazos, timesheet) · erro/confusão mais comum · "em uma frase". Linguagem simples, objetiva, didática (mesmo estilo do treino de código). Termos técnicos sempre com a tradução em português na 1ª vez.
-- Perguntas: q1 reconhecer (escolha com opções), q2 aplicar num caso concreto do dia a dia dele, q3 "explique para um estagiário" (3 linhas com as próprias palavras) ou decidir/justificar uma escolha. Cada pergunta com UMA tarefa, campo "dica" (1–2 frases) e formato de resposta com exemplo preenchido.
-- Revisão espaçada: 1 pergunta curta de uma aula de 1 a 3 semanas atrás (só depois da 5ª aula; antes disso, da aula anterior).
-- Sextas: a q2/q3 vira ESTUDO DE CASO juntando as aulas da semana.
-- Fim de módulo (aula "Estudo de caso + entrega"): pedir um mini-documento (até 1 página, texto livre) e corrigir como um arquiteto revisaria.
+## FORMATO DA AULA (obrigatório para a rotina) — 2 aulas por dia, desde 14/12/2026
+- ~1h por dia: AULA A (~15 min) + AULA B (~15 min) = as 2 próximas aulas da GRADE, num único arquivo trilha/AAAA-MM-DD.json e numa única página.
+- Campo "aula": as duas aulas no mesmo HTML, cada uma aberta com <h2>Aula A — título</h2> / <h2>Aula B — título</h2>. "titulo" = "Título A + Título B"; "modulo" = "Módulo N — nome · aulas X e Y de Z" (se atravessar módulos: "Módulo N · aula X de Z + Módulo M · aula 1 de W"); "minutos": 60.
+- Cada aula: o que é · por que existe (o problema que resolve) · analogia do dia a dia · exemplo no contexto dele (escritório de advocacia: clientes, documentos, chat, prazos, timesheet) · erro/confusão mais comum · "em uma frase". Sem código, ou com o mínimo; foco em entender e decidir. Linguagem simples, objetiva, didática. Termos técnicos sempre com a tradução em português na 1ª vez.
+- 6 PERGUNTAS (~25 min): q1 reconhecer A (escolha com opções) · q2 aplicar A num caso concreto · q3 reconhecer B (escolha) · q4 aplicar B num caso concreto · q5 "explique para um estagiário" ou decidir/justificar ligando A e B · q6 REVISÃO espaçada (tema "Revisão — ..."). Cada pergunta com UMA tarefa, campo "dica" (1–2 frases) e formato de resposta com exemplo preenchido.
+- Revisão espaçada: 1 pergunta curta de uma aula de 1 a 3 semanas atrás (prioridade para os "Pontos para reforçar").
+- Sextas: a q5 vira ESTUDO DE CASO juntando as aulas da semana.
+- Aula "Estudo de caso + entrega" (fim de módulo): ela ocupa uma das 2 vagas do dia; a pergunta de aplicar dela vira o pedido do mini-documento (até 1 página, texto livre), corrigido como um arquiteto revisaria.
 - Conceito antes da forma: explicação certa com as próprias palavras = acerto. Nunca penalizar vocabulário técnico faltando; mostrar o termo certo no feedback.
-- Avançar: 1 aula nova por noite. Se ele errar o conceito central da aula anterior, a próxima noite começa com 5 min de reforço dela (no feedback) e repete o conceito na revisão; só repete a aula inteira se errar 2 noites seguidas.
-- Sem resposta: não penalizar; seguir para a próxima aula normalmente (a anterior fica no portal até ser respondida); se acumular 3 aulas sem resposta, a noite seguinte é uma REVISÃO leve (~15 min) das 3, sem conteúdo novo.
+- Avançar: 2 aulas novas por dia. Se ele errar o conceito central de uma aula, o dia seguinte começa com 5 min de reforço dela (no feedback) e repete o conceito na revisão; só repete a aula inteira se errar 2 dias seguidos.
+- Sem resposta: não penalizar; seguir normalmente (o dia anterior fica no portal até ser respondido). Se acumular 3 DIAS sem resposta, o dia seguinte é uma REVISÃO leve (~20 min) desses dias, sem conteúdo novo (isso empurra o fim previsto; avisar na resposta final).
+- Prazo: 117 aulas até ~10/03/2027. Se o calendário escorregar mais de 2 dias, avisar na resposta final.
 
 ## Andamento por módulo
 | Módulo | Status | Observação |
@@ -44,7 +47,7 @@
 | 15 IA aplicada | — | |
 | 16 Habilidades de sênior | — | |
 | 17 Projeto de sistemas | — | |
-| 18 Hacking ético (+ redes) | — | |
+| Hacking ético (+ redes) | depois (trilha própria) | Fora da grade compacta, a partir de ~março/2027 |
 
 ## Histórico de aulas
 | Data | Aula | Acertos | Observações |
