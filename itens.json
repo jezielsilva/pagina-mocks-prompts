@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-14T09:23:00-03:00",
+  "atualizado": "2026-12-14T10:15:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -91,6 +91,16 @@
       "titulo": "Treino de segunda, 14/12 — 2 perguntas",
       "data": "2026-12-14T09:23:00-03:00",
       "arquivo": "treino/index.html?d=2026-12-14"
+    },
+    {
+      "id": "trilha-2026-12-14",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aulas de segunda, 14/12 — Headers, corpo e JSON + Stateless (feitas no chat)",
+      "data": "2026-12-14T10:15:00-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-14"
     }
   ]
 }
