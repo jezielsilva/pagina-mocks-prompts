@@ -24,7 +24,7 @@
 - Conceito antes da forma: explicação certa com as próprias palavras = acerto. Nunca penalizar vocabulário técnico faltando; mostrar o termo certo no feedback.
 - Avançar: 2 aulas novas por dia. Se ele errar o conceito central de uma aula, o dia seguinte começa com 5 min de reforço dela (no feedback) e repete o conceito na revisão; só repete a aula inteira se errar 2 dias seguidos.
 - Sem resposta: não penalizar; seguir normalmente (o dia anterior fica no portal até ser respondido). Se acumular 3 DIAS sem resposta, o dia seguinte é uma REVISÃO leve (~20 min) desses dias, sem conteúdo novo (isso empurra o fim previsto; avisar na resposta final).
-- Prazo: 117 aulas até ~10/03/2027. Se o calendário escorregar mais de 2 dias, avisar na resposta final.
+- Prazo: 119 aulas até ~11/03/2027. Se o calendário escorregar mais de 2 dias, avisar na resposta final.
 
 ## Andamento por módulo
 | Módulo | Status | Observação |
