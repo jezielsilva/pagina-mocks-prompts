@@ -5,7 +5,8 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próximas aulas: Módulo 0, aulas 7 ("DNS, domínio e HTTPS") e 8 ("Onde o código roda: processo, memória, thread") em 15/12. Depois: 9 + Módulo 1 aula 1 (16/12).
+- Próximas aulas: Módulo 0, aula 9 ("Revisão + estudo de caso: abrir a tela de documentos do cliente") + Módulo 1, aula 1 ("O que é requisito e por que projeto falha por requisito ruim") em 16/12. Depois: Módulo 1, aulas 2 + 3 (17/12).
+- 15/12 (11h): aulas 7+8 publicadas (trilha/2026-12-15.json), aguardando resposta. Sem Issues da trilha para corrigir (14/12 já corrigida no chat). q6 = revisão de idempotência (POST × PUT, duplo clique em 'Lançar horas'). Total publicado: 4/119. Dias sem resposta acumulados antes de hoje: 0.
 - 14/12: aulas 5+6 feitas e corrigidas NO CHAT (pelo celular), ≈5,5/6. FECHARAM: 401 × 403 (token vencido = 401 com o porquê certo) e GET "seguro" (disse sozinho que o Teams abre o link para montar a prévia). Abertos: ver "Pontos para reforçar" de 14/12.
 - (antes) Próximas aulas (14/12, 1º dia do formato de 2 aulas): Módulo 0, aulas 5 ("Headers, corpo e JSON") e 6 ("Stateless: cookies, sessão e token"), REFEITAS no formato novo (aulas diferentes das de 10–11/12, mesmo conceito). Depois: 7+8 (15/12), 9 + Módulo 1 aula 1 (16/12). Numeração do Módulo 0 continua a da grade antiga; do Módulo 1 em diante vale a da GRADE compacta.
 - 14/12: usuário aprovou o plano de 3 meses com 2 aulas/dia e pediu para tirar as aulas pendentes de 10/12 e 11/12 (sem resposta) e refazê-las no plano novo → arquivos e itens removidos; contador de dias sem resposta ZERADO. Pendências dessas aulas que valem para hoje: q4 da aula 5 era o GET 'seguro' pela 3ª vez (prévia de link do Teams) — se ainda não fechou, tratar no chat; usar 401 × 403 (token vencido = 401) e idempotência POST × PUT nas revisões.
@@ -31,7 +32,7 @@
 ## Andamento por módulo
 | Módulo | Status | Observação |
 |---|---|---|
-| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 ≈2,5/4 (10/12; 401×403 e GET seguro a reforçar) · aulas 5 e 6 refeitas e corrigidas no chat em 14/12 (≈5,5/6; 401×403 e GET seguro FECHARAM) |
+| 0 Base da web | em andamento | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 ≈2,5/4 (10/12; 401×403 e GET seguro a reforçar) · aulas 5 e 6 refeitas e corrigidas no chat em 14/12 (≈5,5/6; 401×403 e GET seguro FECHARAM) · aulas 7 e 8 publicadas em 15/12 (aguardando resposta) |
 | 1 Requisitos | — | |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |

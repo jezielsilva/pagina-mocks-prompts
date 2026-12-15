@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-15T09:22:13-03:00",
+  "atualizado": "2026-12-15T10:49:36-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -101,6 +101,16 @@
       "titulo": "Treino de terça, 15/12 — 2 perguntas",
       "data": "2026-12-15T09:22:13-03:00",
       "arquivo": "treino/index.html?d=2026-12-15"
+    },
+    {
+      "id": "trilha-2026-12-15",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aulas de terça, 15/12 — DNS, domínio e HTTPS + Onde o código roda: processo, memória, thread",
+      "data": "2026-12-15T10:49:36-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-15"
     }
   ]
 }
