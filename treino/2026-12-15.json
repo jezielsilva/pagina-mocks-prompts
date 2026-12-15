@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-15",
+  "dataExibicao": "terça, 15/12",
+  "intro": "Terça curta (~5 min, 2 perguntas). Os treinos de 11/12 e 14/12 continuam abertos no portal; se só der tempo de um, faça este. O conceito ainda é o switchMap, com código NOVO: q1 é um bug na ficha do cliente (o telefone errado aparece na tela) e q2 é map × switchMap no chat. Explicar com suas palavras vale em todas. Se travar, abra a dica.",
+  "minutos": 5,
+  "feedbackAnterior": "",
+  "aula": "<p><b>Aula do dia: reconhecer o bug que o switchMap evita</b></p>\n<p>Hoje o treino é de <b>debug</b>: você abre um código sem <code>switchMap</code> e descobre o que aparece errado na tela.</p>\n<p><b>Analogia:</b> você pede ao estagiário a pasta do processo A e, logo depois, diz \"deixa, traz a do B\". Se ninguém cancelar o primeiro pedido, ele traz as duas. A que chegar <b>por último</b> fica em cima da mesa, e pode ser a do A.</p>\n<p><b>Sinal de alerta no código:</b> um <code>subscribe</code> <b>dentro</b> de outro <code>subscribe</code>.</p>\n<pre>this.processoSelecionado$.subscribe(processo =&gt; {\n  this.andamentoService.listar(processo.id)              // ninguém cancela a anterior\n    .subscribe(andamentos =&gt; this.andamentos = andamentos);\n});</pre>\n<p><b>A mesma coisa, com o cancelamento:</b></p>\n<pre>this.processoSelecionado$.pipe(\n  switchMap(processo =&gt; this.andamentoService.listar(processo.id)), // clique novo cancela a busca anterior\n  takeUntilDestroyed(this.destroyRef)                               // encerra quando a tela fecha\n).subscribe(andamentos =&gt; this.andamentos = andamentos);</pre>\n<p><b>Como debugar em 3 passos:</b></p>\n<ol>\n<li>Anote a ordem dos <b>cliques</b>.</li>\n<li>Anote a ordem das <b>respostas</b> (no DevTools, aba Network, coluna do tempo).</li>\n<li>Sem switchMap, vale a última <b>resposta</b>. Com switchMap, vale o último <b>clique</b>.</li>\n</ol>\n<p><b>Erro mais comum:</b> testar só na sua máquina, onde tudo responde rápido e na ordem. O bug só aparece quando a primeira chamada demora mais que a segunda.</p>\n<p><b>Lembrete do par:</b> <code>map</code> = muda o valor que já chegou. <code>switchMap</code> = faz outra chamada com ele.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "switchMap: achar o bug (telefone trocado)",
+      "tipo": "Achar o bug",
+      "enunciado": "Ficha do cliente: o usuário clica na \"Ana\" e, logo depois, no \"Bruno\". O código abaixo NÃO usa switchMap. A resposta da Ana demora 900 ms e a do Bruno, 200 ms. O nome na tela é \"Bruno\". Qual telefone fica na tela no final, e por quê? Exemplo de formato: Telefone de ______ · porquê: ______ (explicar com suas palavras vale).",
+      "codigo": "// telefone da Ana   (900 ms): 11 1111-1111\n// telefone do Bruno (200 ms): 22 2222-2222\n\nthis.clienteSelecionado$.subscribe(cliente => {\n  this.nomeCliente = cliente.nome;\n  this.contatoService.obterTelefone(cliente.id)\n    .subscribe(telefone => this.telefone = telefone);\n});",
+      "dica": "Faça a linha do tempo: o que chega em 200 ms? E o que chega em 900 ms? Nenhuma das duas chamadas foi cancelada, e cada resposta escreve em this.telefone.",
+      "gabarito": "Telefone da Ana (11 1111-1111), embaixo do nome Bruno. Porquê: sem switchMap a busca da Ana não foi cancelada; a do Bruno chega em 200 ms, e a da Ana chega em 900 ms e sobrescreve this.telefone. Correção: clienteSelecionado$.pipe(switchMap(cliente => this.contatoService.obterTelefone(cliente.id)), takeUntilDestroyed(this.destroyRef)).subscribe(telefone => this.telefone = telefone), com o nome atribuído à parte.",
+      "explicacao": "Sem switchMap vale a última RESPOSTA, não o último clique. Dizer 'a da Ana chega depois e sobrescreve' = acerto do conceito; citar switchMap como correção é bônus. Responder Bruno = achou que o último clique cancela sozinho."
+    },
+    {
+      "id": "q2",
+      "tema": "map × switchMap: escolher com porquê",
+      "tipo": "Escolha com porquê",
+      "enunciado": "Para cada caso do chat, escolha map ou switchMap e dê o porquê em 3 palavras: 'muda o valor' ou 'faz outra chamada'. Exemplo já preenchido: (exemplo) mostrar o título da conversa em maiúsculas → map · muda o valor. Formato: A → ____ · ____ | B → ____ · ____",
+      "codigo": "// A) Mostrar quantos participantes a conversa selecionada tem\nthis.conversaSelecionada$.pipe(\n  ____(conversa => conversa.participantes.length)\n)\n\n// B) Pesquisar mensagens na API com o texto digitado\nthis.textoPesquisa$.pipe(\n  ____(texto => this.chatService.pesquisarMensagens(texto))\n)",
+      "dica": "Olhe o que vem depois da seta: o dado já está ali, ou o código chama this.algumService para buscar na API?",
+      "gabarito": "A → map · muda o valor (a conversa já chegou; só pega a quantidade de participantes). B → switchMap · faz outra chamada (pesquisarMensagens vai na API; texto novo cancela a pesquisa anterior).",
+      "explicacao": "Par map × switchMap em código novo e com a ordem invertida em relação a 11/12 e 14/12 (agora A é map), para não acertar por posição. 'Já tem o dado' / 'vai na API' = acerto."
+    }
+  ]
+}

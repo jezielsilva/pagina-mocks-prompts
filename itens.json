@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-14T10:50:00-03:00",
+  "atualizado": "2026-12-15T09:22:13-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -91,6 +91,16 @@
       "titulo": "Treino de segunda, 14/12 — 2 perguntas",
       "data": "2026-12-14T09:23:00-03:00",
       "arquivo": "treino/index.html?d=2026-12-14"
+    },
+    {
+      "id": "treino-2026-12-15",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de terça, 15/12 — 2 perguntas",
+      "data": "2026-12-15T09:22:13-03:00",
+      "arquivo": "treino/index.html?d=2026-12-15"
     }
   ]
 }
