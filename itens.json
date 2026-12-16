@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-16T09:50:00-03:00",
+  "atualizado": "2026-12-16T10:40:00-03:00",
   "itens": [
     {
       "id": "trilha-grade",
@@ -91,46 +91,6 @@
       "titulo": "Treino de segunda, 14/12 — 2 perguntas",
       "data": "2026-12-14T09:23:00-03:00",
       "arquivo": "treino/index.html?d=2026-12-14"
-    },
-    {
-      "id": "treino-2026-12-15",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de terça, 15/12 — 2 perguntas",
-      "data": "2026-12-15T09:22:13-03:00",
-      "arquivo": "treino/index.html?d=2026-12-15"
-    },
-    {
-      "id": "treino-2026-12-16",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de quarta, 16/12 — 2 perguntas",
-      "data": "2026-12-16T09:22:21-03:00",
-      "arquivo": "treino/index.html?d=2026-12-16"
-    },
-    {
-      "id": "trilha-2026-12-15",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Trilha",
-      "titulo": "Aulas de terça, 15/12 — DNS, domínio e HTTPS + Onde o código roda: processo, memória, thread",
-      "data": "2026-12-15T10:49:36-03:00",
-      "arquivo": "trilha/index.html?d=2026-12-15"
-    },
-    {
-      "id": "trilha-2026-12-16",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Trilha",
-      "titulo": "Aulas de quarta, 16/12 — Revisão do Módulo 0 + O que é requisito (feitas no chat)",
-      "data": "2026-12-16T09:50:00-03:00",
-      "arquivo": "trilha/index.html?d=2026-12-16"
     }
   ]
 }

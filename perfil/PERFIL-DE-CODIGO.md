@@ -101,7 +101,7 @@
   });
   ```
   Sempre com `takeUntilDestroyed` (ou o padrão de unsubscribe do projeto). Ele RECONHECE sozinho quais fontes não terminam (Subject/BehaviorSubject/valueChanges/interval × HTTP, inclusive serviço que por dentro é HTTP — treinos 13 e 16/11). O par `private destroyRef = inject(DestroyRef);` + `.pipe(takeUntilDestroyed(this.destroyRef))` voltou para "com comentário de 1 linha" (16/11 não lembrou o que vai dentro do pipe): comentar POR QUE a fonte não termina e que o pipe encerra a assinatura quando a tela fecha; HTTP não precisa de comentário.
-- **RxJS**: confortável com `pipe` + `map`/`filter`/`tap`. `switchMap`, `combineLatest`, `forkJoin`, `debounceTime`, `shareReplay` etc.: só quando necessário, com explicação (regra 0).
+- **RxJS**: confortável com `pipe` + `map`/`filter`/`tap`. `switchMap` LIBERADO com comentário de 1 linha (`// clique novo cancela a busca anterior`) desde 16/12 (15/12: achou o bug do telefone trocado sem switchMap e separou map × switchMap). `combineLatest`, `forkJoin`, `debounceTime`, `shareReplay` etc.: só quando necessário, com explicação (regra 0).
 - **Estado**: variáveis simples + subscribe. Signals/Observable+async pipe: permitido quando melhorar, explicando.
 - **Template**: só exibição + condições simples (`@if (x && y)`). Lógica maior vai para o `.ts` em getters/métodos com nome claro (ex.: `podeExcluir`). Se for preciso algo mais complexo no template, explicar.
 - **Formulários e componentes**: seguir o padrão da tela/UI-Kit.
@@ -129,7 +129,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 - Busca de 1 item: FirstOrDefault/FirstOrDefaultAsync (TS: find) + guard clause no objeto, sem comentário extra; First/FirstAsync só com comentário de 1 linha (lança exceção).
 - LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta (sem comentário sobre o retorno). Guard clause com bool: variável direto se o nome já é a pergunta do erro (if (temDocumentoSemAssinatura) return ...); ! só quando o nome é do caminho feliz (if (!clienteEstaAtivo) return ...), sem comentário; nunca == true / == false. Avançado só com comentário explicando.
 - Back: seguir Controller → Business → Repository; sem genéricos/extension methods novos; Model→DTO manual; erro de negócio com objeto de resultado; Mongo com $set só dos campos alterados.
-- Front: subscribe simples atribuindo em variáveis + takeUntilDestroyed(this.destroyRef) com inject(DestroyRef) (comentário de 1 linha: por que a fonte não termina sozinha e que o pipe encerra a assinatura ao fechar a tela); RxJS além de map/filter/tap só com explicação; template só exibe e condições simples.
+- Front: subscribe simples atribuindo em variáveis + takeUntilDestroyed(this.destroyRef) com inject(DestroyRef) (comentário de 1 linha: por que a fonte não termina sozinha e que o pipe encerra a assinatura ao fechar a tela); switchMap com comentário de 1 linha ('clique novo cancela a busca anterior'); RxJS além de map/filter/tap/switchMap só com explicação; template só exibe e condições simples.
 - Valores fixos direto no código (constante só se repetir ou for regra configurável).
 - Clean code/boas práticas: aplique, mas EXPLIQUE antes (na mini-spec) e na entrega.
 - Todo trecho avançado: comentário curto em português no código + seção "Explicações" na entrega (o que faz, por que, versão simples equivalente, como debugar).
@@ -147,6 +147,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 | 08/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false, nunca null) | Liberado sem explicação (só nome de pergunta) | 08/12 q1 'Any sempre retorna bool → false' e q2 'nunca vai ser null porque Any retorna bool' |
 | 08/12/2026 | Guard clause com variável bool | Escreve sozinho (`bool`→`!bool`) | Variável direto quando já é a pergunta do erro; `!` com comentário de 1 linha; nunca `== false` | 08/12 q3: escreveu `temDocumentoSemAssinatura == false` (inverteu sem precisar → barraria a pasta toda assinada) |
 | 07/12/2026 | `??` com `""`/espaços | Voltou 1 degrau (comentário dizia que `""` passa) | Domina de novo: comentário de 1 linha normal | 03/12 q3 `"   "` ✓ e 07/12 q1 `""` ✓ (2 seguidos) |
+| 16/12/2026 | `switchMap` (busca que depende de seleção/texto) | Só quando necessário, com explicação | Liberado com comentário de 1 linha ('clique novo cancela a busca anterior') | 15/12 (no chat): q1 telefone da Ana sob o nome Bruno com o porquê ('chega depois e escreve por cima'); q2 map × switchMap certo |
 | 07/12/2026 | Guard clause: inverter a condição | Reforço (errou `>=` em 26/11) | Escreve sozinho (`<=`→`>`, `bool`→`!bool`); perfil só pede: sem `else` depois do `return` | 04/12 q1 e 07/12 q2 escritos certos (2 seguidos); nos dois pôs `else` desnecessário |
 | 07/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false) | Mantém (sem mudança) | 03/12 q2 e 04/12 q2: 'vazio'/'[]' (já sabe que não é null nem erro) |
 | 30/11/2026 | `??` com `""` | Domina (IsNullOrWhiteSpace liberado com comentário) | Volta 1 degrau: comentário de todo `??` diz que `""` passa | 30/11 q2: `"" ?? nome` "dá erro" |
