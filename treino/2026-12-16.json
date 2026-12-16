@@ -1,0 +1,30 @@
+{
+  "data": "2026-12-16",
+  "dataExibicao": "quarta, 16/12",
+  "intro": "Quarta curta (~5 min, 2 perguntas). Hoje o switchMap descansa: é uma revisão de algo que você já viu em novembro, encerrar a assinatura quando a tela fecha, com código NOVO (avisos de prazo e \"está digitando\" no chat). Os treinos de 11, 14 e 15/12 continuam abertos no portal; se só der tempo de um, faça este. Explicar com suas palavras vale nas duas. Se travar, abra a dica.",
+  "minutos": 5,
+  "feedbackAnterior": "",
+  "aula": "<p><b>Aula do dia: a tela fechou, mas a assinatura continua</b></p>\n<p><b>Analogia:</b> sair da sala não é sair do grupo do WhatsApp. Você foi embora, mas as mensagens continuam chegando até você <b>sair do grupo</b>. No Angular, fechar a tela é sair da sala; <code>takeUntilDestroyed</code> é sair do grupo.</p>\n<p><b>Quando preciso me preocupar?</b></p>\n<table><tr><th>De onde vem o dado</th><th>Termina sozinho?</th><th>Precisa encerrar?</th></tr>\n<tr><td>Chamada HTTP (obter, listar)</td><td>Sim, depois da resposta</td><td>Não é obrigatório</td></tr>\n<tr><td>Aviso contínuo (Subject de um service, interval, valueChanges)</td><td>Não</td><td>Sim</td></tr></table>\n<p><b>O par de linhas, num contador de documentos assinados:</b></p>\n<pre>// 1) guarda a referência de \"quando esta tela fecha\"\nprivate destroyRef = inject(DestroyRef);\n\nngOnInit() {\n  // documentoAssinado$ não termina sozinho; o pipe encerra quando a tela fecha\n  this.documentoService.documentoAssinado$\n    .pipe(takeUntilDestroyed(this.destroyRef))   // 2) usa a referência\n    .subscribe(() =&gt; this.totalAssinados++);\n}</pre>\n<p><b>Para ler em português:</b> <code>takeUntilDestroyed</code> = \"receba <b>até</b> a tela ser <b>destruída</b>\". E quem sabe quando ela é destruída é o <code>destroyRef</code>, por isso ele vai dentro dos parênteses.</p>\n<p><b>Erro mais comum:</b> achar que fechar a tela já cancela o <code>subscribe</code>. O service continua vivo enquanto o sistema está aberto, e continua avisando todo mundo que assinou.</p>\n<p><b>Como debugar:</b> ponha um <code>console.log</code> dentro do <code>subscribe</code>, abra e feche a tela algumas vezes e provoque 1 aviso. Se o log aparecer mais de uma vez, há assinatura antiga viva.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "Assinatura que continua viva",
+      "tipo": "Leitura com resultado",
+      "enunciado": "Tela de Prazos: o usuário abriu e fechou a tela 2 vezes. Agora abriu pela 3ª vez e ela está aberta. Nesse momento chega 1 prazo novo. Quantas vezes a mensagem \"Prazo novo\" aparece, e por quê? Exemplo já preenchido: se ele tivesse aberto a tela só 1 vez → aparece 1 vez · porquê: só existe 1 assinatura. Sua vez: aparece ____ · porquê: ____ (explicar com suas palavras vale).",
+      "codigo": "// PrazosComponent\n// prazoNovo$ é um Subject de um service que vive enquanto o sistema está aberto\n\nngOnInit() {\n  this.prazoService.prazoNovo$.subscribe(prazo => {\n    this.mensagemService.mostrar('Prazo novo: ' + prazo.titulo);\n  });\n}",
+      "dica": "Cada vez que a tela abre, o ngOnInit roda e cria mais uma assinatura. Procure no código alguma linha que encerre as anteriores.",
+      "gabarito": "3 vezes. Porquê: cada abertura criou uma assinatura (3 no total) e nenhuma foi encerrada ao fechar a tela, porque falta o takeUntilDestroyed e o Subject não termina sozinho. As 2 telas fechadas continuam recebendo o aviso.",
+      "explicacao": "Dizer 'as antigas continuam assinadas' = acerto do conceito. Responder 1 = achou que fechar a tela cancela o subscribe. Responder 2 = contou só as fechadas ou esqueceu a atual (conceito parcial se o porquê estiver certo). Correção: .pipe(takeUntilDestroyed(this.destroyRef)) antes do subscribe."
+    },
+    {
+      "id": "q2",
+      "tema": "takeUntilDestroyed: completar a linha",
+      "tipo": "Escrita curta (lacunas)",
+      "enunciado": "Chat: o aviso \"Fulano está digitando...\" precisa parar de ser recebido quando a tela fecha. A linha do destroyRef já está pronta. Complete as 2 lacunas da linha do pipe. Se não lembrar a sintaxe, explique com suas palavras o que essa linha precisa fazer (vale como acerto do conceito). Formato: lacuna 1 = ____ · lacuna 2 = ____",
+      "codigo": "// ConversaComponent\nprivate destroyRef = inject(DestroyRef);   // já pronto\n\nngOnInit() {\n  // usuarioDigitando$ não termina sozinho\n  this.chatService.usuarioDigitando$\n    .pipe(____1____(this.____2____))\n    .subscribe(nome => this.textoDigitando = nome + ' está digitando...');\n}",
+      "dica": "Leia em português: 'receba até a tela ser destruída'. A segunda lacuna é a variável criada na primeira linha do código.",
+      "gabarito": "lacuna 1 = takeUntilDestroyed · lacuna 2 = destroyRef. Linha completa: .pipe(takeUntilDestroyed(this.destroyRef))",
+      "explicacao": "É a mesma lacuna que falhou em 16/11 (e só descrita em 13 e 17/11). Explicar 'encerra a assinatura quando a tela fecha' = acerto do conceito, com 'escrita: ainda não'. Escrever as duas = 1º acerto da escrita do par (o perfil só sobe de degrau após 2 seguidos)."
+    }
+  ]
+}
