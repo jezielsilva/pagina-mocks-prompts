@@ -5,6 +5,7 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
+- 16/12 (manhã): Jeziel pediu para fazer NO CHAT as aulas de 15/12 (7+8) e 16/12 (M0.9 + M1.1, gerada às 09h50 em trilha/2026-12-16.json). Correção vai sendo registrada pelo chat. Depois: M1 aulas 2+3 (17/12).
 - Próximas aulas: Módulo 0, aula 9 ("Revisão + estudo de caso: abrir a tela de documentos do cliente") + Módulo 1, aula 1 ("O que é requisito e por que projeto falha por requisito ruim") em 16/12. Depois: Módulo 1, aulas 2 + 3 (17/12).
 - 15/12 (11h): aulas 7+8 publicadas (trilha/2026-12-15.json), aguardando resposta. Sem Issues da trilha para corrigir (14/12 já corrigida no chat). q6 = revisão de idempotência (POST × PUT, duplo clique em 'Lançar horas'). Total publicado: 4/119. Dias sem resposta acumulados antes de hoje: 0.
 - 14/12: aulas 5+6 feitas e corrigidas NO CHAT (pelo celular), ≈5,5/6. FECHARAM: 401 × 403 (token vencido = 401 com o porquê certo) e GET "seguro" (disse sozinho que o Teams abre o link para montar a prévia). Abertos: ver "Pontos para reforçar" de 14/12.

@@ -1,0 +1,78 @@
+{
+ "data": "2026-12-16",
+ "dataExibicao": "quarta, 16/12",
+ "titulo": "Revisão do Módulo 0 (abrir a tela de documentos) + O que é requisito",
+ "modulo": "Módulo 0 · aula 9 de 9 + Módulo 1 — Engenharia de Requisitos · aula 1 de 9",
+ "intro": "Feita no chat. Fecha a base da web juntando tudo num clique e abre Requisitos: por que projeto falha por requisito ruim.",
+ "minutos": 60,
+ "feedbackAnterior": "",
+ "aula": "<p><i>Feita no chat em 16/12 (junto com as aulas de 15/12).</i></p>\n<h2>Aula A — Revisão do Módulo 0: abrir a tela de documentos do cliente</h2>\n<p>Tudo o que você viu nas aulas 1 a 8 acontece em menos de 1 segundo quando a advogada clica em \"Documentos\" do cliente 12:</p>\n<table><tr><th>#</th><th>Parada</th><th>O que acontece</th><th>Se falhar</th></tr>\n<tr><td>1</td><td>Tela (Angular)</td><td>Monta o pedido: <code>GET /api/clientes/12/documentos</code> + header <code>Authorization: Bearer ...</code></td><td>Erro no console, nada sai</td></tr>\n<tr><td>2</td><td>DNS</td><td>Traduz o nome do sistema em IP</td><td>\"Não foi possível encontrar o endereço\"</td></tr>\n<tr><td>3</td><td>HTTPS</td><td>Abre o túnel e confere o certificado</td><td>\"Sua conexão não é particular\"</td></tr>\n<tr><td>4</td><td>API (.NET, 1 processo, 1 thread por pedido)</td><td>Lê o token (quem é), confere a permissão (pode ver o cliente 12?)</td><td>401 (quem é você?) · 403 (sei quem é, não pode)</td></tr>\n<tr><td>5</td><td>Banco (Mongo)</td><td>A API, agora como <b>cliente</b> do banco, busca os documentos (com <code>await</code>: a thread atende outro enquanto espera)</td><td>500 (banco fora) ou lentidão</td></tr>\n<tr><td>6</td><td>Volta</td><td>200 + corpo JSON com a lista; a tela só exibe</td><td>Campos nulos (formato errado)</td></tr></table>\n<p><b>Como usar isso no trabalho:</b> quando algo \"não abre\", pergunte <b>em qual parada parou</b>. Apareceu um status HTTP? Então DNS e HTTPS funcionaram. Foi 401/403? O problema é identidade/permissão, não o banco. Foi 500? Olhe o log do back.</p>\n<h3>Em uma frase</h3><p><b>Um clique = tela → DNS → HTTPS → API (quem é? pode?) → banco → volta; saber a parada corta metade do debug.</b></p>\n<h2>Aula B — Módulo 1: o que é requisito e por que projeto falha por requisito ruim</h2>\n<h3>O que é</h3><p><b>Requisito</b> é o que o sistema precisa <b>fazer</b> ou como precisa <b>se comportar</b> para resolver um problema real de alguém. Ele descreve o <b>problema e a necessidade</b>, não a solução. \"Quero um botão de exportar Excel\" é uma <b>solução</b> que o usuário imaginou; o requisito por trás pode ser \"o sócio precisa distribuir os prazos da semana na reunião de segunda\".</p>\n<h3>Por que existe</h3><p>Código bem feito em cima do requisito errado é desperdício caprichado. Pesquisas do setor apontam requisito mal entendido como uma das principais causas de projeto atrasado ou abandonado. E o custo de corrigir cresce em cada etapa: ajustar uma frase numa conversa custa minutos; descobrir em produção custa retrabalho, dados para migrar e confiança perdida.</p>\n<h3>Analogia</h3><p>O cliente chega no escritório e diz: \"quero processar meu vizinho\". O bom advogado não sai protocolando: pergunta <b>o que aconteceu e o que ele quer resolver</b>. Talvez uma notificação extrajudicial resolva. O dev sênior faz o mesmo com o pedido de funcionalidade.</p>\n<h3>No seu dia a dia</h3><p>Pedido: \"avisar os advogados dos prazos\". O time fez um e-mail 1 dia antes. Na prática: prazo fatal precisa de aviso com dias <b>úteis</b> de antecedência, o advogado não lê e-mail no fórum, e o sócio quer ver os prazos de toda a equipe. Ninguém perguntou <b>quem</b> usa, <b>quando</b>, <b>com que antecedência</b> e <b>o que acontece se falhar</b>.</p>\n<h3>Erros comuns</h3><ul><li>Aceitar a solução pronta do usuário sem perguntar o problema.</li><li>Palavras vagas: \"rápido\", \"fácil\", \"avisar\" — rápido quanto? avisar como?</li><li>Esquecer os casos de exceção (feriado, prazo vencido, advogado de férias).</li></ul>\n<h3>Em uma frase</h3><p><b>Requisito é o problema e a necessidade de alguém, dito de forma clara; perguntar antes de codar é o trabalho mais barato do projeto.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Aula A — Revisão do Módulo 0",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual é a ordem certa quando a advogada clica em 'Documentos' do cliente 12? Formato: letra + 1 frase.",
+   "opcoes": [
+    "Tela → banco → API → DNS → volta",
+    "Tela → DNS → HTTPS → API confere token e permissão → banco → volta com JSON",
+    "Tela → API → DNS → HTTPS → banco → volta",
+    "DNS → banco → tela → API → volta"
+   ],
+   "dica": "Antes de falar com a API, o navegador precisa achar o servidor e abrir o túnel.",
+   "gabarito": "B",
+   "explicacao": "Ordem do caminho de um clique com tudo do módulo."
+  },
+  {
+   "id": "q2",
+   "tema": "Aula A — Revisão do Módulo 0",
+   "tipo": "Aplicar (diagnóstico)",
+   "enunciado": "Para cada sintoma, diga em qual parada parou: (1) 'Não foi possível encontrar o endereço' · (2) status 403 · (3) status 500 com log 'timeout ao conectar no banco'. Formato: '1) ... · 2) ... · 3) ...'. Ex. (outro caso): 'certificado vencido → HTTPS'.",
+   "dica": "Use a tabela: cada sintoma tem uma parada.",
+   "gabarito": "1) DNS (não achou o IP) · 2) API — sabe quem é, mas não tem permissão para o cliente 12 · 3) banco — a API (cliente do banco) não conseguiu falar com o Mongo.",
+   "explicacao": "Acerto = 3 paradas certas."
+  },
+  {
+   "id": "q3",
+   "tema": "Aula B — O que é requisito",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "O sócio pede: 'Quero um botão para exportar os prazos em Excel'. O que é o REQUISITO aqui? Formato: letra + 1 frase.",
+   "opcoes": [
+    "O botão de Excel: é o que ele pediu",
+    "A necessidade por trás: ex. distribuir/conferir os prazos da semana da equipe — o Excel é uma solução possível",
+    "Usar a biblioteca X de Excel no back",
+    "Não há requisito: é só uma tarefa técnica"
+   ],
+   "dica": "Requisito descreve o problema/necessidade ou a solução que a pessoa imaginou?",
+   "gabarito": "B",
+   "explicacao": "O Excel é solução proposta; o requisito é a necessidade. Pode até acabar sendo Excel, mas depois de perguntar 'para quê?'."
+  },
+  {
+   "id": "q4",
+   "tema": "Aula B — O que é requisito",
+   "tipo": "Aplicar",
+   "enunciado": "Pedido: 'avisar os advogados dos prazos'. O time fez um e-mail 1 dia antes. Reclamações: prazo fatal precisava de 5 dias úteis, ninguém lê e-mail no fórum, o sócio queria ver os prazos da equipe. Escreva 3 perguntas que deveriam ter sido feitas ANTES. Formato: '1) ... · 2) ... · 3) ...'. Ex. (outro caso, relatório de horas): '1) Quem vai ler o relatório? · 2) Com que frequência? · 3) O que faz com ele depois?'.",
+   "dica": "Pense em QUEM recebe, QUANDO (antecedência, dias úteis), POR ONDE, e o que acontece se falhar.",
+   "gabarito": "Exemplos: quem precisa ser avisado (advogado, sócio, equipe)? · com quanta antecedência, e conta dia útil/feriado? · por qual canal o advogado realmente vê (app, WhatsApp, tela)? · todo prazo ou só fatal? · o que acontece se o aviso falhar/ninguém confirmar?",
+   "explicacao": "Acerto = 3 perguntas que descobririam pelo menos 2 dos 3 problemas."
+  },
+  {
+   "id": "q5",
+   "tema": "A + B",
+   "tipo": "Decidir e justificar",
+   "enunciado": "Chamado: 'A tela de documentos do cliente está lenta, resolve'. Antes de abrir o código, faça 2 perguntas: uma para entender o REQUISITO (o que é 'lenta' para quem pediu) e uma para achar a PARADA do caminho. Formato: 'Requisito: ... | Parada: ...'. Ex. (outro caso, 'login não funciona'): 'Requisito: para todos ou só um usuário, desde quando? | Parada: aparece algum status (401?) ou nem chega na API?'.",
+   "dica": "'Lenta' é vago: quanto tempo leva e quanto seria aceitável? E no Network do DevTools, o tempo está no pedido ou na tela montando?",
+   "gabarito": "Requisito: quanto tempo leva hoje e quanto seria aceitável; é com todo cliente ou só com quem tem muitos documentos; desde quando. | Parada: no Network, o pedido demora (API/banco — ver log/consulta) ou o pedido é rápido e a tela demora para montar (front)?",
+   "explicacao": "Acerto = 1 pergunta de expectativa/escopo + 1 que localize a parada."
+  },
+  {
+   "id": "q6",
+   "tema": "Revisão — aula 4 (status de regra de negócio)",
+   "tipo": "Revisão espaçada",
+   "enunciado": "O usuário tenta excluir um documento JÁ ASSINADO. A regra diz que não pode. Qual status o back devolve, e por que não 500? Formato: 'Status: ... | Não é 500 porque: ...'.",
+   "dica": "Não é bug do servidor: o pedido conflita com o estado atual do documento.",
+   "gabarito": "Status: 409 (conflito com o estado atual) + mensagem 'Documento assinado não pode ser excluído'. 400/422 também aceitos com justificativa. | Não é 500 porque: 500 é erro inesperado do servidor (bug); aqui o servidor funcionou e recusou por regra — misturar polui log e alertas.",
+   "explicacao": "Ponto aberto de 10/12 (q3)."
+  }
+ ]
+}
