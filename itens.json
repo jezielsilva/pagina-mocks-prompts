@@ -1,6 +1,16 @@
 {
-  "atualizado": "2026-12-17T09:30:00-03:00",
+  "atualizado": "2026-12-17T10:17:31-03:00",
   "itens": [
+    {
+      "id": "trilha-2026-12-17",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Trilha",
+      "titulo": "Aulas de quinta, 17/12 — Levantamento de requisitos + Requisito funcional × não funcional",
+      "data": "2026-12-17T10:17:31-03:00",
+      "arquivo": "trilha/index.html?d=2026-12-17"
+    },
     {
       "id": "treino-2026-12-17",
       "tipo": "artefato",

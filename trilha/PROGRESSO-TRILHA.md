@@ -5,7 +5,9 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
-- Próximas aulas: Módulo 1, aulas 2 ("Levantamento: entrevista, observação e protótipo/mock") e 3 ("Requisito funcional × não funcional") em 17/12. Abrir com 5 min de reforço de "requisito = necessidade, não solução" (16/12 q3: escolheu o botão de Excel e listou tarefas técnicas como requisito) e usar isso na revisão.
+- Próximas aulas: Módulo 1, aulas 4 ("Regra de negócio") e 5 ("História de usuário") em 18/12 (sexta: última pergunta = estudo de caso da semana).
+- 17/12: aulas 2+3 enviadas NO CHAT junto com o treino do dia (4 perguntas, como em 16/12; q2 retoma "requisito = necessidade"), aguardando resposta. Corrigir no chat; não gerar outro dia.
+- (antes) Próximas aulas: Módulo 1, aulas 2 ("Levantamento: entrevista, observação e protótipo/mock") e 3 ("Requisito funcional × não funcional") em 17/12. Abrir com 5 min de reforço de "requisito = necessidade, não solução" (16/12 q3: escolheu o botão de Excel e listou tarefas técnicas como requisito) e usar isso na revisão.
 - 16/12: aulas de 15/12 (M0.7+8) e 16/12 (M0.9 + M1.1) feitas e corrigidas NO CHAT, 6/8. MÓDULO 0 CONCLUÍDO. Dias sem resposta: 0.
 - Próximas aulas: Módulo 0, aula 9 ("Revisão + estudo de caso: abrir a tela de documentos do cliente") + Módulo 1, aula 1 ("O que é requisito e por que projeto falha por requisito ruim") em 16/12. Depois: Módulo 1, aulas 2 + 3 (17/12).
 - 15/12 (11h): aulas 7+8 publicadas (trilha/2026-12-15.json), aguardando resposta. Sem Issues da trilha para corrigir (14/12 já corrigida no chat). q6 = revisão de idempotência (POST × PUT, duplo clique em 'Lançar horas'). Total publicado: 4/119. Dias sem resposta acumulados antes de hoje: 0.
