@@ -1,0 +1,40 @@
+{
+  "data": "2026-12-17",
+  "dataExibicao": "quinta, 17/12",
+  "intro": "2º dia do switchMap, com código novo: q1 no Gerador de peças e q2 em Publicações. A q3 é uma lacuna curta para encerrar a assinatura na Agenda. Explicar com suas palavras vale em todas. Se travar, abra a dica.",
+  "minutos": 10,
+  "feedbackAnterior": "<p><b>Resumo de 15 e 16/12 (corrigidos no chat): 3,5 de 4.</b></p>\n<ul>\n<li>✅ <b>switchMap (15/12):</b> você achou o telefone da Ana embaixo do nome do Bruno e disse o motivo certo: a resposta dela <b>chega depois</b> e escreve por cima. Só um ajuste de nome: isso não é falta de validação, é falta de <b>cancelar</b> a busca antiga. O <code>switchMap</code> faz isso.</li>\n<li>✅ <b>map × switchMap (15/12):</b> os dois certos. Contar participantes só mexe no valor → <code>map</code>. Pesquisar na API é outra chamada → <code>switchMap</code>.</li>\n<li>✅ <b>Vazamento (16/12 q1):</b> 3 mensagens, porque cada entrada na tela assina de novo.</li>\n<li>⚠️ <b>Encerrar a assinatura (16/12 q2):</b> você lembrou do <code>destroyRef</code>. Faltou a função em volta dele: <pre>.pipe(takeUntilDestroyed(this.destroyRef))</pre> E o momento: ela encerra quando <b>a tela fecha</b>, não quando a mensagem é enviada. A q3 de hoje treina isso.</li>\n</ul>\n<p><b>Perfil de código:</b> o <code>switchMap</code> já está liberado no código que a IA gera para você, com comentário de 1 linha.</p>",
+  "aula": "<p><b>switchMap: o que ele cancela e o que ele não cancela</b></p>\n<p>O <code>switchMap</code> cancela a busca anterior <b>só se ela ainda não respondeu</b>. Se a resposta já chegou, ela já apareceu na tela, e não há mais nada para cancelar.</p>\n<p><b>Analogia:</b> você pede um café e, antes de ficar pronto, troca por um suco. O café é cancelado. Mas, se o café já estava na sua mão, você já o recebeu; o suco vem depois.</p>\n<p>Para cada clique, faça uma pergunta: <b>a resposta chegou antes do próximo clique?</b></p>\n<table><tr><th>a resposta chegou antes do próximo clique?</th><th>o que acontece</th></tr>\n<tr><td>sim</td><td>aparece na tela (e depois é trocada pela próxima)</td></tr>\n<tr><td>não</td><td>é cancelada e nunca aparece</td></tr>\n<tr><td>não houve próximo clique</td><td>aparece e fica</td></tr></table>\n<p><b>O erro mais comum: usar map para chamar um serviço</b></p>\n<pre>// map: entrega o PEDIDO, sem enviar\n.pipe(map(id =&gt; this.clienteService.obter(id)))\n\n// switchMap: envia o pedido e entrega a RESPOSTA\n.pipe(switchMap(id =&gt; this.clienteService.obter(id)))</pre>\n<p>Um serviço HTTP do Angular devolve um <code>Observable</code>, que é como um pedido anotado no papel: só vai para a cozinha quando alguém assina (<code>subscribe</code>). O <code>switchMap</code> assina por você. O <code>map</code> só repassa o papel.</p>\n<p><b>Versão simples equivalente ao switchMap</b> (a ideia, sem RxJS): guardar a assinatura e cancelar antes de buscar de novo.</p>\n<pre>this.buscaAtual?.unsubscribe(); // cancela a busca anterior\nthis.buscaAtual = this.clienteService.obter(id)\n  .subscribe(res =&gt; this.cliente = res);</pre>\n<p><b>Revisão de 1 minuto: encerrar a assinatura</b></p>\n<p>Leia o nome em partes: <code>takeUntil</code> = \"receba até\" · <code>Destroyed</code> = \"a tela ser destruída (fechada)\". Então <code>takeUntilDestroyed(this.destroyRef)</code> = <b>receba até a tela fechar</b>.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "switchMap: o que chega a aparecer",
+      "tipo": "Leitura (valores)",
+      "enunciado": "No Gerador de peças, o usuário clicou em 3 modelos. Quais prévias chegam a aparecer na tela? Responda sim ou não para o 2º e o 3º clique, com o motivo. O 1º já está feito: \"Procuração: sim, chegou em 0,6 s, antes do 2º clique\".",
+      "codigo": "// mostra a prévia do modelo clicado (encerramento da assinatura omitido aqui)\nthis.modeloClicado$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(modeloId => this.modeloService.obterPrevia(modeloId))\n  )\n  .subscribe(previa => {\n    this.previa = previa;\n  });\n\n// clique            momento do clique   a resposta leva   chegaria em\n// 1º Procuração     0,0 s               0,6 s             0,6 s\n// 2º Contrato       1,0 s               1,5 s             2,5 s\n// 3º Petição        2,0 s               0,3 s             2,3 s",
+      "dica": "Para o 2º clique, compare \"chegaria em\" com o momento do 3º clique. A resposta chegou antes?",
+      "gabarito": "Contrato: não. Chegaria em 2,5 s, mas o 3º clique veio em 2,0 s e cancelou a busca. Petição: sim. Chega em 2,3 s, não há clique depois, e ela fica na tela.",
+      "explicacao": "O switchMap só cancela o que ainda não respondeu. A Procuração já tinha chegado quando veio o 2º clique, por isso apareceu. O Contrato ainda estava a caminho no 3º clique e foi cancelado. Sem switchMap, o Contrato chegaria em 2,5 s, depois da Petição (2,3 s), e ficaria na tela errado. Aceitar 'Contrato não, Petição sim' com a ideia de que o clique novo cancelou o que estava a caminho."
+    },
+    {
+      "id": "q2",
+      "tema": "map × switchMap: debug",
+      "tipo": "Achar o bug",
+      "enunciado": "Ao escolher um processo, a tabela de publicações não carrega. O console.log mostra \"Observable\" em vez da lista, e a aba Network não mostra nenhuma requisição. O que você mudaria no código e por quê? Explicar com suas palavras também vale.",
+      "codigo": "publicacoes: any;\n\n// carrega as publicações do processo escolhido (encerramento da assinatura omitido aqui)\nthis.processoEscolhido$\n  .pipe(\n    map(processoId => this.publicacaoService.listarPorProcesso(processoId))\n  )\n  .subscribe(res => {\n    console.log(res); // mostra: Observable\n    this.publicacoes = res;\n  });",
+      "dica": "Olhe o que vem depois da seta =>. É uma conta com o valor ou uma chamada a um serviço?",
+      "gabarito": "Trocar map por switchMap: switchMap(processoId => this.publicacaoService.listarPorProcesso(processoId)). O map só repassa o pedido (Observable) sem enviar; o switchMap assina o pedido, a requisição sai e o subscribe recebe a lista.",
+      "explicacao": "listarPorProcesso faz uma chamada HTTP e devolve um Observable. Com map ninguém assina esse Observable, então a requisição não sai (Network vazia) e res é o próprio Observable. Com switchMap a requisição sai e res é a lista. De quebra, escolher outro processo cancela a busca anterior. Conceito certo = dizer que é outra chamada, então precisa de switchMap. Sinal para debug no trabalho: apareceu 'Observable' no console, procure um map que chama serviço."
+    },
+    {
+      "id": "q3",
+      "tema": "Encerrar a assinatura",
+      "tipo": "Completar lacunas",
+      "enunciado": "Na Agenda, complete as lacunas 2 e 3 (a 1 já está feita: inject(DestroyRef)). Se não lembrar a escrita da 2, explique com suas palavras o que ela precisa fazer.",
+      "codigo": "export class AgendaComponent implements OnInit {\n  private destroyRef = inject(DestroyRef); // lacuna 1 (feita)\n\n  ngOnInit() {\n    // aviso em tempo real: esta fonte não termina sozinha\n    // a assinatura encerra quando ____3____\n    this.agendaHub.compromissoAlterado$\n      .pipe(____2____)\n      .subscribe(compromisso => {\n        this.atualizarNaLista(compromisso);\n      });\n  }\n}",
+      "dica": "Monte o nome em inglês: \"receba até\" + \"destruída\". Dentro dos parênteses vai a variável da lacuna 1, com this.",
+      "gabarito": "Lacuna 2: takeUntilDestroyed(this.destroyRef). Lacuna 3: a tela (o componente) fecha / é destruída.",
+      "explicacao": "O compromissoAlterado$ continua avisando enquanto o sistema estiver aberto. O takeUntilDestroyed(this.destroyRef) avisa a assinatura para parar quando o usuário sai da Agenda. Não é quando o compromisso é salvo nem quando o aviso chega: o gatilho é a tela fechar. Sem isso, cada visita à Agenda deixa mais uma assinatura viva e o mesmo aviso é tratado várias vezes. Lacuna 3 certa = acerto do conceito; lacuna 2 escrita certa = 1º acerto da escrita."
+    }
+  ]
+}
