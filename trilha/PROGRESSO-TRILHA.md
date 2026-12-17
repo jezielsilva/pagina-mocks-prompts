@@ -6,7 +6,9 @@
 
 ## Posição atual
 - 17/12 CONCLUÍDO (feito e corrigido NO CHAT, ≈2,75/4): NÃO gerar outro dia em 17/12. Dias sem resposta: 0.
-- Próximas aulas (18/12, sexta): "requisito = necessidade, não solução" falhou 2 dias seguidos (16/12 q3 e 17/12 q5). Foi pedida uma nova tentativa no chat em 17/12. SE houver registro de que ele acertou: Módulo 1, aulas 4 ("Regra de negócio") + 5 ("História de usuário"). SE NÃO: Aula A = REFAZER a aula 1 com abordagem nova (diálogo pronto, pergunta ruim × pergunta boa) + Aula B = aula 4; a aula 5 passa para segunda. Sexta: última pergunta = estudo de caso da semana.
+- Próximas aulas (18/12, sexta): Aula A = REFAZER Módulo 1 aula 1 ("O que é requisito") com abordagem nova + Aula B = Módulo 1 aula 4 ("Regra de negócio"). A aula 5 ("História de usuário") passa para segunda, 21/12. Última pergunta = estudo de caso da semana.
+- Nova tentativa em 17/12 (sócio pede gráfico de pizza na tela de horas): PARCIAL. Saiu do componente e perguntou "que tipo de informação ele precisa?" (avanço), mas voltou ao formato/gráfico e não disse PARA QUÊ (a decisão que o sócio vai tomar). Abordagem para 18/12: escada componente → informação → decisão, com diálogo pronto.
+- Enunciados de requisito: ele achou a q5 de 17/12 confusa (não ficou claro o que já existia e o que era novo). SEMPRE dizer no cenário o que existe hoje, o que é pedido novo e o que se espera na resposta.
 - (antes) Próximas aulas: Módulo 1, aulas 2 ("Levantamento: entrevista, observação e protótipo/mock") e 3 ("Requisito funcional × não funcional") em 17/12. Abrir com 5 min de reforço de "requisito = necessidade, não solução" (16/12 q3: escolheu o botão de Excel e listou tarefas técnicas como requisito) e usar isso na revisão.
 - 16/12: aulas de 15/12 (M0.7+8) e 16/12 (M0.9 + M1.1) feitas e corrigidas NO CHAT, 6/8. MÓDULO 0 CONCLUÍDO. Dias sem resposta: 0.
 - Próximas aulas: Módulo 0, aula 9 ("Revisão + estudo de caso: abrir a tela de documentos do cliente") + Módulo 1, aula 1 ("O que é requisito e por que projeto falha por requisito ruim") em 16/12. Depois: Módulo 1, aulas 2 + 3 (17/12).
