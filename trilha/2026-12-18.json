@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-18",
+ "dataExibicao": "sexta, 18/12",
+ "titulo": "O que é requisito (por outro caminho) + Regra de negócio",
+ "modulo": "Módulo 1 — Engenharia de Requisitos · aula 1 (refeita) e aula 4 de 9",
+ "intro": "Hoje partimos da sua objeção de ontem para fechar o que é requisito (a escada componente → informação → decisão) e vemos onde mora a regra de negócio. Sexta: a pergunta 5 é o estudo de caso da semana.",
+ "minutos": 60,
+ "feedbackAnterior": "",
+ "aula": "<h2>Aula A — O que é requisito (de novo, por outro caminho): a escada componente → informação → decisão</h2>\n<h3>Começando pela sua objeção</h3>\n<p>Ontem você disse: <i>\"o dev não precisa saber o que o sócio vai fazer com a informação, só entregar a informação\"</i>. Metade disso está <b>certa</b>: a decisão é do sócio, não sua. Você não vai decidir quem renegociar nem quem demitir.</p>\n<p>A outra metade é o ponto da aula: <b>o uso define QUAL informação entregar</b>. Você mesmo listou a dúvida certa: \"horas de cliente, de prazo, de processo, de fornecedor?\". Isso JÁ é levantamento. O passo que falta é transformar essa dúvida em <b>pergunta para o sócio</b>, em vez de escolher sozinho.</p>\n<h3>Mesmo pedido, 3 usos, 3 entregas diferentes</h3>\n<table><tr><th>O sócio diz \"quero ver as horas\" porque…</th><th>Então a informação certa é…</th></tr>\n<tr><td>…vai decidir quais clientes renegociar</td><td>Horas por <b>cliente</b> × horas contratadas no mês</td></tr>\n<tr><td>…vai redistribuir trabalho da equipe</td><td>Horas por <b>advogado</b> na semana, com quem passou de 44h</td></tr>\n<tr><td>…vai cobrar o cliente no fim do mês</td><td>Só horas <b>faturáveis</b>, por processo, com descrição</td></tr></table>\n<p>Se você não perguntar o \"para quê\", vai acertar no máximo 1 de 3. Os outros 2 viram retrabalho, e o retrabalho é seu.</p>\n<h3>A escada (suba sempre até o 3º degrau)</h3>\n<table><tr><th>Degrau</th><th>Pergunta</th><th>Exemplo</th></tr>\n<tr><td>1. Componente (solução)</td><td>\"Que tela, botão, gráfico?\"</td><td>\"Gráfico de pizza na tela de horas\"</td></tr>\n<tr><td>2. Informação</td><td>\"Que dado você precisa ver?\"</td><td>\"Horas por cliente no mês\"</td></tr>\n<tr><td>3. Decisão (para quê)</td><td>\"O que você vai fazer quando olhar isso?\"</td><td>\"Decidir quem renegociar\"</td></tr></table>\n<p><b>Requisito</b> mora no degrau 3 (com o 2 junto). O degrau 1 vem DEPOIS, e é você quem propõe.</p>\n<h3>Diálogo pronto (use no trabalho)</h3>\n<pre>Sócio: Quero um gráfico de pizza na tela de horas.\nVocê: Claro. Quando o senhor olhar esse gráfico, o que vai decidir?\nSócio: Quais clientes estão consumindo mais do que pagam.\nVocê: Então o que importa é horas por cliente comparadas com o contrato, certo? Por mês?\nSócio: Isso, por mês.\nVocê: Pizza não mostra bem o \"passou do contrato\". Posso trazer uma lista com os clientes acima do limite em vermelho?</pre>\n<p>Repare: você não decidiu nada pelo sócio. Só descobriu o que ele precisa e propôs a melhor solução.</p>\n<h3>Analogia</h3><p>Farmacêutico. O cliente pede \"um remédio forte para dor\". O bom farmacêutico pergunta \"dor onde? para quê você precisa estar bem?\". Ele não decide a vida do cliente, mas sem essas perguntas entrega o remédio errado.</p>\n<h3>Erro comum</h3><p>Parar no degrau 2 (\"que tipo de informação?\") e voltar para o 1 (\"pizza ou barra?\"). O degrau 3 é o que tira a ambiguidade.</p>\n<h3>Em uma frase</h3><p><b>Requisito = quem precisa + de qual informação + para decidir/fazer o quê; a tela vem depois.</b></p>\n\n<h2>Aula B — Regra de negócio (e onde ela mora: no back)</h2>\n<h3>O que é</h3><p><b>Regra de negócio</b> (em inglês, <i>business rule</i>) é uma regra do escritório que existiria mesmo sem sistema: uma restrição, um cálculo ou uma condição. Ex.: \"horas de um mês já faturado não podem ser editadas\". Isso valia no tempo do papel também.</p>\n<h3>Requisito × regra de negócio</h3>\n<table><tr><th>Requisito funcional</th><th>Regra de negócio que vale dentro dele</th></tr>\n<tr><td>O advogado lança horas</td><td>Não pode lançar mais de 24h no mesmo dia; mês faturado não aceita edição</td></tr>\n<tr><td>O usuário exclui documento</td><td>Documento assinado não pode ser excluído</td></tr>\n<tr><td>O advogado conclui um prazo</td><td>Prazo só é concluído com o protocolo anexado</td></tr></table>\n<p>O requisito diz <b>o que</b> o sistema faz; a regra diz <b>em que condições</b> pode e <b>como</b> calcula.</p>\n<h3>Tipos mais comuns</h3>\n<ul><li><b>Restrição:</b> \"documento assinado não pode ser excluído\".</li>\n<li><b>Cálculo (derivação):</b> \"valor da hora = tabela do cliente; se não houver, tabela padrão\".</li>\n<li><b>Permissão:</b> \"só o responsável e o sócio veem o chat do processo sigiloso\".</li>\n<li><b>Estado/fluxo:</b> \"prazo vai de Aberto → Cumprido só com protocolo\".</li></ul>\n<h3>Por que mora no back</h3>\n<ul><li><b>O front pode ser contornado.</b> Qualquer um com o token chama a API direto (Postman, script, outro app). Botão desabilitado não segura ninguém.</li>\n<li><b>Um lugar só.</b> A mesma regra vale na tela, no app, na integração e na importação. Se está em cada tela, uma hora alguém esquece uma.</li>\n<li><b>Mudança barata.</b> Quando o escritório mudar a regra, você muda num ponto.</li></ul>\n<p>O front pode <b>repetir</b> a regra para conforto (desabilitar o botão, avisar antes), mas é só cortesia. Quem <b>decide</b> é o back, que recusa com status de regra (409/422) e uma mensagem clara.</p>\n<h3>Analogia</h3><p>A placa \"proibido entrar\" na porta é o front: ajuda quem é honesto. A catraca é o back: segura todo mundo. Prédio só com placa não é seguro.</p>\n<h3>Erro comum</h3><p>Regra só no Angular (\"o botão nem habilita\"). E o segundo erro: regra escrita no código como número fixo quando o negócio muda sempre (ex.: dia de fechamento do mês) → isso vira configuração.</p>\n<h3>Em uma frase</h3><p><b>Regra de negócio é a lei do escritório; o back aplica e recusa, o front só avisa.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Aula A — O que é requisito",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual destas frases é um requisito de verdade (sobe até o degrau 3)? Formato: letra + 1 frase dizendo em qual degrau estão as outras. Ex. (outro caso): 'B — as outras ficam no degrau 1, porque falam de tela'.",
+   "opcoes": [
+    "Colocar um gráfico de pizza na tela de horas",
+    "O sócio precisa ver, todo mês, quais clientes passaram das horas contratadas, para decidir quem renegociar",
+    "Criar um endpoint GET que devolve as horas agrupadas por cliente",
+    "Usar uma biblioteca de gráficos no Angular"
+   ],
+   "dica": "Procure a frase que tem pessoa + informação + para quê.",
+   "gabarito": "B. As outras são degrau 1 (componente/solução técnica): gráfico, endpoint e biblioteca.",
+   "explicacao": "B tem quem (sócio), qual informação (clientes acima do contratado, por mês) e decisão (renegociar). Endpoint e biblioteca são solução, não necessidade."
+  },
+  {
+   "id": "q2",
+   "tema": "Aula A — O que é requisito",
+   "tipo": "Aplicar (perguntas de levantamento)",
+   "enunciado": "HOJE EXISTE: a tela de timesheet, onde cada advogado lança as próprias horas. PEDIDO NOVO (incompleto de propósito): a coordenadora diz 'quero um relatório das horas da equipe'. ESPERA-SE: 2 perguntas que você faria a ela para subir a escada, sem citar tela, formato ou gráfico. Formato: 'Informação: ... | Para quê: ...'. Ex. (outro caso, prazos): 'Informação: quais prazos — só os fatais ou todos, de quantos dias para frente? | Para quê: quando a senhora olhar essa lista, o que vai fazer com ela?'",
+   "dica": "Uma pergunta descobre QUAIS horas (por quem, de quê, de quando). A outra descobre O QUE ela vai fazer com isso.",
+   "gabarito": "Informação: quais horas — por advogado ou por cliente? faturáveis e internas juntas? de qual período (semana, mês)? | Para quê: o que a senhora vai decidir/fazer quando olhar esse relatório (redistribuir trabalho, ver quem está sobrecarregado, conferir antes de faturar)?",
+   "explicacao": "Acerto = 1 pergunta de informação + 1 de finalidade, sem componente. Perguntar 'PDF ou Excel?' ou 'gráfico de quê?' volta ao degrau 1."
+  },
+  {
+   "id": "q3",
+   "tema": "Aula B — Regra de negócio",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual destas frases é uma REGRA DE NEGÓCIO? Formato: letra + 1 frase dizendo o que as outras são. Ex. (outro caso): 'C — A é requisito não funcional, B é detalhe de tela, D é decisão técnica'.",
+   "opcoes": [
+    "A tela de horas deve abrir em até 2 segundos com 1 ano de lançamentos",
+    "Horas de um mês já faturado não podem ser editadas",
+    "O botão Salvar fica no canto inferior direito",
+    "O sistema guarda as horas no MongoDB"
+   ],
+   "dica": "Regra de negócio existiria mesmo se o escritório usasse papel.",
+   "gabarito": "B. A = requisito não funcional (desempenho, com número); C = detalhe de interface; D = decisão técnica.",
+   "explicacao": "Liga com a aula 3 (F × NF). A regra B vale no papel também: depois que a fatura saiu, ninguém altera as horas."
+  },
+  {
+   "id": "q4",
+   "tema": "Aula B — Regra de negócio",
+   "tipo": "Aplicar (análise)",
+   "enunciado": "HOJE EXISTE: no Angular, o botão 'Excluir' de um documento fica desabilitado quando o documento está assinado. No back, a ação de excluir NÃO confere nada. Um estagiário diz: 'está protegido, o botão nem habilita'. ESPERA-SE: sua análise. Formato: 'Protegido? ... | Como alguém exclui mesmo assim: ... | Onde a regra deve ficar: ... | O que o back devolve: ...'. Ex. (outro caso, horas de mês faturado): 'Protegido? Não | Como: chama a API direto com o token | Onde: no back, na ação de editar horas | Devolve: 409 + \"mês já faturado\"'.",
+   "dica": "Quem chama a API não precisa passar pela tela.",
+   "gabarito": "Protegido? Não. | Como: chamando a API direto com um token válido (Postman, script, outro app, integração) ou mexendo no front pelo DevTools. | Onde: no back, na ação/serviço de excluir documento (consulta o estado e recusa). O front pode continuar desabilitando o botão como cortesia. | Devolve: 409 (conflito com o estado atual) ou 422, com mensagem 'Documento assinado não pode ser excluído' — nunca 500 nem 200.",
+   "explicacao": "Conceito central: front é placa, back é catraca. Revisa também o status de regra (409) de 10/12."
+  },
+  {
+   "id": "q5",
+   "tema": "Estudo de caso da semana",
+   "tipo": "Explicar/decidir (sexta: junta as aulas da semana)",
+   "enunciado": "HOJE EXISTE: cadastro de prazos com data e advogado responsável; não há aviso nem controle de conclusão. PEDIDO NOVO (incompleto de propósito): o sócio diz 'quero que o sistema avise dos prazos e que ninguém consiga fechar prazo sem protocolo'. ESPERA-SE: uma mini-ficha de levantamento com 4 linhas. Formato: 'Requisito (quem + o quê + para quê): ... | Não funcional (com número): ... | Regra de negócio + onde mora: ... | Pergunta para o sócio (sem solução): ...'. Ex. (outro caso, documentos): 'Requisito: a advogada precisa achar os documentos do cliente para montar a petição | NF: busca em até 2 s com 10 mil documentos | Regra: documento assinado não pode ser excluído — no back | Pergunta: em que momento a senhora mais procura documento?'",
+   "dica": "Uma linha por aula da semana: requisito (aula 1), F × NF (aula 3), regra de negócio (aula 4) e levantamento (aula 2).",
+   "gabarito": "Requisito: o advogado responsável precisa saber com antecedência dos prazos que vencem, para não perder prazo (e o sócio, acompanhar a equipe). | NF: aviso chega até 3 dias úteis antes, e 100% dos prazos cadastrados recebem aviso (ou: aviso enviado até as 8h do dia). | Regra: prazo só passa para 'cumprido' com protocolo anexado — no back, na ação de concluir prazo (recusa com 409/422); a tela só esconde/desabilita como cortesia. | Pergunta: quem precisa ser avisado e com quanta antecedência? / hoje, como um prazo é perdido — o que acontece antes?",
+   "explicacao": "Corrigir por linha: requisito com pessoa + para quê (sem 'tela de notificação'); NF com número; regra no back; pergunta sem componente ('e-mail ou push?' é solução)."
+  },
+  {
+   "id": "q6",
+   "tema": "Revisão — M0 aula 8 (processo e thread)",
+   "tipo": "Revisão espaçada",
+   "enunciado": "A API do escritório está publicada num servidor e 40 advogados usam ao mesmo tempo. O que é verdade? Formato: letra + 1 frase sobre o perigo de um campo static 'clienteAtual'. Ex. (outro caso): 'C — porque ...'.",
+   "opcoes": [
+    "Cada advogado ganha um processo da API só dele",
+    "Um único processo da API atende todos; cada pedido roda numa thread, e as threads dividem a mesma memória",
+    "Cada advogado ganha um servidor próprio",
+    "A API roda dentro do navegador de cada advogado"
+   ],
+   "dica": "O que roda no PC de cada advogado é o front (Angular). A API fica no servidor.",
+   "gabarito": "B. Static fica na memória do processo, que é compartilhada: o pedido do advogado A grava 'clienteAtual' e o pedido do advogado B lê o cliente errado (vazamento de dados entre usuários).",
+   "explicacao": "Ponto aberto de 15/12 q3 (ele achou que cada advogado ganhava um processo)."
+  }
+ ]
+}

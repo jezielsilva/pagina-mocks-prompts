@@ -5,6 +5,8 @@
 > Escala por aula/conceito: 0 = não viu · 1 = reconhece · 2 = explica com as próprias palavras · 3 = aplica num caso novo.
 
 ## Posição atual
+- 18/12 (11h, sexta): publicado trilha/2026-12-18.json = M1.1 REFEITA (escada componente → informação → decisão, partindo da objeção de 17/12) + M1.4 "Regra de negócio". q5 = estudo de caso da semana (prazos: requisito + NF + regra no back + pergunta); q6 = revisão M0.8 (1 processo atende todos; static compartilhado). Sem Issues da trilha para corrigir. Aguardando resposta. Dias sem resposta antes de hoje: 0. Aulas da grade feitas: 9/119 (a refeita não conta como nova; calendário ~½ dia atrás, dentro da folga).
+- Próximas aulas (21/12, segunda): Módulo 1, aulas 5 ("História de usuário: formato e INVEST") + 6 ("Critérios de aceite + casos de uso e fluxos de exceção"). Se a q1/q2 de 18/12 voltar ao componente (3º dia), tratar no chat antes de seguir.
 - 17/12 CONCLUÍDO (feito e corrigido NO CHAT, ≈2,75/4): NÃO gerar outro dia em 17/12. Dias sem resposta: 0.
 - Próximas aulas (18/12, sexta): Aula A = REFAZER Módulo 1 aula 1 ("O que é requisito") com abordagem nova + Aula B = Módulo 1 aula 4 ("Regra de negócio"). A aula 5 ("História de usuário") passa para segunda, 21/12. Última pergunta = estudo de caso da semana.
 - Nova tentativa em 17/12 (sócio pede gráfico de pizza na tela de horas): PARCIAL. Saiu do componente e perguntou "que tipo de informação ele precisa?" (avanço), mas voltou ao formato/gráfico e não disse PARA QUÊ (a decisão que o sócio vai tomar). Abordagem para 18/12: escada componente → informação → decisão, com diálogo pronto.
@@ -40,7 +42,7 @@
 | Módulo | Status | Observação |
 |---|---|---|
 | 0 Base da web | concluído 16/12 | aula 1 ✓ (07/12, ≈2,6/3) · aula 2 ≈2,4/4 (08/12; papel cliente×servidor a reforçar) · aula 3 ≈3/4 (09/12; cliente×servidor fechou; falta o porquê do GET seguro) · aula 4 ≈2,5/4 (10/12; 401×403 e GET seguro a reforçar) · aulas 5 e 6 refeitas e corrigidas no chat em 14/12 (≈5,5/6; 401×403 e GET seguro FECHARAM) · aulas 7 e 8 publicadas em 15/12 (aguardando resposta) |
-| 1 Requisitos | em andamento | aula 1 (16/12, no chat): q3 ✗ requisito = botão/tarefas (a reforçar), q4 ✓ 3 boas perguntas · aulas 2 e 3 (17/12, no chat): observação ✓, F × NF ✓, requisito mensurável ≈✓, pergunta sem solução ✗ (2º dia) |
+| 1 Requisitos | em andamento | aula 1 refeita + aula 4 publicadas em 18/12 (aguardando) · aula 1 (16/12, no chat): q3 ✗ requisito = botão/tarefas (a reforçar), q4 ✓ 3 boas perguntas · aulas 2 e 3 (17/12, no chat): observação ✓, F × NF ✓, requisito mensurável ≈✓, pergunta sem solução ✗ (2º dia) |
 | 2 Processo e ágil | — | |
 | 3 Modelagem do domínio | — | |
 | 4 Banco de dados | — | |
