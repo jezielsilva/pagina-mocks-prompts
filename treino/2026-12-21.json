@@ -1,0 +1,36 @@
+{
+  "data": "2026-12-21",
+  "dataExibicao": "segunda, 21/12",
+  "intro": "Revisão leve, 2 perguntas: First × FirstOrDefault, com código novo (Timesheet e Agenda). O que muda em relação a novembro: o foco é qual variável conferir depois da busca, a que entrou ou a que saiu. O treino de sexta (switchMap) continua aberto no portal; responda quando der, sem penalidade. Explicar com suas palavras vale nas duas.",
+  "minutos": 5,
+  "feedbackAnterior": "",
+  "aula": "<p><b>First × FirstOrDefault: e se não achar?</b></p>\n<p>Os dois buscam <b>um</b> item na lista: o primeiro que atende à condição. Quando acham, o resultado é igual. A diferença só aparece quando <b>não acham</b>.</p>\n<p><b>Analogia:</b> você pede ao arquivo a pasta de um processo que não existe. O <code>FirstOrDefault</code> volta de <b>mãos vazias</b> (null) e você decide o que fazer. O <code>First</code> <b>dispara o alarme</b> (exceção) e o trabalho para ali.</p>\n<table><tr><th>situação</th><th>First</th><th>FirstOrDefault</th></tr>\n<tr><td>achou 1</td><td>o item</td><td>o item</td></tr>\n<tr><td>achou vários</td><td>o primeiro da lista</td><td>o primeiro da lista</td></tr>\n<tr><td>não achou</td><td>exceção nesta linha</td><td>null (o código segue)</td></tr></table>\n<p><b>Exemplo mínimo</b></p>\n<pre>var tarefa = tarefas.FirstOrDefault(t =&gt; t.Id == tarefaId);\nif (tarefa == null)\n    return Resultado&lt;TarefaDto&gt;.Falha(\"Tarefa não encontrada\");\n\nvar titulo = tarefa.Titulo; // seguro: aqui tarefa nunca é null</pre>\n<p><b>Versão simples equivalente</b> (o que o FirstOrDefault faz por dentro):</p>\n<pre>Tarefa tarefa = null;\nforeach (var item in tarefas)\n{\n    if (item.Id == tarefaId)\n    {\n        tarefa = item;\n        break; // achou o primeiro, para de procurar\n    }\n}\n// se nenhum atendeu, tarefa continua null</pre>\n<p><b>O erro mais comum:</b> conferir o que <b>entrou</b> na busca (o id) em vez do que <b>saiu</b> dela (o objeto). Ter o número da pasta na mão não garante que a pasta está no arquivo.</p>\n<p><b>No debug:</b> pare o breakpoint na linha logo depois da busca e passe o mouse na variável que recebeu o resultado. Se for null, a próxima linha que usar <code>.AlgumCampo</code> dela quebra.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "First × FirstOrDefault",
+      "tipo": "Leitura (valores)",
+      "enunciado": "No Timesheet, a lista tem 3 lançamentos. Diga o que acontece nas linhas B e C. A linha A já está feita: \"A: devolve o L1, porque é o primeiro da lista com Audiência\".",
+      "codigo": "// lancamentos (nesta ordem):\n// L1  Atividade = \"Audiência\"  Horas = 2\n// L2  Atividade = \"Petição\"    Horas = 3\n// L3  Atividade = \"Audiência\"  Horas = 1\n\n// (considere cada linha rodando sozinha)\nvar a = lancamentos.FirstOrDefault(l => l.Atividade == \"Audiência\"); // A\nvar b = lancamentos.FirstOrDefault(l => l.Atividade == \"Reunião\");   // B\nvar c = lancamentos.First(l => l.Atividade == \"Reunião\");            // C",
+      "dica": "Nenhum lançamento é \"Reunião\". Quem volta de mãos vazias e quem dispara o alarme?",
+      "gabarito": "B: b fica null e o código segue para a próxima linha. C: lança exceção (InvalidOperationException) na própria linha; c nem chega a receber valor.",
+      "explicacao": "Nenhum item atende à condição. FirstOrDefault devolve null para objeto e não quebra; só quebraria depois, se alguém usasse b.Horas sem conferir. First exige que exista e lança a exceção na própria linha. Aceitar 'B null, C erro/exceção'. O nome da exceção não é cobrado."
+    },
+    {
+      "id": "q2",
+      "tema": "Guard clause no objeto certo",
+      "tipo": "escolha",
+      "enunciado": "Na Agenda, você está com um compromisso aberto e um colega o exclui do banco. Você clica em Ver detalhes, e o compromissoId chega preenchido (\"c-77\"). O que acontece neste método? Escolha uma e diga o porquê com suas palavras.",
+      "codigo": "// Obtém os dados do compromisso para mostrar na tela.\npublic async Task<Resultado<CompromissoDto>> ObterCompromisso(string compromissoId)\n{\n    var compromisso = await _compromissos\n        .Find(c => c.Id == compromissoId)\n        .FirstOrDefaultAsync();\n\n    // validações: cada if sai do método\n    if (compromissoId == null)\n        return Resultado<CompromissoDto>.Falha(\"Compromisso não encontrado\");\n\n    var dto = new CompromissoDto\n    {\n        Id = compromisso.Id,\n        Titulo = compromisso.Titulo\n    };\n\n    return Resultado<CompromissoDto>.Sucesso(dto);\n}",
+      "opcoes": [
+        "Quebra com NullReferenceException na montagem do dto, em compromisso.Id.",
+        "Devolve Falha(\"Compromisso não encontrado\"), porque a validação barra.",
+        "Quebra na linha do FirstOrDefaultAsync, porque o compromisso não existe mais.",
+        "Devolve Sucesso, com Id e Titulo vazios."
+      ],
+      "dica": "Faça o teste de mesa: escreva o valor de compromissoId e o valor de compromisso depois da busca. Qual dos dois o if confere?",
+      "gabarito": "A",
+      "explicacao": "compromissoId = \"c-77\" (não é null) e compromisso = null (FirstOrDefaultAsync não achou e não lança exceção, por isso C está errada). O if confere o id, então não barra (B errada). Em seguida compromisso.Id tenta ler um campo de null e quebra; não vira vazio, porque não há ?. (D errada). A linha certa é: if (compromisso == null) return Resultado<CompromissoDto>.Falha(\"Compromisso não encontrado\"); Aceitar A com o porquê 'conferiu o id, tinha que conferir o objeto que veio da busca'."
+    }
+  ]
+}
