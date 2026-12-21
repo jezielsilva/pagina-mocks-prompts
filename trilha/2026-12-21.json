@@ -12,7 +12,7 @@
    "id": "q1",
    "tema": "Aula A — História de usuário",
    "tipo": "Reconhecer (escolha)",
-   "enunciado": "Qual destas é a melhor história de usuário? Formato: letra + 1 frase com o defeito de UMA das outras. Ex. (outro caso): 'A — a C é ruim porque descreve tarefa de banco, sem valor para ninguém do escritório'.",
+   "enunciado": "Qual destas é a melhor história de usuário? Formato: letra + 1 frase com o defeito de UMA das outras. Ex. (outro caso): '(letra) — a outra é ruim porque descreve tarefa de banco, sem valor para ninguém do escritório'.",
    "opcoes": [
     "Como usuário, quero um botão de exportar, para exportar as horas",
     "Como desenvolvedor, quero criar o endpoint de horas por cliente, para a tela consumir",
@@ -36,7 +36,7 @@
    "id": "q3",
    "tema": "Aula B — Critérios de aceite",
    "tipo": "Reconhecer (escolha)",
-   "enunciado": "História: 'Como advogado, quero excluir um documento enviado por engano, para a pasta do cliente não ter arquivo errado'. Qual opção é um critério de aceite de FLUXO DE EXCEÇÃO que dá para conferir? Formato: letra + 1 frase dizendo o que torna o resultado conferível. Ex. (outro caso): 'D — porque diz a mensagem que aparece'.",
+   "enunciado": "História: 'Como advogado, quero excluir um documento enviado por engano, para a pasta do cliente não ter arquivo errado'. Qual opção é um critério de aceite de FLUXO DE EXCEÇÃO que dá para conferir? Formato: letra + 1 frase dizendo o que torna o resultado conferível. Ex. (outro caso): '(letra) — porque dá para ver que o prazo continua aberto'.",
    "opcoes": [
     "Dado um documento sem assinatura, quando o advogado exclui, então ele some da lista do cliente",
     "Dado um documento qualquer, quando algo dá errado, então o sistema trata o erro corretamente",
