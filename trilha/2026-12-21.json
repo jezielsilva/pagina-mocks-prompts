@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-21",
+ "dataExibicao": "segunda, 21/12",
+ "titulo": "História de usuário (formato e INVEST) + Critérios de aceite e fluxos de exceção",
+ "modulo": "Módulo 1 — Engenharia de Requisitos · aulas 5 e 6 de 9",
+ "intro": "Hoje o requisito ganha forma escrita: primeiro a frase que diz quem precisa e para quê, depois o combinado que diz quando está pronto, inclusive quando dá errado. As aulas de sexta continuam no portal para você responder quando puder.",
+ "minutos": 60,
+ "feedbackAnterior": "",
+ "aula": "<h2>Aula A — História de usuário: formato e INVEST</h2>\n<h3>O que é</h3>\n<p><b>História de usuário</b> (em inglês, <i>user story</i>) é um requisito escrito em uma frase, do ponto de vista de quem usa:</p>\n<pre>Como  [quem],\nquero [o que preciso fazer ou saber],\npara  [o que ganho ou decido com isso].</pre>\n<p>É a escada de sexta em formato de frase: o <b>quero</b> é a informação ou ação, o <b>para</b> é a decisão. O componente (botão, gráfico, combo) <b>não aparece</b>.</p>\n<h3>Por que existe</h3>\n<p>Antes, o time recebia documentos enormes que ninguém lia, ou pedidos soltos como \"põe um botão de Excel\". A história resolve os dois: é curta e <b>obriga a dizer o porquê</b>. E ela não é um contrato fechado: é um <b>lembrete para conversar</b>. O detalhe nasce na conversa e fica registrado nos critérios de aceite (Aula B).</p>\n<h3>Do pedido à história</h3>\n<table><tr><th>Pedido que chega</th><th>História</th></tr>\n<tr><td>\"Põe um botão de Excel nas horas\"</td><td>Como <b>financeiro</b>, quero as horas faturáveis do mês por cliente, para <b>emitir a cobrança sem digitar de novo</b></td></tr>\n<tr><td>\"Deixa fixar mensagem no chat\"</td><td>Como <b>estagiária</b>, quero reencontrar a orientação que o advogado me deu, para <b>não perguntar a mesma coisa de novo</b></td></tr>\n<tr><td>\"Coloca um sininho\"</td><td>Como <b>advogado responsável</b>, quero saber com antecedência quais prazos vencem, para <b>não perder nenhum</b></td></tr></table>\n<p>Repare no sininho: escrita a história, você pode propor e-mail, aviso na tela ou os dois. O pedido original já tinha escolhido por você.</p>\n<h3>INVEST: o teste de qualidade</h3>\n<p><b>INVEST</b> é uma sigla com 6 perguntas para saber se a história está boa:</p>\n<table><tr><th>Letra</th><th>Significa</th><th>Pergunta</th><th>Sinal de problema</th></tr>\n<tr><td><b>I</b></td><td>Independente</td><td>Dá para entregar sem esperar outra?</td><td>\"Só funciona quando a outra ficar pronta\"</td></tr>\n<tr><td><b>N</b></td><td>Negociável</td><td>Sobra espaço para discutir o COMO?</td><td>\"Com um combo azul de 200px\"</td></tr>\n<tr><td><b>V</b></td><td>Valiosa</td><td>Alguém do escritório ganha algo?</td><td>\"Criar a coleção no banco\"</td></tr>\n<tr><td><b>E</b></td><td>Estimável</td><td>O time entende o bastante para dar um tamanho?</td><td>\"Integrar com o tribunal\" (qual? como?)</td></tr>\n<tr><td><b>S</b></td><td>Pequena (<i>small</i>)</td><td>Cabe em poucos dias?</td><td>\"Gerenciar documentos\"</td></tr>\n<tr><td><b>T</b></td><td>Testável</td><td>Dá para dizer \"passou\" ou \"não passou\"?</td><td>\"Ser fácil de usar\"</td></tr></table>\n<p>Não precisa decorar. Se só der para lembrar de três, use <b>V, S e T</b>: tem valor, é pequena, dá para conferir.</p>\n<h3>Como quebrar uma história grande</h3>\n<p>Corte por <b>fatia do usuário</b>, não por camada técnica. É como fatiar um bolo: cada fatia leva massa, recheio e cobertura. Se você entrega só a massa, ninguém come.</p>\n<table><tr><th>\"Gerenciar documentos do cliente\"</th><th>Resultado</th></tr>\n<tr><td>❌ Por camada: 1) banco, 2) API, 3) tela</td><td>Nada serve para ninguém até a terceira ficar pronta</td></tr>\n<tr><td>✅ Por fatia: 1) enviar e ver, 2) buscar por tipo, 3) excluir</td><td>A primeira já ajuda a advogada na mesma semana</td></tr></table>\n<p>As tarefas técnicas (criar endpoint, criar índice) continuam existindo, mas <b>dentro</b> da história, como o trabalho para entregá-la.</p>\n<h3>Analogia</h3>\n<p>Pedido no restaurante: \"sou alérgico a camarão e quero algo leve, porque vou trabalhar depois\". Você disse quem é, o que quer e para quê. O cozinheiro decide o prato. Se você ditar a receita, perde a experiência dele.</p>\n<h3>Erro comum</h3>\n<p>Vestir a solução com roupa de história: \"Como usuário, quero <b>um botão de exportar</b>, para <b>exportar</b>\". Dois sinais: \"usuário\" não diz quem é, e o \"para\" só repete o \"quero\". Teste rápido: <b>se o \"para\" não trouxe informação nova, volte e pergunte.</b></p>\n<h3>Em uma frase</h3>\n<p><b>História = quem + o que precisa + para quê; pequena, com valor e possível de conferir.</b></p>\n\n<h2>Aula B — Critérios de aceite + casos de uso e fluxos de exceção</h2>\n<h3>O que é</h3>\n<p><b>Critério de aceite</b> é a condição que precisa ser verdade para a história ser considerada pronta. O formato mais usado é:</p>\n<pre>Dado   [a situação antes],\nQuando [a ação],\nEntão  [o resultado que dá para conferir].</pre>\n<h3>Por que existe</h3>\n<p>Sem ele, \"pronto\" vira opinião: para você está pronto, para a coordenadora falta metade. O critério é o combinado feito <b>antes</b> de codar. É também onde a regra de negócio de sexta aparece por escrito.</p>\n<h3>Exemplo completo</h3>\n<p>História: <i>Como advogado responsável, quero registrar que cumpri um prazo, para o escritório saber que não há mais risco.</i></p>\n<table><tr><th>#</th><th>Dado</th><th>Quando</th><th>Então</th></tr>\n<tr><td>1 (caminho feliz)</td><td>um prazo aberto com protocolo anexado</td><td>o responsável conclui</td><td>o prazo fica \"Cumprido\", com data e autor registrados</td></tr>\n<tr><td>2 (regra)</td><td>um prazo aberto <b>sem</b> protocolo</td><td>o responsável conclui</td><td>o sistema recusa, avisa \"Anexe o protocolo\" e o prazo <b>continua aberto</b></td></tr>\n<tr><td>3 (permissão)</td><td>um prazo de outro advogado</td><td>alguém que não é responsável tenta concluir</td><td>o sistema recusa e nada muda</td></tr></table>\n<p>No critério 2, o \"Então\" tem duas partes: <b>o que a pessoa vê</b> e <b>como o dado ficou</b>. Quase todo mundo esquece a segunda.</p>\n<h3>Caso de uso e fluxos</h3>\n<p><b>Caso de uso</b> é a conversa passo a passo entre a pessoa e o sistema para atingir um objetivo. Ele tem três tipos de caminho:</p>\n<ul><li><b>Fluxo principal</b> (caminho feliz): tudo dá certo.</li>\n<li><b>Fluxo alternativo</b>: outro caminho que também chega ao objetivo. Ex.: anexar um protocolo que já está nos documentos do cliente, em vez de enviar um arquivo novo.</li>\n<li><b>Fluxo de exceção</b>: algo impede o objetivo. Ex.: o arquivo está corrompido.</li></ul>\n<pre>Caso de uso: Enviar documento do cliente\nPrincipal\n  1. A advogada escolhe o cliente e o arquivo.\n  2. O sistema confere tipo e tamanho.\n  3. O sistema guarda o arquivo e mostra na lista.\nAlternativo\n  1a. Ela envia vários de uma vez: repete 2 e 3 para cada um.\nExceção\n  2a. Tipo não permitido: recusa e diz quais tipos aceita.\n  3a. A conexão cai no meio: nada fica pela metade; ela pode tentar de novo.</pre>\n<p>O número diz de qual passo o desvio sai: \"2a\" sai do passo 2.</p>\n<h3>Quando usar cada um</h3>\n<table><tr><th>Ferramenta</th><th>Responde</th><th>Use quando</th></tr>\n<tr><td>História</td><td>Quem precisa e para quê?</td><td>Sempre; é o ponto de partida</td></tr>\n<tr><td>Critérios de aceite</td><td>Como sei que ficou pronto?</td><td>Sempre; de 3 a 6 por história</td></tr>\n<tr><td>Caso de uso</td><td>Qual é o passo a passo, com os desvios?</td><td>Fluxo longo ou com muitos desvios</td></tr></table>\n<h3>4 perguntas para achar exceções</h3>\n<ul><li><b>Permissão:</b> e se a pessoa não puder?</li>\n<li><b>Estado:</b> e se já estiver assinado, faturado ou concluído?</li>\n<li><b>Dado:</b> e se vier vazio, repetido ou grande demais?</li>\n<li><b>Falha:</b> e se cair a rede, ou ela clicar duas vezes?</li></ul>\n<h3>Analogia</h3>\n<p>Receita de bolo: o \"Então\" é o teste do palito. \"Asse até ficar bom\" gera discussão; \"o palito sai limpo\" qualquer pessoa confere. E o \"se queimar por cima, cubra com papel alumínio\" é o fluxo de exceção.</p>\n<h3>Erro comum</h3>\n<p>Dois. Escrever <b>só o caminho feliz</b>, e os defeitos aparecem justamente no resto. E escrever um \"Então\" que ninguém confere: \"então o sistema funciona corretamente\". Troque por algo que se vê: uma mensagem, um estado, um número.</p>\n<h3>Em uma frase</h3>\n<p><b>Critério de aceite é o \"pronto\" combinado antes; as exceções são o que separa um sistema que funciona na demonstração de um que funciona no escritório.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Aula A — História de usuário",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual destas é a melhor história de usuário? Formato: letra + 1 frase com o defeito de UMA das outras. Ex. (outro caso): 'A — a C é ruim porque descreve tarefa de banco, sem valor para ninguém do escritório'.",
+   "opcoes": [
+    "Como usuário, quero um botão de exportar, para exportar as horas",
+    "Como desenvolvedor, quero criar o endpoint de horas por cliente, para a tela consumir",
+    "Como coordenadora, quero ver quais advogados passaram de 44h na semana, para redistribuir o trabalho",
+    "Como sócio, quero um sistema completo de gestão de horas, para gerir o escritório"
+   ],
+   "dica": "Leia o final de cada frase: o 'para' trouxe informação nova? E a história cabe em poucos dias?",
+   "gabarito": "C. A: 'usuário' genérico, botão é solução e o 'para' repete o 'quero'. B: tarefa técnica, sem valor direto para o escritório (falha no V). D: grande e vaga demais (falha no S e no E).",
+   "explicacao": "C tem pessoa real, informação e decisão. Basta apontar corretamente o defeito de uma das outras."
+  },
+  {
+   "id": "q2",
+   "tema": "Aula A — História de usuário",
+   "tipo": "Aplicar (escrever a história)",
+   "enunciado": "HOJE EXISTE: a lista de documentos do cliente, onde a advogada procura no olho. PEDIDO NOVO: ela diz 'quero um combo de tipo de documento'. Você perguntou para quê, e ela respondeu: 'perco 10 minutos achando a procuração na hora de protocolar'. ESPERA-SE: a história em uma frase, sem citar tela nem componente. Formato: 'Como ..., quero ..., para ...'. Ex. (outro caso, horas): 'Como financeiro, quero as horas faturáveis do mês por cliente, para emitir a cobrança sem digitar de novo'.",
+   "dica": "O 'para' está na resposta dela, não no pedido. A palavra 'combo' não deve aparecer.",
+   "gabarito": "Como advogada, quero achar rápido a procuração (ou um documento de certo tipo) do cliente, para protocolar a petição sem perder tempo procurando / sem arriscar o prazo.",
+   "explicacao": "Acerto = pessoa + necessidade (achar o documento) + finalidade (protocolar a tempo), sem combo/filtro/lista. É o ponto aberto de 16 e 17/12 (componente × necessidade): se voltar ao componente, tratar no chat."
+  },
+  {
+   "id": "q3",
+   "tema": "Aula B — Critérios de aceite",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "História: 'Como advogado, quero excluir um documento enviado por engano, para a pasta do cliente não ter arquivo errado'. Qual opção é um critério de aceite de FLUXO DE EXCEÇÃO que dá para conferir? Formato: letra + 1 frase dizendo o que torna o resultado conferível. Ex. (outro caso): 'D — porque diz a mensagem que aparece'.",
+   "opcoes": [
+    "Dado um documento sem assinatura, quando o advogado exclui, então ele some da lista do cliente",
+    "Dado um documento qualquer, quando algo dá errado, então o sistema trata o erro corretamente",
+    "O sistema deve ser seguro ao excluir documentos",
+    "Dado um documento assinado, quando o advogado tenta excluir, então o sistema recusa, avisa 'Documento assinado não pode ser excluído' e o documento continua na lista"
+   ],
+   "dica": "São duas exigências: ser um caso em que o objetivo é impedido E ter um resultado que você consegue ver.",
+   "gabarito": "D. É exceção (a regra impede a exclusão) e o resultado é visível: a mensagem e o documento que continua na lista. A é conferível, mas é o caminho feliz. B é exceção, mas vaga. C não é critério, é um desejo vago.",
+   "explicacao": "A pegadinha é a A (conferível, porém caminho feliz) e a B (exceção, porém 'corretamente' não se confere)."
+  },
+  {
+   "id": "q4",
+   "tema": "Aula B — Critérios de aceite",
+   "tipo": "Aplicar (escrever as exceções)",
+   "enunciado": "HOJE EXISTE: o advogado lança as próprias horas, e o sistema aceita qualquer coisa. PEDIDO NOVO: duas regras do escritório: o dia não pode passar de 24h, e mês já faturado não aceita lançamento. O caminho feliz já está escrito. ESPERA-SE: 2 critérios de exceção, um para cada regra. Formato: 'Dado ..., quando ..., então ...'. Ex. (outro caso, prazos): 'Dado um prazo sem protocolo, quando o responsável conclui, então o sistema recusa, avisa \"Anexe o protocolo\" e o prazo continua aberto'.",
+   "dica": "No 'então', diga duas coisas: o que a pessoa vê e como o dado ficou.",
+   "gabarito": "1) Dado que o advogado já tem 20h lançadas no dia, quando lança mais 5h, então o sistema recusa, avisa que o dia passaria de 24h e o total continua 20h. 2) Dado um mês já faturado, quando o advogado lança uma hora nesse mês, então o sistema recusa, avisa 'Mês já faturado' e nada é gravado.",
+   "explicacao": "Acerto = situação concreta + ação + recusa visível. Ponto extra: números concretos (20h + 5h) e dizer que nada foi gravado. Lembrar no feedback: a recusa fica no back (aula de 18/12)."
+  },
+  {
+   "id": "q5",
+   "tema": "Ligando A e B — História + critérios",
+   "tipo": "Explicar para um estagiário",
+   "enunciado": "O estagiário recebeu a história 'Como sócio, quero saber quais prazos da equipe vencem nesta semana, para cobrar quem está atrasado' e disse: 'já entendi, vou codar; critério de aceite é burocracia'. ESPERA-SE: convença-o em 2 ou 3 frases, citando UMA dúvida concreta que essa história deixa em aberto. Formato: 'A história diz ..., mas não diz ... . Sem combinar isso, ...'. Ex. (outro caso, documentos): 'A história diz que a advogada quer excluir documento errado, mas não diz o que acontece se ele estiver assinado. Sem combinar isso, eu apago um documento que não podia sumir'.",
+   "dica": "Tente codar mentalmente a consulta: em que ponto você teria de adivinhar?",
+   "gabarito": "A história diz quem precisa e para quê, mas não diz, por exemplo: se prazo já vencido entra na lista; se prazo cumprido aparece; se 'semana' é de segunda a sexta ou os próximos 7 dias; quem é 'a equipe'. Sem combinar isso antes, cada um entende 'pronto' de um jeito e vem o retrabalho.",
+   "explicacao": "Conceito: a história abre a conversa (para quê), o critério fecha o combinado (o que é pronto). Qualquer lacuna real da história vale; não vale dúvida de componente ('lista ou gráfico?')."
+  },
+  {
+   "id": "q6",
+   "tema": "Revisão — M0 aula 3 (POST, PUT e repetição)",
+   "tipo": "Revisão espaçada",
+   "enunciado": "O advogado clica duas vezes em 'Lançar horas' e a tela envia o mesmo POST duas vezes. O back não tem nenhuma proteção. O que acontece? Formato: letra + 1 frase com o porquê. Ex. (outro caso, excluir): 'A — porque excluir de novo o que já saiu não muda mais nada'.",
+   "opcoes": [
+    "Nada demais: o servidor percebe sozinho que é repetido e ignora",
+    "São criados 2 lançamentos iguais, porque cada POST cria um registro novo",
+    "O segundo pedido substitui o primeiro, como em um PUT",
+    "O navegador bloqueia o segundo pedido"
+   ],
+   "dica": "POST = 'crie mais um'. PUT = 'deixe assim'. Qual deles pode ser repetido sem estrago?",
+   "gabarito": "B. POST não é idempotente (idempotente = repetir dá o mesmo resultado de fazer uma vez). O PUT substitui o mesmo registro, então repetir não duplica. Proteção: desabilitar o botão ajuda, mas quem garante é o back.",
+   "explicacao": "Liga com a Aula B: 'e se clicar duas vezes?' é uma das 4 perguntas para achar exceções. Volta no Módulo 7, em idempotência."
+  }
+ ]
+}
