@@ -50,12 +50,11 @@
       return;
   ```
 - **Nulos** (atualizado em 11/11/2026 pelo treino — ver seção 11):
-  - `?.` e `??` LIBERADOS em C# e TypeScript em cadeia curta (até 2 `?.` + um `??` no fim), com comentário de 1 linha no código; sem seção "Explicações" obrigatória.
+  - `?.` e `??` LIBERADOS em C# e TypeScript em cadeia curta (até 2 `?.` + um `??` no fim), sem comentário (desde 22/12/2026); sem seção "Explicações" obrigatória.
     ```csharp
-    // cidade do cliente; "Não informada" se cliente/endereço/cidade forem null
     var cidade = cliente?.Endereco?.Cidade ?? "Não informada";
     ```
-  - `??` com `""`/espaços: DOMINA de novo (07/12/2026 — acertou `""` e `"   "` passando pelo `??` em 2 treinos seguidos): comentário de 1 linha normal no `??`, sem precisar explicar o vazio. Quando vazio também precisar ser trocado, usar `string.IsNullOrWhiteSpace(x) ? "padrão" : x` com comentário de 1 linha (ele escreve essa linha — treino 12/11).
+  - `??` com `""`/espaços: DOMINA de novo (07/12/2026 — acertou `""` e `"   "` passando pelo `??` em 2 treinos seguidos): não precisa comentar o `??` nem explicar o vazio. Quando vazio também precisar ser trocado, usar `string.IsNullOrWhiteSpace(x) ? "padrão" : x` com comentário de 1 linha (ele escreve essa linha — treino 12/11).
   - No TypeScript, valor padrão com `??`, nunca `||` (o `||` troca 0 e "" por engano).
   - Cadeias maiores que isso: quebrar em if explícito.
 - **Ternário só simples**: `var status = ativo ? "Ativo" : "Inativo";`. Ternário aninhado: NÃO.
@@ -125,7 +124,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 - Nomes mistos: domínio em português (ObterCliente, valorTotal), termos técnicos em inglês (Repository, GetById).
 - Comentário-resumo em português no topo de cada método.
 - Retorno antecipado: 1º if = null do objeto; todo if de erro com return (log só com chaves { log; return }); comentário de 1 linha acima das validações; nunca else depois de return; if de uma linha sem chaves; ternário só simples; switch clássico; var.
-- Nulos: ?. e ?? liberados em cadeia curta (até 2 ?. + ?? no fim) com comentário de 1 linha; se "" também precisar virar padrão, string.IsNullOrWhiteSpace(x) ? "padrão" : x com comentário de 1 linha; em TS nunca usar || para valor padrão.
+- Nulos: ?. e ?? liberados em cadeia curta (até 2 ?. + ?? no fim) sem comentário; se "" também precisar virar padrão, string.IsNullOrWhiteSpace(x) ? "padrão" : x com comentário de 1 linha; em TS nunca usar || para valor padrão.
 - Busca de 1 item: FirstOrDefault/FirstOrDefaultAsync (TS: find) + guard clause no objeto, sem comentário extra; First/FirstAsync só com comentário de 1 linha (lança exceção).
 - LINQ básico encadeado (um operador por linha); Any/some em variável com nome de pergunta (sem comentário sobre o retorno). Guard clause com bool: variável direto se o nome já é a pergunta do erro (if (temDocumentoSemAssinatura) return ...); ! só quando o nome é do caminho feliz (if (!clienteEstaAtivo) return ...), sem comentário; nunca == true / == false. Avançado só com comentário explicando.
 - Back: seguir Controller → Business → Repository; sem genéricos/extension methods novos; Model→DTO manual; erro de negócio com objeto de resultado; Mongo com $set só dos campos alterados.
@@ -147,6 +146,7 @@ ESTILO DE CÓDIGO (perfil do Jeziel — obrigatório)
 | 08/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false, nunca null) | Liberado sem explicação (só nome de pergunta) | 08/12 q1 'Any sempre retorna bool → false' e q2 'nunca vai ser null porque Any retorna bool' |
 | 08/12/2026 | Guard clause com variável bool | Escreve sozinho (`bool`→`!bool`) | Variável direto quando já é a pergunta do erro; `!` com comentário de 1 linha; nunca `== false` | 08/12 q3: escreveu `temDocumentoSemAssinatura == false` (inverteu sem precisar → barraria a pasta toda assinada) |
 | 07/12/2026 | `??` com `""`/espaços | Voltou 1 degrau (comentário dizia que `""` passa) | Domina de novo: comentário de 1 linha normal | 03/12 q3 `"   "` ✓ e 07/12 q1 `""` ✓ (2 seguidos) |
+| 22/12/2026 | `?.` + `??` em cadeia curta (C# e TS) | Liberado com comentário de 1 linha | Liberado sem comentário | 22/12 (no chat): 2/2 — null → padrão, `""` passa, e achou o `?.` faltando em `parcelas.length ?? 0` com o porquê |
 | 16/12/2026 | `switchMap` (busca que depende de seleção/texto) | Só quando necessário, com explicação | Liberado com comentário de 1 linha ('clique novo cancela a busca anterior') | 15/12 (no chat): q1 telefone da Ana sob o nome Bruno com o porquê ('chega depois e escreve por cima'); q2 map × switchMap certo |
 | 07/12/2026 | Guard clause: inverter a condição | Reforço (errou `>=` em 26/11) | Escreve sozinho (`<=`→`>`, `bool`→`!bool`); perfil só pede: sem `else` depois do `return` | 04/12 q1 e 07/12 q2 escritos certos (2 seguidos); nos dois pôs `else` desnecessário |
 | 07/12/2026 | `Any` / `some` | Comentário de 1 linha (true/false) | Mantém (sem mudança) | 03/12 q2 e 04/12 q2: 'vazio'/'[]' (já sabe que não é null nem erro) |
