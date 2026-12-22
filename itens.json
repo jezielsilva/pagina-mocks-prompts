@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-21T10:49:00-03:00",
+  "atualizado": "2026-12-22T09:25:00-03:00",
   "itens": [
     {
       "id": "trilha-2026-12-21",
@@ -10,6 +10,16 @@
       "titulo": "Aulas de segunda, 21/12 — História de usuário (formato e INVEST) + Critérios de aceite e fluxos de exceção",
       "data": "2026-12-21T10:49:00-03:00",
       "arquivo": "trilha/index.html?d=2026-12-21"
+    },
+    {
+      "id": "treino-2026-12-22",
+      "tipo": "artefato",
+      "treino": true,
+      "fixo": true,
+      "projeto": "Jeziel · Treino",
+      "titulo": "Treino de terça, 22/12 — 2 perguntas",
+      "data": "2026-12-22T09:25:00-03:00",
+      "arquivo": "treino/index.html?d=2026-12-22"
     },
     {
       "id": "treino-2026-12-21",
