@@ -1,0 +1,46 @@
+{
+  "data": "2026-12-23",
+  "dataExibicao": "quarta, 23/12",
+  "intro": "4º dia do switchMap, com código novo (Documentos, Agenda e Publicações). Hoje é uma ideia só: o switchMap é um TROCADOR — só cancela quando chega um clique novo; o último sempre aparece. As linhas do tempo vêm desenhadas. Explicar com suas palavras vale em todas. Se travar, abra a dica.",
+  "minutos": 10,
+  "feedbackAnterior": "<p><b>Resumo das correções de 18, 21 e 22/12 (feitas no chat):</b></p>\n<ul>\n<li>✅ <b>Parabéns:</b> <code>?.</code> e <code>??</code> FECHADOS (22/12, 2 de 2) — você achou sozinho que faltava o <code>?</code> em <code>parcelas?.length</code>. No código que a IA gera para você, eles já não precisam de comentário.</li>\n<li>✅ <code>takeUntilDestroyed</code> = \"recebe até a tela fechar\" certo; <code>First</code> quebra na própria linha e <code>FirstOrDefault</code> devolve null, certos.</li>\n<li>⚠️ <b>switchMap é um TROCADOR:</b> ele só cancela quando você <b>troca</b> por um pedido novo. Em 18/12 o Proc. 318 (último e mais lento) <b>aparece</b>, porque nenhum clique veio depois dele. Hoje a aula é só isso, com a linha do tempo desenhada.</li>\n<li>⚠️ A sua ideia de \"trazer todos\" existe (<code>mergeMap</code>), mas aí a resposta lenta do cliente anterior pode chegar depois e escrever por cima da tela do cliente atual.</li>\n<li>⚠️ 21/12 (Agenda): o if conferia o id (\"c-77\"), não o objeto que saiu da busca (null) → <code>NullReferenceException</code> em <code>compromisso.Id</code>. Volta num treino de revisão.</li>\n</ul>",
+  "aula": "<p><b>switchMap: quem cancelaria o último?</b></p>\n<p>Pense no switchMap como um <b>trocador</b>: ele só joga fora um pedido quando você <b>troca</b> por outro. Sem troca, não há cancelamento. Por isso a pergunta que resolve qualquer linha do tempo é: <b>veio um clique DEPOIS deste, antes da resposta dele chegar?</b></p>\n<ul>\n<li>Sim → este pedido é cancelado (não aparece).</li>\n<li>Não → este pedido chega e aparece, por mais lento que seja.</li>\n</ul>\n<p>O último clique nunca tem um clique depois dele. Então <b>o último sempre aparece</b>. Demora não cancela nada.</p>\n<p><b>Analogia:</b> no Uber você pede uma corrida e, antes do carro chegar, troca o destino. A corrida antiga é cancelada porque você <b>trocou</b>. A nova pode demorar 20 minutos, mas ninguém a cancela: o carro chega.</p>\n<p><b>A linha do tempo desenhada</b> (cada traço = 0,5 s; <code>x</code> = cancelado; <code>✔</code> = apareceu):</p>\n<pre>tempo (s)   0    0,5   1,0   1,5   2,0   2,5   3,0\nclique A    ●────✔                               (respondeu em 0,5 s, antes do B)\nclique B              ●─────x                    (o C chegou em 1,5 s e trocou)\nclique C                    ●─────────────✔      (último: ninguém troca → aparece)</pre>\n<p>Leia assim: para cada pedido, olhe se algum <code>●</code> de baixo começa <b>antes</b> do fim da linha dele. Se começa, vira <code>x</code>.</p>\n<p><b>Exemplo mínimo</b></p>\n<pre>this.documentoSelecionado$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(id =&gt; this.documentoService.obterPrevia(id))\n  )\n  .subscribe(previa =&gt; this.previa = previa);</pre>\n<p><b>Versão simples equivalente</b> (sem RxJS): o cancelamento mora dentro do clique.</p>\n<pre>aoSelecionar(id: string) {\n  this.buscaAtual?.unsubscribe(); // só roda quando há clique novo\n  this.buscaAtual = this.documentoService.obterPrevia(id)\n    .subscribe(previa =&gt; this.previa = previa);\n}</pre>\n<p><b>O erro mais comum</b> (o seu nos 3 dias anteriores): achar que o pedido lento, ou o último, é cancelado. Quem cancela é sempre um <b>clique novo</b>.</p>",
+  "perguntas": [
+    {
+      "id": "q1",
+      "tema": "switchMap: o último sempre aparece",
+      "tipo": "Leitura (valores)",
+      "enunciado": "Na tela de Documentos, ao clicar num arquivo aparece a prévia. O usuário clicou em 3 arquivos. Diga, para o 2º e o 3º, se a prévia aparece (sim/não) e o porquê em poucas palavras. O 1º já está feito: \"Procuração: sim — respondeu em 0,5 s, antes do 2º clique (1,0 s)\".",
+      "codigo": "// mostra a prévia do documento clicado (encerramento da assinatura omitido aqui)\nthis.documentoSelecionado$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(documentoId => this.documentoService.obterPrevia(documentoId))\n  )\n  .subscribe(previa => {\n    this.previa = previa;\n  });\n\n// tempo (s)      0    0,5   1,0   1,5   2,0   2,5   3,0   3,5\n// 1º Procuração  ●────✔                                   (clicou em 0,0 s · chegou em 0,5 s)\n// 2º Contrato              ●──────────────?               (clicou em 1,0 s · chegaria em 2,5 s)\n// 3º Petição                     ●──────────────────────?  (clicou em 1,5 s · chegaria em 3,5 s — o mais lento)",
+      "dica": "Para cada um, pergunte: veio um clique DEPOIS dele antes da resposta chegar? Depois da Petição não veio clique nenhum.",
+      "gabarito": "Contrato: não — o 3º clique (Petição) veio em 1,5 s, antes de a resposta do Contrato chegar (2,5 s), e trocou o pedido. Petição: sim — é o último clique; ninguém clicou depois, então chega em 3,5 s e aparece, mesmo sendo o mais lento.",
+      "explicacao": "switchMap = trocador: só cancela quando chega um pedido novo antes da resposta do anterior. Contrato foi trocado pela Petição. A Petição é o último pedido; demora não cancela. Aceitar 'não / sim' com a ideia 'veio clique depois / não veio'. Se disser que a Petição não aparece por ser lenta, é o mesmo erro de 17 e 18/12."
+    },
+    {
+      "id": "q2",
+      "tema": "switchMap: quem cancela",
+      "tipo": "escolha",
+      "enunciado": "Na Agenda, o usuário clica no dia 15 e depois no dia 16. A busca do dia 16 (o último clique) demora 4 segundos. Quem cancelaria a busca do dia 16? Escolha uma e diga o porquê com suas palavras.",
+      "codigo": "// carrega os compromissos do dia escolhido (encerramento da assinatura omitido aqui)\nthis.diaEscolhido$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(dia => this.agendaService.listarCompromissos(dia))\n  )\n  .subscribe(compromissos => {\n    this.compromissos = compromissos;\n  });",
+      "opcoes": [
+        "A) O switchMap, porque 4 segundos é demora demais",
+        "B) Ninguém: só um clique novo (por exemplo, no dia 17) cancelaria; sem isso, os compromissos do dia 16 aparecem",
+        "C) O próprio clique no dia 16, que cancela a si mesmo quando demora",
+        "D) O subscribe, que desiste quando a resposta passa de 3 segundos"
+      ],
+      "dica": "O switchMap tem relógio? Ele só reage a uma coisa. Qual?",
+      "gabarito": "B",
+      "explicacao": "O switchMap não tem tempo-limite; ele só reage a um valor novo chegando no diaEscolhido$. O dia 16 é o último clique: sem um clique depois, ninguém o cancela e ele aparece em 4 s. A e D inventam um tempo-limite que não existe no código; C é impossível (o clique cancela o ANTERIOR, nunca a si mesmo). Pergunta direta da aula: 'quem cancelaria o último?' → ninguém."
+    },
+    {
+      "id": "q3",
+      "tema": "switchMap: o trocador",
+      "tipo": "Leitura (valores)",
+      "enunciado": "Em Publicações, o usuário filtra por tribunal. Mesma ideia da q1, mas agora veio um clique a mais. Diga se a lista do TJSP aparece (sim/não) e qual lista fica na tela no final. Explicar com suas palavras vale. Formato: \"TJSP: __ · fica na tela: __\".",
+      "codigo": "// lista as publicações do tribunal escolhido (encerramento da assinatura omitido aqui)\nthis.tribunalEscolhido$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(tribunal => this.publicacaoService.listar(tribunal))\n  )\n  .subscribe(publicacoes => {\n    this.publicacoes = publicacoes;\n  });\n\n// tempo (s)   0    0,5   1,0   1,5   2,0   2,5\n// 1º TJSP     ●─────────────────────────?    (clicou em 0,0 s · chegaria em 2,5 s)\n// 2º TRT2                       ●──────?     (clicou em 1,5 s · chegaria em 2,0 s)",
+      "dica": "Agora o TJSP NÃO é o último: veio um clique (TRT2) em 1,5 s. A resposta do TJSP já tinha chegado nessa hora?",
+      "gabarito": "TJSP: não · fica na tela: TRT2. O clique no TRT2 (1,5 s) chegou antes da resposta do TJSP (2,5 s), então o switchMap trocou o pedido e o TJSP foi cancelado. O TRT2 é o último e chega em 2,0 s.",
+      "explicacao": "É o caso que ficou sem resposta em 18/12 ('e se viesse um 4º clique?'): o pedido que era o último deixa de ser quando chega um clique novo, e aí ele é cancelado. Mostra que o switchMap é trocador nos dois sentidos: sem clique novo → aparece; com clique novo antes da resposta → cancelado. Aceitar 'não / TRT2' com essa ideia."
+    }
+  ]
+}
