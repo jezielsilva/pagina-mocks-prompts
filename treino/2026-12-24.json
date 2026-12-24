@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-24",
+ "dataExibicao": "quinta, 24/12",
+ "intro": "Véspera de Natal: revisão leve de ~5 minutos, 2 perguntas. Código novo (Prazos no back e ficha do cliente no Angular). A ideia é uma só: a guard clause confere o objeto que SAIU da busca, não o id que você pediu. O treino de 23/12 (switchMap) continua aberto no portal — responda quando puder. Explicar com suas palavras vale. Se travar, abra a dica.",
+ "minutos": 5,
+ "feedbackAnterior": "",
+ "aula": "<p><b>Revisão leve: o if confere o que SAIU da busca</b></p>\n<p>Quando você busca 1 item (<code>FirstOrDefault</code> no C#, <code>find</code> no Angular), existem duas coisas diferentes na mão:</p>\n<ul>\n<li>o <b>id que você pediu</b> (veio da tela — quase sempre está preenchido);</li>\n<li>o <b>objeto que voltou</b> da busca (pode ser <code>null</code>/<code>undefined</code> se não achou).</li>\n</ul>\n<p>A guard clause tem que olhar o <b>objeto que voltou</b>. Conferir o id não diz nada sobre se a busca achou.</p>\n<p><b>Analogia:</b> você pede ao estagiário a pasta do processo 318. Ele volta de mãos vazias. Olhar o papelzinho e ver que está escrito \"318\" não adianta — a pergunta é: <b>ele trouxe a pasta?</b></p>\n<p><b>Teste de mesa em 3 passos</b> (o mesmo de 01/12): escreva o valor de cada variável antes de cada if.</p>\n<pre>linha  código                                          valor\n  1    var cliente = clientes.FirstOrDefault(...)     cliente = null   (não achou)\n  2    if (cliente == null) return Falha(...)         null == null? SIM → sai aqui\n  3    return Ok(cliente.Nome)                        (não roda)</pre>\n<p><b>Erro mais comum:</b> escrever <code>if (string.IsNullOrWhiteSpace(clienteId))</code> ou <code>if (!this.clienteId)</code> no lugar de conferir o objeto. O id passa, o objeto é null, e a linha de baixo quebra com <code>NullReferenceException</code> (C#) ou <code>TypeError ... undefined</code> (Angular).</p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "FirstOrDefault + teste de mesa",
+   "tipo": "Leitura (valores)",
+   "enunciado": "Tela de Prazos, botão \"Concluir\". O usuário mandou o prazoId \"p-90\", que NÃO existe no banco. Diga o que o método devolve e em qual linha ele sai. Exemplo já feito para outro caso: \"p-12 (existe e ainda não concluído): sai na linha 12 → Resultado.Ok()\".",
+   "codigo": "1  public async Task<Resultado> ConcluirPrazo(string prazoId)\n2  {\n3      var prazo = await _prazos.Find(p => p.Id == prazoId).FirstOrDefaultAsync();\n4\n5      if (prazo == null)\n6          return Resultado.Falha(\"Prazo não encontrado\");\n7\n8      if (prazo.Concluido)\n9          return Resultado.Falha(\"Prazo já concluído\");\n10\n11     await MarcarComoConcluido(prazo);\n12     return Resultado.Ok();\n13 }",
+   "dica": "Escreva o valor de prazo na linha 3 (o p-90 não existe). Depois pergunte na linha 5: esse valor é null?",
+   "gabarito": "p-90: prazo = null na linha 3 (FirstOrDefaultAsync não achou) → entra no if da linha 5 → sai na linha 6 com Resultado.Falha(\"Prazo não encontrado\"). As linhas 8 a 12 não rodam.",
+   "explicacao": "FirstOrDefaultAsync devolve null quando não acha (não lança exceção). A guard clause confere o OBJETO prazo, então barra na linha 6 antes de prazo.Concluido. Aceitar 'Falha Prazo não encontrado, linha 5/6'. Se disser exceção, confundiu com First."
+  },
+  {
+   "id": "q2",
+   "tema": "find + guard clause no objeto (Angular)",
+   "tipo": "Escolha (achar o bug)",
+   "enunciado": "Ficha do cliente no Angular. O clienteId da tela é \"c-55\", mas esse cliente não está na lista carregada. O que acontece ao rodar carregarFicha()? Marque a letra e diga o porquê com suas palavras (explicar vale).",
+   "codigo": "carregarFicha(): void {\n  const cliente = this.clientes.find(c => c.id === this.clienteId);\n\n  if (!this.clienteId) {\n    this.mensagem = 'Cliente não encontrado';\n    return;\n  }\n\n  this.nomeCliente = cliente.nome;\n}",
+   "opcoes": [
+    "A) Mostra \"Cliente não encontrado\".",
+    "B) Erro no console: TypeError — Cannot read properties of undefined (reading 'nome').",
+    "C) nomeCliente fica vazio (\"\"), sem erro.",
+    "D) O find lança erro na própria linha, porque não achou."
+   ],
+   "dica": "Qual é o valor de cliente depois do find? E o if confere o cliente ou o clienteId (\"c-55\")?",
+   "gabarito": "B — find não achou → cliente = undefined. O if confere this.clienteId (\"c-55\", preenchido), então não barra. A linha cliente.nome lê 'nome' de undefined → TypeError. Correção: if (!cliente) { ... return; }",
+   "explicacao": "Mesmo erro de 21/12 q2, agora no front: o if precisa conferir o objeto que saiu da busca (cliente), não o id da tela. find = FirstOrDefault (undefined em vez de null), não lança erro (D errada). A seria o resultado com if (!cliente). Aceitar explicação 'o if olha o id e não o cliente, que veio undefined'."
+  }
+ ]
+}
