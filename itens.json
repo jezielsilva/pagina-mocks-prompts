@@ -1,96 +1,106 @@
 {
-  "atualizado": "2026-12-24T09:25:00-03:00",
-  "itens": [
-    {
-      "id": "treino-2026-12-24",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de quinta, 24/12 — 2 perguntas",
-      "data": "2026-12-24T09:25:00-03:00",
-      "arquivo": "treino/index.html?d=2026-12-24"
-    },
-    {
-      "id": "treino-2026-12-23",
-      "tipo": "artefato",
-      "treino": true,
-      "fixo": true,
-      "projeto": "Jeziel · Treino",
-      "titulo": "Treino de quarta, 23/12 — 3 perguntas",
-      "data": "2026-12-23T09:30:00-03:00",
-      "arquivo": "treino/index.html?d=2026-12-23"
-    },
-    {
-      "id": "trilha-grade",
-      "tipo": "artefato",
-      "fixo": true,
-      "projeto": "Jeziel · Trilha",
-      "titulo": "Trilha de Engenharia de Software — grade compacta (3 meses, 2 aulas por dia, 119 aulas)",
-      "data": "2026-12-14T09:20:00-03:00",
-      "arquivo": "trilha/GRADE.md"
-    },
-    {
-      "id": "guia-meus-documentos-pptx",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Documentos",
-      "titulo": "Guia de apresentação — Meus documentos (.pptx editável)",
-      "data": "2026-12-03T15:00",
-      "arquivo": "templates/guia-meus-documentos.pptx",
-      "fixo": true
-    },
-    {
-      "id": "plano-timesheet",
-      "tipo": "prompt",
-      "projeto": "elaw adv · Timesheet",
-      "titulo": "Plano — Timesheet (vínculos, cronômetro global, onde contar, arquitetura e fases)",
-      "data": "2026-12-02",
-      "arquivo": "prompts/2026-12-02-plano-timesheet.md"
-    },
-    {
-      "id": "timesheet-mock",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Timesheet",
-      "titulo": "Mock — Timesheet (página, lançamento, cronômetro global e onde contar)",
-      "data": "2026-12-02",
-      "arquivo": "artefatos/timesheet-mock.html",
-      "principal": true,
-      "descricao": "Timesheet com drawer contextual \"Meu dia\", drawer de lançamento sobre ele, autocomplete, cadastro de atividades e páginas fictícias (processos, clientes, agenda, tarefas, publicações, atendimentos)."
-    },
-    {
-      "id": "lote-modelos-59",
-      "tipo": "prompt",
-      "projeto": "elaw adv · Gerador de peças",
-      "titulo": "Lote inicial — 59 modelos para importação (revisado com pesquisa: leis, súmulas e valores 2026)",
-      "data": "2026-11-30T16:20",
-      "arquivo": "modelos/LEIA-ME.md"
-    },
-    {
-      "id": "gerador-pecas-mock",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Gerador de peças",
-      "titulo": "Mock — Gerador de peças (Grade com miniaturas sempre preenchidas)",
-      "data": "2026-11-26T15:45",
-      "arquivo": "artefatos/gerador-pecas-mock.html",
-      "fixo": true
-    },
-    {
-      "id": "documentos-mock",
-      "tipo": "artefato",
-      "projeto": "elaw adv · Documentos",
-      "titulo": "Mock — Documentos (Classificações em 2 níveis: categorias e subcategorias)",
-      "data": "2026-11-25T17:30",
-      "arquivo": "artefatos/documentos-mock.html",
-      "fixo": true
-    },
-    {
-      "id": "perfil-codigo",
-      "tipo": "prompt",
-      "fixo": true,
-      "projeto": "Jeziel · Perfil",
-      "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
-      "data": "2026-11-30T15:32:00-03:00",
-      "arquivo": "perfil/PERFIL-DE-CODIGO.md"
-    }
-  ]
+ "atualizado": "2026-12-25T09:25:00-03:00",
+ "itens": [
+  {
+   "id": "treino-2026-12-25",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Treino",
+   "titulo": "Treino de sexta, 25/12 — 2 perguntas",
+   "data": "2026-12-25T09:25:00-03:00",
+   "arquivo": "treino/index.html?d=2026-12-25"
+  },
+  {
+   "id": "treino-2026-12-24",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Treino",
+   "titulo": "Treino de quinta, 24/12 — 2 perguntas",
+   "data": "2026-12-24T09:25:00-03:00",
+   "arquivo": "treino/index.html?d=2026-12-24"
+  },
+  {
+   "id": "treino-2026-12-23",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Treino",
+   "titulo": "Treino de quarta, 23/12 — 3 perguntas",
+   "data": "2026-12-23T09:30:00-03:00",
+   "arquivo": "treino/index.html?d=2026-12-23"
+  },
+  {
+   "id": "trilha-grade",
+   "tipo": "artefato",
+   "fixo": true,
+   "projeto": "Jeziel · Trilha",
+   "titulo": "Trilha de Engenharia de Software — grade compacta (3 meses, 2 aulas por dia, 119 aulas)",
+   "data": "2026-12-14T09:20:00-03:00",
+   "arquivo": "trilha/GRADE.md"
+  },
+  {
+   "id": "guia-meus-documentos-pptx",
+   "tipo": "artefato",
+   "projeto": "elaw adv · Documentos",
+   "titulo": "Guia de apresentação — Meus documentos (.pptx editável)",
+   "data": "2026-12-03T15:00",
+   "arquivo": "templates/guia-meus-documentos.pptx",
+   "fixo": true
+  },
+  {
+   "id": "plano-timesheet",
+   "tipo": "prompt",
+   "projeto": "elaw adv · Timesheet",
+   "titulo": "Plano — Timesheet (vínculos, cronômetro global, onde contar, arquitetura e fases)",
+   "data": "2026-12-02",
+   "arquivo": "prompts/2026-12-02-plano-timesheet.md"
+  },
+  {
+   "id": "timesheet-mock",
+   "tipo": "artefato",
+   "projeto": "elaw adv · Timesheet",
+   "titulo": "Mock — Timesheet (página, lançamento, cronômetro global e onde contar)",
+   "data": "2026-12-02",
+   "arquivo": "artefatos/timesheet-mock.html",
+   "principal": true,
+   "descricao": "Timesheet com drawer contextual \"Meu dia\", drawer de lançamento sobre ele, autocomplete, cadastro de atividades e páginas fictícias (processos, clientes, agenda, tarefas, publicações, atendimentos)."
+  },
+  {
+   "id": "lote-modelos-59",
+   "tipo": "prompt",
+   "projeto": "elaw adv · Gerador de peças",
+   "titulo": "Lote inicial — 59 modelos para importação (revisado com pesquisa: leis, súmulas e valores 2026)",
+   "data": "2026-11-30T16:20",
+   "arquivo": "modelos/LEIA-ME.md"
+  },
+  {
+   "id": "gerador-pecas-mock",
+   "tipo": "artefato",
+   "projeto": "elaw adv · Gerador de peças",
+   "titulo": "Mock — Gerador de peças (Grade com miniaturas sempre preenchidas)",
+   "data": "2026-11-26T15:45",
+   "arquivo": "artefatos/gerador-pecas-mock.html",
+   "fixo": true
+  },
+  {
+   "id": "documentos-mock",
+   "tipo": "artefato",
+   "projeto": "elaw adv · Documentos",
+   "titulo": "Mock — Documentos (Classificações em 2 níveis: categorias e subcategorias)",
+   "data": "2026-11-25T17:30",
+   "arquivo": "artefatos/documentos-mock.html",
+   "fixo": true
+  },
+  {
+   "id": "perfil-codigo",
+   "tipo": "prompt",
+   "fixo": true,
+   "projeto": "Jeziel · Perfil",
+   "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
+   "data": "2026-11-30T15:32:00-03:00",
+   "arquivo": "perfil/PERFIL-DE-CODIGO.md"
+  }
+ ]
 }

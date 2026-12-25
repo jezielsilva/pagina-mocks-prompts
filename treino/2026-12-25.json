@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-25",
+ "dataExibicao": "sexta, 25/12",
+ "intro": "Feliz Natal! Revisão bem leve de ~5 minutos, 2 perguntas. Código novo (Timesheet no back e envio de mensagem no chat). O que muda em relação aos últimos dias: nada de First, ?./?? nem switchMap — hoje é guard clause sem else, com teste de mesa. A ideia é uma só: depois do return, o resto do método JÁ é o 'senão'. Os treinos de 23 e 24/12 continuam abertos no portal — responda quando puder. Explicar com suas palavras vale. Se travar, abra a dica.",
+ "minutos": 5,
+ "feedbackAnterior": "",
+ "aula": "<p><b>Revisão leve: por que não precisa de <code>else</code> depois do <code>return</code></b></p>\n<p>O <code>return</code> <b>sai do método na hora</b>. Então, se o código chegou na linha de baixo do <code>if</code>, é porque o <code>if</code> deu NÃO. O resto do método já é o \"senão\" — o <code>else</code> só acrescenta chaves e recuo.</p>\n<p><b>Analogia:</b> o porteiro do fórum. Sem crachá? \"Volte para casa\" — e a pessoa vai embora (return). Quem continua no corredor, com certeza tem crachá. Ninguém precisa dizer \"senão, pode entrar\".</p>\n<pre>// com else (funciona, mas tem chave e recuo a mais)\nif (horas &lt;= 0)\n    return Resultado.Falha(\"Horas inválidas\");\nelse\n{\n    Salvar(lancamento);\n    return Resultado.Ok();\n}\n\n// sem else (mesmo resultado, mais fácil de ler)\nif (horas &lt;= 0)\n    return Resultado.Falha(\"Horas inválidas\");\n\nSalvar(lancamento);\nreturn Resultado.Ok();</pre>\n<p><b>Teste de mesa:</b> anote o valor de cada variável e, em cada <code>if</code>, responda SIM ou NÃO. No primeiro SIM com <code>return</code>, o método acaba ali.</p>\n<p><b>Erro mais comum:</b> tirar o <code>else</code> de um <code>if</code> que <b>não tem return</b> (só um log ou uma atribuição). Aí não existe mais \"senão\": o código do <code>if</code> roda <b>e</b> o resto do método roda também. O <code>else</code> só pode sair porque o <code>return</code> já faz o papel dele.</p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Guard clause sem else + teste de mesa",
+   "tipo": "Leitura (valores)",
+   "enunciado": "Timesheet, botão \"Lançar horas\". Chegou um lançamento com horas = 3 e data = amanhã (data no futuro). Diga o que o método devolve e em qual linha ele sai. Exemplo já feito para outro caso: \"horas = 0: sai na linha 4 → Falha 'Informe as horas'\".",
+   "codigo": "1  public Resultado LancarHoras(LancamentoHoras lancamento)\n2  {\n3      if (lancamento.Horas <= 0)\n4          return Resultado.Falha(\"Informe as horas\");\n5\n6      if (lancamento.Horas > 12)\n7          return Resultado.Falha(\"Máximo de 12 horas por dia\");\n8\n9      if (lancamento.Data > DateTime.Today)\n10         return Resultado.Falha(\"Não é possível lançar em data futura\");\n11\n12     _lancamentos.InsertOne(lancamento);\n13     return Resultado.Ok();\n14 }",
+   "dica": "Responda SIM ou NÃO em cada if com horas = 3 e data = amanhã. O primeiro SIM sai do método. Repare que não há nenhum else e mesmo assim o código está certo.",
+   "gabarito": "Linha 3: 3 <= 0? NÃO. Linha 6: 3 > 12? NÃO. Linha 9: amanhã > hoje? SIM → sai na linha 10 com Resultado.Falha(\"Não é possível lançar em data futura\"). As linhas 12 e 13 não rodam (não salva).",
+   "explicacao": "Cada if tem return, então o primeiro SIM encerra o método. Sem else nenhum, o InsertOne só roda se os 3 ifs derem NÃO. Aceitar 'Falha data futura, linha 9/10, não salva'. Se disser que salva, não percebeu que o return sai do método."
+  },
+  {
+   "id": "q2",
+   "tema": "Tirar o else só quando tem return",
+   "tipo": "Escolha (achar o bug)",
+   "enunciado": "Chat do elawadv. Alguém \"limpou\" o método tirando o else, mas esqueceu uma coisa. Uma conversa ENCERRADA (conversa.Aberta = false) recebe a mensagem \"Bom dia\". O que acontece? Marque a letra e diga o porquê com suas palavras (explicar vale).",
+   "codigo": "public async Task<Resultado> EnviarMensagem(Conversa conversa, string texto)\n{\n    if (!conversa.Aberta)\n        _logger.LogWarning(\"Tentativa de envio em conversa encerrada\");\n\n    await _mensagens.InsertOneAsync(new Mensagem(conversa.Id, texto));\n    return Resultado.Ok();\n}",
+   "opcoes": [
+    "A) Só grava o aviso no log e para ali; a mensagem não é salva.",
+    "B) Grava o aviso no log E salva a mensagem \"Bom dia\" na conversa encerrada, devolvendo Ok.",
+    "C) Não grava log nenhum, porque !conversa.Aberta dá false.",
+    "D) Dá erro de compilação: if sem else não compila."
+   ],
+   "dica": "Encerrada → Aberta = false → !Aberta = true → entra no if. Dentro do if tem algum return?",
+   "gabarito": "B — !conversa.Aberta = true → entra no if e grava o log. Como o if não tem return, o método continua: salva a mensagem na conversa encerrada e devolve Ok. Correção: { _logger.LogWarning(...); return Resultado.Falha(\"Conversa encerrada\"); }",
+   "explicacao": "É o erro mais comum da aula: o else só pode sumir porque o return faz o papel dele. Sem return, não há 'senão' e as duas partes rodam. A seria o resultado com return no if. C errou o ! (Aberta false → !Aberta true). D: if sem else compila normalmente. Aceitar explicação 'faltou o return, então continua e salva'."
+  }
+ ]
+}
