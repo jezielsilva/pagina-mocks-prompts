@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-28",
+ "dataExibicao": "segunda, 28/12",
+ "intro": "Revisão leve de ~5 minutos, 2 perguntas, em código novo (tela de Audiências, filtro por mês). É o 5º dia do switchMap, só para fechar a ideia que ainda falta: o ÚLTIMO pedido sempre fica, porque só um clique NOVO cancela. As duas perguntas usam o mesmo código e só mudam a linha do tempo: na q1 ninguém clica depois do Fevereiro; na q2 chega um clique a mais. Os treinos de 23, 24 e 25/12 continuam abertos no portal: responda quando puder. Explicar com suas palavras vale. Se travar, abra a dica.",
+ "minutos": 5,
+ "feedbackAnterior": "",
+ "aula": "<p><b>switchMap — 5º dia (revisão leve): o que decide se um pedido é cancelado?</b></p>\n<p>Uma pergunta só: <b>chegou um clique NOVO enquanto ele ainda carregava?</b></p>\n<ul>\n<li>SIM → o switchMap <b>troca</b>: joga fora o pedido antigo e fica com o novo.</li>\n<li>NÃO → o pedido <b>fica</b>, mesmo que demore 1 s, 3 s ou 10 s. O switchMap não olha o relógio, não tem tempo-limite e não prefere o mais rápido.</li>\n</ul>\n<p><b>Analogia:</b> o garçom anota seu pedido. Se você chama de novo e diz \"troca por outro\", ele risca o primeiro. Se você não chama mais, o prato chega — demore o que demorar. Quem risca o pedido é só o <b>seu pedido novo</b>, nunca a demora da cozinha.</p>\n<table border=\"1\" cellpadding=\"4\">\n<tr><th>Situação</th><th>O que aparece</th></tr>\n<tr><td>Clicou A, A respondeu, depois clicou B</td><td>A aparece, depois B</td></tr>\n<tr><td>Clicou A, clicou B antes de A responder</td><td>só B (A foi trocado)</td></tr>\n<tr><td>B é o último e é lento</td><td>B aparece, atrasado (ninguém trocou)</td></tr>\n</table>\n<p><b>Erro mais comum (o seu de 18/12):</b> achar que o último/lento também é cancelado. Para cancelar o último, teria que existir um clique depois dele — e não existe.</p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "switchMap — o último sempre fica",
+   "tipo": "Leitura (valores)",
+   "enunciado": "Na tela de Audiências, o usuário clicou em Janeiro e, meio segundo depois, em Fevereiro. Diga se as audiências de Fevereiro aparecem na tela (sim/não) e quando. O Janeiro já está feito: \"Janeiro: não — ainda carregava quando chegou o clique do Fevereiro (0,5 s), então foi trocado\".",
+   "codigo": "// Audiências: lista as audiências do mês escolhido no filtro\nthis.mesSelecionado$\n  .pipe(\n    // clique novo cancela a busca anterior\n    switchMap(mes => this.audienciaService.listarPorMes(mes)),\n    takeUntilDestroyed(this.destroyRef)\n  )\n  .subscribe(audiencias => {\n    this.audiencias = audiencias;\n  });\n\n// tempo (s)       0    0,5   1,0   1,5   2,0   2,5   3,0\n// 1º Janeiro      ●──────────?                    (clicou em 0,0 s · chegaria em 1,0 s)\n// 2º Fevereiro         ●────────────────────────?  (clicou em 0,5 s · chegaria em 3,0 s — o mais lento)\n//    (depois do Fevereiro, o usuário NÃO clica em mais nada)",
+   "dica": "Pergunte só: chegou algum clique depois do Fevereiro? Se não chegou, ninguém trocou o pedido dele, mesmo ele sendo o mais lento.",
+   "gabarito": "Fevereiro: sim — aparece em 3,0 s. Foi o último clique; nenhum clique novo chegou depois dele, então o switchMap não tem motivo para cancelar. A demora não importa.",
+   "explicacao": "Fecha o ponto que ele errou em 18/12 (achou que o último/lento não chega). Aceitar 'sim, porque foi o último / ninguém clicou depois'. Se disser 'não, porque demorou', ainda associa cancelamento ao tempo."
+  },
+  {
+   "id": "q2",
+   "tema": "switchMap — só clique novo cancela",
+   "tipo": "Escolha",
+   "enunciado": "Mesmo código, mas agora o usuário clicou também em Março em 1,5 s, enquanto o Fevereiro ainda carregava. Escolha o que aparece na tela e diga o porquê em poucas palavras (explicar com suas palavras vale).",
+   "codigo": "// mesmo código da q1 — só muda a linha do tempo\n// tempo (s)       0    0,5   1,0   1,5   2,0   2,5   3,0   3,5\n// 1º Janeiro      ●──────────?                         (clicou em 0,0 s · chegaria em 1,0 s)\n// 2º Fevereiro         ●────────────────────────?       (clicou em 0,5 s · chegaria em 3,0 s)\n// 3º Março                         ●──────────────?     (clicou em 1,5 s · chegaria em 3,5 s)",
+   "opcoes": [
+    "A) Fevereiro aparece em 3,0 s e depois Março em 3,5 s",
+    "B) Só Março aparece, em 3,5 s — o Fevereiro foi trocado pelo clique novo",
+    "C) Fevereiro aparece, porque começou antes do Março",
+    "D) Nada aparece, porque os dois demoram mais de 1 s"
+   ],
+   "dica": "Compare com a q1: o Fevereiro é o mesmo pedido lento. A única coisa que mudou foi o clique em Março enquanto ele carregava.",
+   "gabarito": "B) Só Março aparece, em 3,5 s. Em 1,5 s chegou um clique novo (Março) e o Fevereiro ainda não tinha respondido → o switchMap troca: cancela o Fevereiro e fica com o Março, que agora é o último.",
+   "explicacao": "Q1 e q2 juntas mostram que o critério é 'veio clique novo?', não o tempo: o mesmo Fevereiro fica na q1 e sai na q2. A = mergeMap (traz todos); C = 'o primeiro ganha' (errado); D = associar a tempo-limite. q1 + q2 certas com porquê = 1º dia bom do 'último fica' (fecha o switchMap com mais 1 seguido)."
+  }
+ ]
+}
