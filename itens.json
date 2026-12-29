@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T10:40:00-03:00",
+ "atualizado": "2026-12-29T10:55:00-03:00",
  "itens": [
   {
    "id": "trilha-2026-12-29",
@@ -30,36 +30,6 @@
    "titulo": "Aulas de quarta, 23/12 — Estudo de caso + entrega: documento de requisitos de 1 página + Cascata × ágil + Scrum",
    "data": "2026-12-29T10:40:00-03:00",
    "arquivo": "trilha/index.html?d=2026-12-23"
-  },
-  {
-   "id": "treino-2026-12-29",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Treino",
-   "titulo": "Treino de terça, 29/12 — 2 perguntas",
-   "data": "2026-12-29T09:25:00-03:00",
-   "arquivo": "treino/index.html?d=2026-12-29"
-  },
-  {
-   "id": "treino-2026-12-28",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Treino",
-   "titulo": "Treino de segunda, 28/12 — 2 perguntas",
-   "data": "2026-12-28T09:30:00-03:00",
-   "arquivo": "treino/index.html?d=2026-12-28"
-  },
-  {
-   "id": "treino-2026-12-23",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Treino",
-   "titulo": "Treino de quarta, 23/12 — 3 perguntas",
-   "data": "2026-12-23T09:30:00-03:00",
-   "arquivo": "treino/index.html?d=2026-12-23"
   },
   {
    "id": "trilha-grade",
@@ -129,7 +99,7 @@
    "fixo": true,
    "projeto": "Jeziel · Perfil",
    "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
-   "data": "2026-11-30T15:32:00-03:00",
+   "data": "2026-12-29T10:55:00-03:00",
    "arquivo": "perfil/PERFIL-DE-CODIGO.md"
   }
  ]
