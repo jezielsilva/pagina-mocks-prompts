@@ -1,5 +1,7 @@
 # Portal de transferência — regras para o Claude
 
+- **PAUSA (pedido do Jeziel em 29/12/2026): em 31/12/2026 e 01/01/2027 NÃO há treino nem trilha.** Se a data de hoje (America/Sao_Paulo) for uma dessas, a rotina NÃO gera, NÃO corrige, NÃO faz commit e NÃO envia notificação: encerra com "Pausa combinada, nada a fazer hoje". A rotina é seg–sex, então volta na segunda, 04/01/2027. Dias de pausa não contam como dia sem resposta.
+
 - A CADA publicação (prompt novo e/ou mock), no mesmo commit:
   - apagar as imagens de `prints/` (manter só `prints/LEIA-ME.txt`), depois de lê-las;
   - apagar os prompts anteriores (arquivos em `prompts/` + entradas no `itens.json`), deixando SÓ o(s) prompt(s) gerado(s) agora (itens com `"fixo": true` NUNCA são apagados);

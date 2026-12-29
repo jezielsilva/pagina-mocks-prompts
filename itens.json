@@ -1,6 +1,36 @@
 {
- "atualizado": "2026-12-29T09:25:00-03:00",
+ "atualizado": "2026-12-29T10:40:00-03:00",
  "itens": [
+  {
+   "id": "trilha-2026-12-29",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Trilha",
+   "titulo": "Aulas de terça, 29/12 — Estimativa (pontos, t-shirt) e por que estimar é difícil + Métricas do time + git flow × trunk-based",
+   "data": "2026-12-29T10:40:00-03:00",
+   "arquivo": "trilha/index.html?d=2026-12-29"
+  },
+  {
+   "id": "trilha-2026-12-28",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Trilha",
+   "titulo": "Aulas de segunda, 28/12 — Kanban: fluxo, WIP e gargalo + Backlog, refinamento, DoR e DoD",
+   "data": "2026-12-29T10:40:00-03:00",
+   "arquivo": "trilha/index.html?d=2026-12-28"
+  },
+  {
+   "id": "trilha-2026-12-23",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Trilha",
+   "titulo": "Aulas de quarta, 23/12 — Estudo de caso + entrega: documento de requisitos de 1 página + Cascata × ágil + Scrum",
+   "data": "2026-12-29T10:40:00-03:00",
+   "arquivo": "trilha/index.html?d=2026-12-23"
+  },
   {
    "id": "treino-2026-12-29",
    "tipo": "artefato",
@@ -20,26 +50,6 @@
    "titulo": "Treino de segunda, 28/12 — 2 perguntas",
    "data": "2026-12-28T09:30:00-03:00",
    "arquivo": "treino/index.html?d=2026-12-28"
-  },
-  {
-   "id": "treino-2026-12-25",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Treino",
-   "titulo": "Treino de sexta, 25/12 — 2 perguntas",
-   "data": "2026-12-25T09:25:00-03:00",
-   "arquivo": "treino/index.html?d=2026-12-25"
-  },
-  {
-   "id": "treino-2026-12-24",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Treino",
-   "titulo": "Treino de quinta, 24/12 — 2 perguntas",
-   "data": "2026-12-24T09:25:00-03:00",
-   "arquivo": "treino/index.html?d=2026-12-24"
   },
   {
    "id": "treino-2026-12-23",

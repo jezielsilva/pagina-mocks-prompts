@@ -1,0 +1,84 @@
+{
+ "data": "2026-12-28",
+ "dataExibicao": "segunda, 28/12",
+ "titulo": "Kanban: fluxo, WIP e gargalo + Backlog, refinamento, DoR e DoD",
+ "modulo": "Módulo 2 — Processo e ágil · aulas 2 e 3 de 6",
+ "intro": "Duas perguntas que travam qualquer time: por que tudo está 'em andamento' e nada termina? E o que quer dizer 'pronto'?",
+ "minutos": 60,
+ "feedbackAnterior": "",
+ "aula": "<h2>Aula A — Kanban: fluxo, WIP e gargalo</h2>\n<h3>O que é</h3>\n<p><b>Kanban</b> (do japonês, \"cartão visual\") é um jeito de trabalhar em <b>fluxo contínuo</b>: um quadro com colunas, cartões que andam da esquerda para a direita e um <b>limite</b> de quantos cartões cabem em cada coluna.</p>\n<pre>A fazer  |  Fazendo (máx. 3)  |  Revisão (máx. 2)  |  Feito</pre>\n<h3>Por que existe</h3>\n<p>Quando todo mundo começa coisa nova assim que trava, o quadro enche de tarefa pela metade. Tarefa pela metade não ajuda ninguém: gastou tempo e não entregou nada.</p>\n<h3>Três palavras</h3>\n<ul>\n<li><b>WIP</b> (<i>work in progress</i>, trabalho em andamento): quantos cartões foram começados e não terminados.</li>\n<li><b>Limite de WIP:</b> o máximo permitido na coluna. Encheu? Ninguém puxa novo: ajuda a terminar o que está lá.</li>\n<li><b>Gargalo</b> (<i>bottleneck</i>): a etapa mais lenta, onde os cartões se acumulam. Ela dita a velocidade do time inteiro.</li>\n</ul>\n<h3>Analogia</h3>\n<p>O escritório tem 5 advogados escrevendo petições e 1 sócio que revisa. Contratar mais advogados não protocola mais petições: só aumenta a pilha na mesa do sócio. O gargalo é a revisão.</p>\n<h3>A conta que explica tudo</h3>\n<p>Tempo médio para um cartão sair = <b>WIP ÷ cartões terminados por semana</b> (Lei de Little).</p>\n<ul>\n<li>12 cartões abertos, 3 terminados por semana → cada um leva em média <b>4 semanas</b>.</li>\n<li>6 cartões abertos, os mesmos 3 por semana → <b>2 semanas</b>. Ninguém trabalhou mais rápido; só começaram menos coisas ao mesmo tempo.</li>\n</ul>\n<h3>Scrum × Kanban</h3>\n<table><tr><th></th><th>Scrum</th><th>Kanban</th></tr>\n<tr><td>Ritmo</td><td>Ciclos fixos (sprint)</td><td>Fluxo contínuo</td></tr>\n<tr><td>O que limita</td><td>O que cabe na sprint</td><td>O WIP de cada coluna</td></tr>\n<tr><td>Serve bem para</td><td>Construir funcionalidade com meta</td><td>Suporte, correções, demanda que chega toda hora</td></tr></table>\n<h3>Erro comum</h3>\n<p>Achar que Kanban é o quadro. Quadro sem limite de WIP é só uma lista de tarefas colorida.</p>\n<h3>Em uma frase</h3>\n<p><b>Pare de começar e comece a terminar: limitar o WIP mostra o gargalo e faz cada cartão sair mais rápido.</b></p>\n\n<h2>Aula B — Backlog, refinamento, DoR e DoD</h2>\n<h3>O que é</h3>\n<ul>\n<li><b>Backlog:</b> a fila ORDENADA do que pode ser feito. O topo é o mais importante e o mais detalhado; o fundo pode ser só uma frase.</li>\n<li><b>Refinamento:</b> a conversa que prepara os próximos itens: tirar dúvida, dividir o que é grande, escrever critério de aceite.</li>\n<li><b>DoR</b> (<i>Definition of Ready</i>, definição de preparado): o que o item precisa ter para PODER COMEÇAR.</li>\n<li><b>DoD</b> (<i>Definition of Done</i>, definição de pronto): o que precisa ter para poder ser chamado de TERMINADO.</li>\n</ul>\n<h3>Por que existe</h3>\n<p>Sem DoR, o dev começa e para no meio: \"mas quem pode ver isso?\". Sem DoD, \"está pronto\" quer dizer \"funciona na minha máquina\" para um e \"está em produção\" para outro.</p>\n<h3>Analogia</h3>\n<p>Audiência. <b>DoR</b> = só entro com procuração, documentos e testemunha confirmada. <b>DoD</b> = só acabou quando a ata está assinada e juntada, não quando saí da sala.</p>\n<h3>No seu contexto</h3>\n<table><tr><th>DoR — pode começar?</th><th>DoD — terminou?</th></tr>\n<tr><td>Sei quem pediu e para quê</td><td>Todos os critérios de aceite conferidos</td></tr>\n<tr><td>Tem critério de aceite concreto</td><td>Regra no back, não só na tela</td></tr>\n<tr><td>Sei quem pode e quem não pode</td><td>Código revisado por outra pessoa</td></tr>\n<tr><td>Cabe na sprint</td><td>Publicado e visto por quem pediu</td></tr></table>\n<h3>DoD × critério de aceite</h3>\n<p>O <b>critério de aceite</b> vale para UM item (\"documento assinado não pode ser excluído\"). O <b>DoD</b> vale para TODOS (\"todo código foi revisado\").</p>\n<h3>Erro comum</h3>\n<p>Backlog virar depósito com 400 itens de 3 anos. Se ninguém vai fazer, apague: o que for importante volta.</p>\n<h3>Em uma frase</h3>\n<p><b>DoR é a porta de entrada, DoD é a porta de saída, e o refinamento é o que prepara o item para passar pela primeira.</b></p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Aula A — Gargalo",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Quadro do time: A fazer 8 · Fazendo 2 · Revisão 9 · Feito 1. O que ajuda mais a entregar? Formato: letra + 1 frase com o motivo.",
+   "opcoes": [
+    "Todos puxarem cartões novos de 'A fazer', para ninguém ficar parado",
+    "Parar de começar e ajudar a revisar os 9 cartões acumulados",
+    "Contratar mais um dev para a coluna 'Fazendo'",
+    "Criar uma coluna nova, 'Quase pronto'"
+   ],
+   "dica": "Onde os cartões estão se acumulando? Quem alimenta essa coluna deveria continuar alimentando?",
+   "gabarito": "B. O gargalo é a Revisão (9 parados). Começar mais só aumenta a pilha.",
+   "explicacao": "Aceitar motivo: a revisão é o ponto lento / tem 9 parados lá."
+  },
+  {
+   "id": "q2",
+   "tema": "Aula A — WIP",
+   "tipo": "Aplicar (conta)",
+   "enunciado": "Seu time tem 10 cartões abertos e termina 5 por semana. O gestor pede para abrir mais 10 'para adiantar', com o mesmo time. Quanto tempo, em média, um cartão leva ANTES e DEPOIS? Formato: 'antes: _ semanas · depois: _ semanas'. Ex. (outro caso): '12 abertos e 3 por semana = 4 semanas'.",
+   "dica": "Cartões abertos ÷ cartões terminados por semana. O que muda no depois é só o número de abertos.",
+   "gabarito": "Antes: 10 ÷ 5 = 2 semanas. Depois: 20 ÷ 5 = 4 semanas. 'Adiantar' dobrou a espera.",
+   "explicacao": "Conta certa = acerto. Bônus se comentar que adiantar atrasou."
+  },
+  {
+   "id": "q3",
+   "tema": "Aula B — DoR × DoD",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "O dev começou o card 'relatório de horas' e parou no 2º dia, porque ninguém sabia se o estagiário pode ver as horas dos outros. O que falhou? Formato: letra + 1 frase com o motivo.",
+   "opcoes": [
+    "DoR: o card entrou sem estar preparado",
+    "DoD: o card não foi revisado",
+    "O limite de WIP estava baixo demais",
+    "A daily devia ser mais longa"
+   ],
+   "dica": "A dúvida existia ANTES de começar ou só apareceu na hora de dizer 'terminei'?",
+   "gabarito": "A. A dúvida de permissão tinha que ser resolvida no refinamento, antes de começar.",
+   "explicacao": "DoD seria se tivesse entregue sem revisão ou sem a regra no back."
+  },
+  {
+   "id": "q4",
+   "tema": "Aula B — DoD",
+   "tipo": "Aplicar (escrever)",
+   "enunciado": "O time combina que 'pronto' = 'o código compila e funciona na minha máquina'. Escreva um DoD melhor, com 3 itens que valham para QUALQUER card do sistema do escritório. Formato: '1) ... 2) ... 3) ...'. Ex. de item: 'publicado no ambiente de homologação'.",
+   "dica": "Pense no que já deu problema: regra só na tela, ninguém revisou, quem pediu nunca viu.",
+   "gabarito": "Ex.: 1) critérios de aceite conferidos; 2) regra e permissão no back; 3) revisado por outra pessoa / visto por quem pediu.",
+   "explicacao": "Se escrever algo de um card só ('o filtro de cliente funciona'), é critério de aceite, não DoD."
+  },
+  {
+   "id": "q5",
+   "tema": "Ligando A e B — fluxo + pronto",
+   "tipo": "Decidir e justificar",
+   "enunciado": "O gestor diz: 'vamos tirar a revisão de código do DoD, porque a coluna Revisão está sempre cheia'. O que você responde, em 2 ou 3 frases? Formato: 'Concordo que ... . O risco é ... . Proponho ...'.",
+   "dica": "Ele achou o gargalo certo. Mas remover a etapa resolve o gargalo ou empurra o problema para outro lugar?",
+   "gabarito": "Concordo que a revisão é o gargalo. O risco é o erro chegar à produção (ex.: documento visto por quem não podia), o que custa mais. Proponho limitar o WIP, revisar antes de puxar card novo, dividir os revisores e fazer PRs menores.",
+   "explicacao": "Vale qualquer proposta que alivie o gargalo sem perder a qualidade."
+  },
+  {
+   "id": "q6",
+   "tema": "Revisão — MVP (Módulo 1, aula 7)",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual destes é um MVP do 'aviso de prazo'? Formato: letra + 1 frase: o que ainda falta DESCOBRIR depois de publicar?",
+   "opcoes": [
+    "As telas desenhadas, para a coordenadora aprovar",
+    "E-mail automático 3 dias antes do prazo, para todos os advogados, sem tela de configuração",
+    "Um vídeo mostrando como vai ser",
+    "E-mail, WhatsApp, push e calendário, já testados por 6 meses"
+   ],
+   "dica": "MVP: dá para usar de verdade, é pequeno, e serve para aprender com o uso.",
+   "gabarito": "B. Dá para usar já; falta descobrir se o e-mail basta, se 3 dias é o tempo certo, se alguém lê.",
+   "explicacao": "Fecha o ponto de 22/12: MVP é pronto para usar, mas ainda não validado. A = protótipo; D = produto completo."
+  }
+ ]
+}
