@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T10:55:00-03:00",
+ "atualizado": "2026-12-29T11:15:00-03:00",
  "itens": [
   {
    "id": "trilha-2026-12-29",
@@ -20,16 +20,6 @@
    "titulo": "Aulas de segunda, 28/12 — Kanban: fluxo, WIP e gargalo + Backlog, refinamento, DoR e DoD",
    "data": "2026-12-29T10:40:00-03:00",
    "arquivo": "trilha/index.html?d=2026-12-28"
-  },
-  {
-   "id": "trilha-2026-12-23",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Trilha",
-   "titulo": "Aulas de quarta, 23/12 — Estudo de caso + entrega: documento de requisitos de 1 página + Cascata × ágil + Scrum",
-   "data": "2026-12-29T10:40:00-03:00",
-   "arquivo": "trilha/index.html?d=2026-12-23"
   },
   {
    "id": "trilha-grade",
