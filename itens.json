@@ -1,16 +1,6 @@
 {
- "atualizado": "2026-12-29T11:30:00-03:00",
+ "atualizado": "2026-12-29T11:45:00-03:00",
  "itens": [
-  {
-   "id": "trilha-2026-12-29",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Trilha",
-   "titulo": "Aulas de terça, 29/12 — Estimativa (pontos, t-shirt) e por que estimar é difícil + Métricas do time + git flow × trunk-based",
-   "data": "2026-12-29T10:40:00-03:00",
-   "arquivo": "trilha/index.html?d=2026-12-29"
-  },
   {
    "id": "trilha-grade",
    "tipo": "artefato",
