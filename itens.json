@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29T11:15:00-03:00",
+ "atualizado": "2026-12-29T11:30:00-03:00",
  "itens": [
   {
    "id": "trilha-2026-12-29",
@@ -10,16 +10,6 @@
    "titulo": "Aulas de terça, 29/12 — Estimativa (pontos, t-shirt) e por que estimar é difícil + Métricas do time + git flow × trunk-based",
    "data": "2026-12-29T10:40:00-03:00",
    "arquivo": "trilha/index.html?d=2026-12-29"
-  },
-  {
-   "id": "trilha-2026-12-28",
-   "tipo": "artefato",
-   "treino": true,
-   "fixo": true,
-   "projeto": "Jeziel · Trilha",
-   "titulo": "Aulas de segunda, 28/12 — Kanban: fluxo, WIP e gargalo + Backlog, refinamento, DoR e DoD",
-   "data": "2026-12-29T10:40:00-03:00",
-   "arquivo": "trilha/index.html?d=2026-12-28"
   },
   {
    "id": "trilha-grade",
