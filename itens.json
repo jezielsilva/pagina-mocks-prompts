@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-30T09:25:00-03:00",
+ "atualizado": "2026-12-30T10:55:00-03:00",
  "itens": [
   {
    "id": "treino-2026-12-30",
@@ -81,6 +81,16 @@
    "titulo": "PERFIL DE CÓDIGO — como escrever para o Jeziel (fixo)",
    "data": "2026-12-29T10:55:00-03:00",
    "arquivo": "perfil/PERFIL-DE-CODIGO.md"
+  },
+  {
+   "id": "trilha-2026-12-30",
+   "tipo": "artefato",
+   "treino": true,
+   "fixo": true,
+   "projeto": "Jeziel · Trilha",
+   "titulo": "Aulas de quarta, 30/12 — Estudo de caso: planejar uma sprint de uma funcionalidade real + Por que modelar antes de codar; linguagem ubíqua",
+   "data": "2026-12-30T10:55:00-03:00",
+   "arquivo": "trilha/index.html?d=2026-12-30"
   }
  ]
 }

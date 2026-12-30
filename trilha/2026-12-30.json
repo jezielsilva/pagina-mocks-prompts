@@ -1,0 +1,78 @@
+{
+ "data": "2026-12-30",
+ "dataExibicao": "quarta, 30/12",
+ "titulo": "Estudo de caso: planejar uma sprint de uma funcionalidade real + Por que modelar antes de codar; linguagem ubíqua",
+ "modulo": "Módulo 2 — Processo e ágil · aula 6 de 6 + Módulo 3 — Modelagem do domínio · aula 1 de 8",
+ "intro": "Hoje fecha o Módulo 2 com um planejamento de sprint de verdade e abre o Módulo 3: antes de codar, combinar o sentido de cada palavra com o negócio.",
+ "minutos": 60,
+ "feedbackAnterior": "",
+ "aula": "<h2>Aula A — Estudo de caso: planejar uma sprint de uma funcionalidade real</h2>\n<h3>O que é</h3>\n<p>Hoje a gente junta tudo do Módulo 2 num caso só. <b>Planejar a sprint</b> (<i>sprint planning</i>, a reunião de planejamento) é responder 3 perguntas, nesta ordem:</p>\n<ol>\n<li><b>Por quê?</b> A <b>meta da sprint</b> (<i>sprint goal</i>): 1 frase dizendo o que a PESSOA vai conseguir fazer no fim.</li>\n<li><b>O quê?</b> Quais itens do backlog entram para cumprir a meta (e quais ficam fora).</li>\n<li><b>Como?</b> Como o time vai fazer: tarefas, quem pega o quê, riscos.</li>\n</ol>\n<h3>Por que existe</h3>\n<p>Sem meta, a sprint vira uma lista solta de cards. No fim, saiu muita coisa, mas ninguém consegue mostrar nada que funcione de ponta a ponta. A meta dá o critério para decidir o que entra e o que sai quando aparece imprevisto.</p>\n<h3>Analogia</h3>\n<p>Mudança de casa. A meta não é \"embalar caixas\". A meta é \"dormir na casa nova no sábado\". Por isso, o colchão e a geladeira vão no 1º carreto; os livros podem ir na semana que vem.</p>\n<h3>O caso: \"avisar o advogado de prazo vencendo\"</h3>\n<p><b>Hoje existe:</b> o cadastro de prazos, com a data. <b>Pedido novo:</b> o advogado quer ser avisado antes do prazo vencer, para não perder nenhum. A sprint tem 2 semanas.</p>\n<table>\n<tr><th>Passo</th><th>No caso</th></tr>\n<tr><td>Meta</td><td>\"O advogado vê, ao entrar no sistema, os prazos dele que vencem nos próximos 3 dias.\"</td></tr>\n<tr><td>Fatiar (do Módulo 1)</td><td>1) lista \"vencendo em 3 dias\" na tela inicial · 2) aviso por e-mail no dia anterior · 3) o sócio vê os prazos de toda a equipe</td></tr>\n<tr><td>Entra na sprint</td><td>Item 1 (cumpre a meta sozinho, o advogado já usa).</td></tr>\n<tr><td>Fica fora (por enquanto)</td><td>Itens 2 e 3: vão para a próxima sprint. \"Fica fora\" nunca vazio.</td></tr>\n<tr><td>Preparado (DoR)</td><td>Critério de aceite escrito: \"Dado um prazo que vence em 02/01 e hoje é 30/12; quando o advogado entra; então o prazo aparece na lista\".</td></tr>\n<tr><td>Pronto (DoD)</td><td>Regra (quem vê qual prazo) no back · revisão de código feita · testado em homologação · publicado.</td></tr>\n<tr><td>Risco</td><td>\"Qual prazo conta: o fatal ou o interno?\" Pergunta para o refinamento, ANTES de começar.</td></tr>\n</table>\n<h3>Erro comum</h3>\n<p>Fatiar por camada: \"sprint 1 = banco, sprint 2 = back, sprint 3 = tela\". No fim da sprint 1 ninguém vê nada. Fatie por <b>pedaço que a pessoa usa</b> (fatia vertical): um pouco de banco, back e tela juntos.</p>\n<h3>Em uma frase</h3>\n<p><b>Planejar a sprint é escolher a meta primeiro e só puxar o que serve a ela; o resto fica fora, por escrito.</b></p>\n\n<h2>Aula B — Por que modelar antes de codar; linguagem ubíqua</h2>\n<h3>O que é</h3>\n<p><b>Modelar o domínio</b> é entender e desenhar, em palavras simples, as \"coisas\" do negócio e as regras entre elas, antes de abrir o editor. <b>Domínio</b> = o assunto do sistema (aqui: o dia a dia jurídico). <b>Linguagem ubíqua</b> (<i>ubiquitous language</i>, \"linguagem que está em todo lugar\") é o time usar AS MESMAS palavras, com o MESMO sentido, na conversa com o sócio, no card, na tela e no código.</p>\n<h3>Por que existe</h3>\n<ul>\n<li>Bug caro raramente é erro de digitação. É o dev ter entendido uma coisa e o negócio querer outra.</li>\n<li>Se o advogado diz \"prazo fatal\" e o código chama tudo de \"data\", ninguém percebe que existem DOIS prazos diferentes até dar problema.</li>\n<li>Uma palavra com dois sentidos esconde uma regra que ninguém escreveu.</li>\n</ul>\n<h3>Analogia</h3>\n<p>Planta de uma casa. O arquiteto e o mestre de obras olham o mesmo desenho e usam os mesmos nomes (\"parede de carga\", \"laje\"). Se cada um chamasse por um nome diferente, alguém derrubaria a parede errada.</p>\n<h3>Exemplo no seu contexto</h3>\n<table>\n<tr><th>Palavra</th><th>Sentido 1</th><th>Sentido 2</th></tr>\n<tr><td><b>processo</b></td><td>processo judicial (a ação)</td><td>processo do sistema operacional (o <code>dotnet run</code> da aula do Módulo 0!)</td></tr>\n<tr><td><b>cliente</b></td><td>cliente do escritório</td><td>cliente HTTP (quem pede)</td></tr>\n<tr><td><b>documento</b></td><td>o arquivo enviado</td><td>a peça escrita pelo advogado</td></tr>\n<tr><td><b>prazo</b></td><td>prazo fatal (do tribunal)</td><td>prazo interno (o escritório adianta 2 dias)</td></tr>\n</table>\n<p>Como resolver: um <b>glossário</b> curto, combinado com quem conhece o negócio, e o código usando esses nomes. Ex.: \"Prazo fatal = data dada pelo tribunal; não pode ser editada depois de publicada. Prazo interno = data que o escritório usa para entregar antes\".</p>\n<h3>Erro comum</h3>\n<p>Achar que \"modelar\" é fazer diagrama bonito ou criar as classes. Modelar é <b>perguntar e combinar o sentido</b>. Às vezes o resultado é só uma tabela de 5 palavras, e isso já evita o bug.</p>\n<h3>Em uma frase</h3>\n<p><b>Antes de codar, combine com o negócio o nome e o sentido de cada coisa, e use esses nomes no código.</b></p>\n",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "Aula A — Meta da sprint",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual destas é uma boa meta de sprint para o pedido de avisar prazos? Formato: letra + 1 frase com o motivo. Ex. (outro caso): 'B, porque diz o que a coordenadora consegue fazer no fim'.",
+   "opcoes": [
+    "Criar a tabela de avisos e o endpoint de prazos",
+    "O advogado vê, ao entrar, os prazos dele que vencem nos próximos 3 dias",
+    "Fazer o máximo de cards possível",
+    "Terminar a parte do back; a tela fica para depois"
+   ],
+   "dica": "Meta boa fala do que a PESSOA consegue fazer, não da tarefa técnica.",
+   "gabarito": "B. Diz quem, o quê e dá para mostrar funcionando no fim da sprint.",
+   "explicacao": "A e D = tarefa técnica / fatia por camada (ninguém vê nada); C = não é meta, não ajuda a decidir o que sai."
+  },
+  {
+   "id": "q2",
+   "tema": "Aula A — Fatiar em pedaços que a pessoa usa",
+   "tipo": "Aplicar",
+   "enunciado": "Pedido: 'o advogado quer lançar horas pelo celular'. Hoje só dá pelo computador. Qual é o PRIMEIRO pedaço pequeno que você colocaria na sprint, que o advogado já consiga usar sozinho? Formato: 1 frase. Ex. (outro caso): 'Primeiro pedaço: o advogado vê no celular a lista dos documentos do cliente, sem baixar ainda'.",
+   "dica": "Pense na ação mais comum, no caminho mais simples. Banco, back e tela juntos, só daquele pedaço.",
+   "gabarito": "Ex.: 'lançar uma hora simples (cliente, data, horas, descrição) pelo celular', deixando editar, anexar e relatórios para depois.",
+   "explicacao": "Acerto = pedaço vertical que o advogado usa. Erro = camada ('fazer a API primeiro') ou o pedido inteiro."
+  },
+  {
+   "id": "q3",
+   "tema": "Aula B — Linguagem ubíqua",
+   "tipo": "Reconhecer (escolha)",
+   "enunciado": "Qual situação mostra um problema de LINGUAGEM UBÍQUA? Formato: letra + 1 frase com o motivo. Ex. (outro caso): 'C, porque a mesma palavra quer dizer duas coisas'.",
+   "opcoes": [
+    "A consulta de prazos está lenta",
+    "O sócio fala 'arquivar o processo' e no código isso apaga o registro do banco",
+    "Um card ficou parado na revisão por 3 dias",
+    "O front valida o CPF e o back não"
+   ],
+   "dica": "Procure a situação em que o negócio e o código usam a mesma palavra com sentidos diferentes.",
+   "gabarito": "B. Para o sócio, arquivar é guardar (pode consultar depois); no código virou apagar.",
+   "explicacao": "A = performance; C = fluxo/gargalo; D = regra no back. Só B é sentido de palavra."
+  },
+  {
+   "id": "q4",
+   "tema": "Aula B — Glossário",
+   "tipo": "Aplicar",
+   "enunciado": "Na tela de prazos existe só um campo 'Data'. A advogada explica: 'tenho o prazo fatal, que o tribunal dá, e o prazo interno, 2 dias antes, que é quando eu entrego para o sócio revisar'. Como você escreveria esses 2 termos no glossário do time? Formato: 'Termo = significado'. Ex. (outro caso): 'Hora faturável = hora que entra na cobrança do cliente'.",
+   "dica": "Uma linha para cada termo. Diga de onde vem a data e para que ela serve.",
+   "gabarito": "Prazo fatal = data dada pelo tribunal; perder = perder o direito. Prazo interno = data que o escritório usa para entregar ao sócio antes do fatal (ex.: 2 dias antes).",
+   "explicacao": "Bônus: o campo único 'Data' esconde 2 coisas; o modelo precisa dos 2 (e o aviso da Aula A deve usar o interno ou perguntar)."
+  },
+  {
+   "id": "q5",
+   "tema": "Ligando A e B — palavra ambígua no planejamento",
+   "tipo": "Decidir e justificar",
+   "enunciado": "No planejamento, o card diz 'arquivar documentos antigos'. Você acha que é apagar; a colega acha que é só esconder da lista. O que você faz antes de colocar esse card na sprint? Formato: 2 frases ('Antes de puxar, eu ... . Porque ...'). Ex. (outro caso): 'Antes de puxar, eu pergunto ao coordenador o que conta como hora faturável. Porque cada um estimou uma coisa diferente'.",
+   "dica": "Quem decide o sentido da palavra: o time ou quem pediu? E dá para estimar algo sem saber o que é?",
+   "gabarito": "Antes de puxar, pergunto a quem pediu o que 'arquivar' significa (apagar, esconder, mover?), escrevo no glossário e no critério de aceite. Porque sem isso o card não está 'preparado' (DoR) e a estimativa e a entrega podem estar erradas.",
+   "explicacao": "Liga a Aula A (DoR/refinamento antes da sprint) com a Aula B (linguagem combinada com o negócio)."
+  },
+  {
+   "id": "q6",
+   "tema": "Revisão — Requisito não funcional (Módulo 1, aula 3)",
+   "tipo": "Aplicar",
+   "enunciado": "O sócio diz: 'a busca de documentos tem que ser rápida'. Como você reescreve isso como requisito não funcional? Formato: 1 frase com número e condição. Ex. (outro caso): 'O login responde em até 1 segundo com 200 pessoas usando ao mesmo tempo'.",
+   "dica": "Não funcional = qualidade com NÚMERO (tempo) e CONDIÇÃO (quantos documentos, quantas pessoas).",
+   "gabarito": "Ex.: 'A busca de documentos retorna o resultado em até 2 segundos, com até 100 mil documentos cadastrados'.",
+   "explicacao": "Ponto de 23/12: NF não é 'o que falta hoje'; é qualidade medida. Aceitar qualquer número razoável + condição."
+  }
+ ]
+}
