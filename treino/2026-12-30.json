@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-30",
+ "dataExibicao": "quarta, 30/12",
+ "intro": "Tema NOVO: debounceTime, 1º dia, só o CONCEITO (~10 min, 3 perguntas). Código novo em 3 telas: busca de Documentos, busca de mensagens do chat e busca de modelos no Gerador de peças. Hoje a ideia é uma só: o debounceTime decide QUANDO perguntar ao servidor — ele espera a pessoa parar de digitar. Explicar com suas palavras vale. Se travar, abra a dica. Depois deste, pausa de Ano-Novo: o próximo treino é na segunda, 04/01.",
+ "minutos": 10,
+ "feedbackAnterior": "<p><b>Resumo da correção de 29/12 (já feita no chat):</b></p>\n<ul>\n<li>✅ <b>6,5/7</b> em 23, 28 e 29/12 e <b>switchMap FECHADO</b> — no código que a IA gera para você, o switchMap não precisa mais de comentário.</li>\n<li>O que decide no switchMap é o <b>clique novo</b>, não a rapidez: a Petição era a mais lenta e apareceu, porque ninguém clicou depois dela.</li>\n<li><code>map</code> só transforma o valor; não cancela nada.</li>\n<li>?. e ??: você achou sozinho que o <code>.ToLower()</code> sem <code>?.</code> quebra antes de chegar no <code>??</code>. 👏</li>\n</ul>",
+ "aula": "<p><b>debounceTime — \"espera a pessoa parar de digitar\"</b></p>\n<p>Numa caixa de busca, cada letra digitada vira um valor novo. Sem nada, cada letra vira um pedido ao servidor: digitar <code>contrato</code> manda 8 buscas. O <code>debounceTime(500)</code> segura o valor e só deixa passar quando a pessoa fica <b>500 ms sem digitar</b>. Se vier letra nova antes disso, o relógio zera e ele espera de novo.</p>\n<p><b>Analogia:</b> o elevador. A porta não fecha a cada pessoa que entra: ela espera alguns segundos <b>sem ninguém entrar</b>. Entrou mais alguém? Recomeça a contar. Só quando para de entrar gente é que ele sobe — uma viagem só.</p>\n<pre>this.busca.valueChanges.pipe(\n  debounceTime(500),                                // QUANDO perguntar: 500 ms sem digitar\n  switchMap(texto => this.documentoService.buscar(texto)), // QUAL resposta vale: a do último texto\n  map(documentos => documentos.slice(0, 20)),       // só TRANSFORMA o resultado\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(documentos => this.documentos = documentos);</pre>\n<p><b>Cada operador tem um papel só:</b></p>\n<table border=\"1\" cellpadding=\"4\">\n<tr><th>Operador</th><th>Papel</th><th>Pergunta que ele responde</th></tr>\n<tr><td><code>debounceTime</code></td><td>espera parar de digitar</td><td>QUANDO perguntar ao servidor?</td></tr>\n<tr><td><code>switchMap</code></td><td>troca a busca antiga pela nova</td><td>QUAL resposta vale?</td></tr>\n<tr><td><code>map</code></td><td>muda o valor</td><td>como mostrar o resultado?</td></tr>\n</table>\n<p><b>Linha do tempo</b> (debounceTime(500)):</p>\n<pre>0 ms    'c'      → espera...\n100 ms  'co'     → letra nova: zera o relógio\n200 ms  'con'    → letra nova: zera o relógio\n(parou)\n700 ms           → 500 ms sem letra nova → manda 'con' (1 busca só)</pre>\n<p><b>Versão simples equivalente (no seu estilo):</b> é como um <code>setTimeout</code> de 500 ms que você cancela (<code>clearTimeout</code>) e cria de novo a cada tecla. O debounceTime faz isso por você em 1 linha.</p>\n<p><b>Erro mais comum:</b> achar que o debounceTime manda a <b>primeira</b> letra, ou que ele cancela respostas que demoram. Ele não olha resposta nenhuma: só olha o <b>silêncio</b> da digitação e manda o <b>último</b> texto. Cancelar resposta antiga é trabalho do switchMap.</p>",
+ "perguntas": [
+  {
+   "id": "q1",
+   "tema": "debounceTime — quando o pedido sai",
+   "tipo": "Leitura (linha do tempo)",
+   "enunciado": "Na busca de Documentos, a pessoa digita rápido e para. Complete a linha do tempo dizendo, para 200 ms e 350 ms, se a busca sai ou não. Depois diga quantas buscas vão ao servidor no total e com qual texto. O 1º momento já está feito.",
+   "codigo": "// Documentos: busca por nome do arquivo\nthis.busca.valueChanges.pipe(\n  debounceTime(500),\n  switchMap(texto => this.documentoService.buscar(texto)),\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(documentos => this.documentos = documentos);\n\n// O que a pessoa digitou:\n// 0 ms    'con'    → NÃO sai: veio letra nova antes de 500 ms\n// 200 ms  'cont'   → ?\n// 350 ms  'contr'  → ?\n// (parou de digitar)\n\n// Total de buscas: __   Texto: __",
+   "dica": "O relógio de 500 ms recomeça a cada letra. Depois da última letra (350 ms), quando completa 500 ms de silêncio?",
+   "gabarito": "200 ms 'cont' → não sai (veio 'contr' 150 ms depois). 350 ms 'contr' → sai, em 850 ms (350 + 500 de silêncio). Total: 1 busca, com o texto 'contr'.",
+   "explicacao": "Conceito central: o debounceTime só deixa passar depois do silêncio e manda o ÚLTIMO texto. Aceitar 'sai depois que ele para' sem os 850 ms. Se disser 3 buscas, achou que o debounceTime só atrasa cada uma; se disser 'con', achou que manda a primeira."
+  },
+  {
+   "id": "q2",
+   "tema": "debounceTime × switchMap × map — o papel de cada um",
+   "tipo": "Escolha",
+   "enunciado": "Na busca de mensagens do chat, a pessoa digitou 'exportar' e a aba Network mostrou 8 pedidos (um por letra). A tela mostra a resposta certa no fim, mas o servidor recebe pedido demais. O que falta? Escolha e diga o porquê em poucas palavras (explicar com suas palavras vale).",
+   "codigo": "// Chat: busca de mensagens na conversa\nthis.buscaMensagem.valueChanges.pipe(\n  switchMap(texto => this.chatService.pesquisarMensagens(this.conversaId, texto)),\n  map(mensagens => mensagens.filter(m => !m.excluida)),\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(mensagens => this.resultados = mensagens);",
+   "opcoes": [
+    "A) Trocar o switchMap por map: o map manda menos pedidos.",
+    "B) Pôr debounceTime(400) antes do switchMap: só pergunta quando a pessoa parar de digitar.",
+    "C) Pôr mais um switchMap: ele cancela os pedidos de cada letra antes de saírem.",
+    "D) Tirar o takeUntilDestroyed: ele é que está mandando pedidos a mais."
+   ],
+   "dica": "Pense nos papéis: quem decide QUANDO perguntar? O switchMap só decide qual resposta vale — o pedido de cada letra já saiu.",
+   "gabarito": "B — debounceTime(400) antes do switchMap. Ele segura as letras e só deixa passar o texto quando a pessoa fica 400 ms sem digitar → 1 pedido em vez de 8.",
+   "explicacao": "Separa os papéis: switchMap = qual resposta vale (já está certo: a tela mostra o certo no fim), debounceTime = quando perguntar. A: map nem faria a chamada (volta Observable). C: switchMap cancela a resposta antiga, mas o pedido já saiu para o servidor. D: takeUntilDestroyed só encerra quando a tela fecha. Aceitar 'falta esperar parar de digitar' como acerto do conceito, mesmo sem o nome."
+  },
+  {
+   "id": "q3",
+   "tema": "debounceTime — a pausa no meio",
+   "tipo": "Leitura (linha do tempo)",
+   "enunciado": "No Gerador de peças, a busca de modelos usa debounceTime(400). A pessoa digita, PARA para pensar, e volta a digitar. Diga quantas buscas vão ao servidor e com quais textos, e o porquê em poucas palavras. Formato: \"__ buscas: '...' e '...'\" (se achar que é 1, diga só uma).",
+   "codigo": "// Gerador de peças: busca de modelos\nthis.buscaModelo.valueChanges.pipe(\n  debounceTime(400),\n  switchMap(texto => this.modeloService.buscar(texto)),\n  takeUntilDestroyed(this.destroyRef)\n).subscribe(modelos => this.modelos = modelos);\n\n// 0 a 300 ms     digita 'trab' (uma letra a cada 100 ms)\n// 300 a 1000 ms  PARA (700 ms pensando)\n// 1000 a 1600 ms digita 'alhista' → fica 'trabalhista' (uma letra a cada 100 ms)\n// depois de 1600 ms: parou de vez",
+   "dica": "Em algum momento a pessoa ficou mais de 400 ms sem digitar ANTES de terminar? Cada silêncio de 400 ms libera uma busca.",
+   "gabarito": "2 buscas: 'trab' (sai em 700 ms: 300 + 400 de silêncio, durante a pausa) e 'trabalhista' (sai em 2000 ms: 1600 + 400).",
+   "explicacao": "Mostra que o debounceTime não espera 'a pessoa terminar a palavra': ele libera a cada silêncio de 400 ms. A pausa de 700 ms é maior que 400 → 'trab' sai. Aceitar 'a pausa foi maior que 400, então a primeira parte vai' como acerto. Se disser 1 ('trabalhista'), achou que ele adivinha o fim da palavra."
+  }
+ ]
+}
